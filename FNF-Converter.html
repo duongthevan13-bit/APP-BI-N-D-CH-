@@ -21,7 +21,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Psych Engine → V-Slice</div></div>
     </div>
-    <span class="version">WEB 2.0 · API 0.8.8 · FIX3</span>
+    <span class="version">WEB 2.0 · API 0.8.8 · FIX4</span>
   </nav>
 
   <header class="hero">
@@ -756,11 +756,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         scale: sprite.scale,
         scroll: sprite.scroll,
         zIndex: sprite.front ? 500 + order : 10 + order,
-        alpha: sprite.alpha
+        alpha: sprite.alpha,
+        isPixel: false,
+        animations: []
       };
       if (sprite.animated && sprite.animations.length && copiedXml) {
         prop.animType = 'sparrow';
-        prop.animations = sprite.animations;
+        prop.animations = sprite.animations.map((a) => ({ name: a.name, prefix: a.prefix, frameRate: a.frameRate, looped: a.looped, offsets: [0, 0] }));
         prop.startingAnimation = sprite.animations[0].name;
       } else if (sprite.animated && !copiedXml && !copiedTxt) {
         report.warnings.push('Stage prop ' + sprite.name + ' có hoạt ảnh nhưng thiếu XML/TXT atlas; xuất dưới dạng ảnh tĩnh.');
@@ -788,9 +790,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       bf: { zIndex: 300, position: toVSlice(positions.bf, cast.player, 'player'), cameraOffsets: [0, 0] },
       dad: { zIndex: 200, position: toVSlice(positions.dad, cast.opponent, 'opponent'), cameraOffsets: [0, 0] }
     };
-    if (!legacy.hide_girlfriend) characters.gf = { zIndex: 100, position: toVSlice(positions.gf, cast.gf, 'girlfriend'), cameraOffsets: [0, 0] };
+    characters.gf = { zIndex: 100, position: toVSlice(positions.gf, cast.gf, 'girlfriend'), cameraOffsets: [0, 0] };
     const stageData = {
-      version: '1.0.1',
+      version: '1.0.0',
+      directory: 'shared',
       name: String(stageId).replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
       cameraZoom: Number(legacy.defaultZoom) > 0 ? Number(legacy.defaultZoom) : 1,
       props,
@@ -862,7 +865,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         'images/icons/icon-' + charId + '.png'
       ];
       const iconSource = firstExisting(fs, iconCandidates.map((p) => root + p));
-      if (iconSource) out.set('shared/images/healthIcons/' + healthIconId + '.png', { bin: await fs.bin(iconSource) });
+      if (iconSource) {
+        const iconBin = await fs.bin(iconSource);
+        // Vị trí icon phụ thuộc bản game: ghi ở cả 3 nơi V-Slice có thể đọc.
+        out.set('images/healthIcons/' + healthIconId + '.png', { bin: iconBin });
+        out.set('preload/images/healthIcons/' + healthIconId + '.png', { bin: iconBin });
+        out.set('shared/images/healthIcons/' + healthIconId + '.png', { bin: iconBin });
+      }
       report.convertedCharacters.push(charId);
     }
   }
@@ -1028,6 +1037,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       chart.scrollSpeed.default = chartDiffs[diffIds[0]].speed;
       out.set('data/songs/' + songId + '/' + songId + '-chart.json', { text: JSON.stringify(chart, null, 2) });
 
+      let stageHidesGf = false;
+      try {
+        const stageJsonSrc = root + 'stages/' + String(firstSong.stage || 'mainStage') + '.json';
+        if (fs.has(stageJsonSrc)) stageHidesGf = !!safeJSON(await fs.text(stageJsonSrc), stageJsonSrc).hide_girlfriend;
+      } catch (error) { /* bỏ qua: giữ gf */ }
       const girlfriendId = String(firstSong.gfVersion || firstSong.player3 || 'gf');
       const charExists = (id) => fs.has(root + 'characters/' + id + '.json') || ['bf','dad','gf'].includes(id);
       const metadata = {
@@ -1039,7 +1053,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           songVariations: [], difficulties: diffIds,
           characters: {
             player: charExists(playerId) ? playerId : 'bf',
-            girlfriend: charExists(girlfriendId) ? girlfriendId : 'gf',
+            girlfriend: stageHidesGf ? '' : (charExists(girlfriendId) ? girlfriendId : 'gf'),
             opponent: charExists(opponentId) ? opponentId : 'dad',
             instrumental: '', altInstrumentals: [],
             opponentVocals, playerVocals
@@ -1068,7 +1082,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     let titleAsset = null;
     if (packPng) {
       titleAsset = 'storymenu/titles/' + slug(String(modName || 'converted-mod').replace(/\.zip$/i, ''));
-      out.set('shared/images/' + titleAsset + '.png', { bin: await fs.bin(packPng) });
+      const titleBin = await fs.bin(packPng);
+      out.set('images/' + titleAsset + '.png', { bin: titleBin });
+      out.set('preload/images/' + titleAsset + '.png', { bin: titleBin });
     }
     if (levelSongs.length) {
       const level = {
