@@ -21,7 +21,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Psych Engine → V-Slice</div></div>
     </div>
-    <span class="version">WEB 2.0 · API 0.8.8</span>
+    <span class="version">WEB 2.0 · API 0.8.8 · FIX2</span>
   </nav>
 
   <header class="hero">
@@ -558,14 +558,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     let elapsedMs = 0;
     let beatPosition = 0;
     let previousFocus = null;
-    const timeChanges = [{ t: 0, bpm: baseBpm, n: 4, d: 4, bt: [4, 4, 4, 4] }];
+    const timeChanges = [{ t: 0, b: 0, bpm: baseBpm, n: 4, d: 4, bt: [4, 4, 4, 4] }];
     const notes = [];
     const focusEvents = [];
 
     for (const section of (Array.isArray(song.notes) ? song.notes : [])) {
       if (section.changeBPM && Number(section.bpm) > 0 && Number(section.bpm) !== bpm) {
         bpm = Number(section.bpm);
-        timeChanges.push({ t: Math.round(elapsedMs * 100) / 100, bpm, n: 4, d: 4, bt: [4, 4, 4, 4] });
+        timeChanges.push({ t: Math.round(elapsedMs * 100) / 100, b: Math.round(beatPosition * 1000) / 1000, bpm, n: 4, d: 4, bt: [4, 4, 4, 4] });
       }
       const mustHit = !!section.mustHitSection;
       if (previousFocus !== mustHit) {
@@ -705,6 +705,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return true;
   }
 
+  // Psych dùng tọa độ góc trên-trái của sprite; V-Slice dùng điểm giữa-đáy (chân nhân vật).
+  // charGeom lưu kích thước khung idle (đã nhân scale) để đổi hệ tọa độ trong stage.
+  const charGeom = {};
+  const stageCast = {};
+  function idleFrameSize(xmlText, prefix, scale) {
+    const tags = String(xmlText || '').match(/<SubTexture\b[^>]*>/g) || [];
+    const attr = (tag, name) => { const m = tag.match(new RegExp('\\b' + name + '="(-?[0-9.]+)"')); return m ? Number(m[1]) : null; };
+    const nameOf = (tag) => { const m = tag.match(/\bname="([^"]*)"/); return m ? m[1] : ''; };
+    const pick = tags.find((t) => nameOf(t).startsWith(prefix)) || tags[0];
+    if (!pick) return null;
+    const w = attr(pick, 'frameWidth') ?? attr(pick, 'width');
+    const h = attr(pick, 'frameHeight') ?? attr(pick, 'height');
+    if (!(w > 0) || !(h > 0)) return null;
+    return { w: w * scale, h: h * scale };
+  }
+
   async function convertStage(fs, root, stageId, out, report) {
     if (!stageId || stageId.toLowerCase() === 'mainstage') return false;
     const stageJsonPath = root + 'stages/' + stageId + '.json';
@@ -726,9 +742,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const extensionBase = 'images/' + sprite.image;
       const targetName = sprite.image.split('/').pop();
       const targetAssetPath = 'stages/' + slug(stageId) + '/' + targetName;
-      const copiedPng = await copyFile(fs, root, extensionBase + '.png', out, 'images/' + targetAssetPath + '.png');
-      const copiedXml = await copyFile(fs, root, extensionBase + '.xml', out, 'images/' + targetAssetPath + '.xml');
-      const copiedTxt = await copyFile(fs, root, extensionBase + '.txt', out, 'images/' + targetAssetPath + '.txt');
+      const copiedPng = await copyFile(fs, root, extensionBase + '.png', out, 'shared/images/' + targetAssetPath + '.png');
+      const copiedXml = await copyFile(fs, root, extensionBase + '.xml', out, 'shared/images/' + targetAssetPath + '.xml');
+      const copiedTxt = await copyFile(fs, root, extensionBase + '.txt', out, 'shared/images/' + targetAssetPath + '.txt');
       if (!copiedPng) {
         report.warnings.push('Stage prop ' + sprite.name + ': thiếu ảnh ' + extensionBase + '.png; đã bỏ prop này.');
         continue;
@@ -759,11 +775,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       dad: Array.isArray(legacy.opponent) ? legacy.opponent : [100, 100],
       gf: Array.isArray(legacy.girlfriend) ? legacy.girlfriend : [400, 130]
     };
-    const characters = {
-      bf: { zIndex: 300, position: positions.bf, cameraOffsets: [0, 0] },
-      dad: { zIndex: 200, position: positions.dad, cameraOffsets: [0, 0] }
+    const cast = stageCast[stageId] || {};
+    const toVSlice = (pos, charId, role) => {
+      const g = charId && charGeom[charId];
+      if (!g) {
+        report.warnings.push('Stage ' + stageId + ': không đọc được kích thước sprite của ' + role + (charId ? ' (' + charId + ')' : '') + '; giữ nguyên tọa độ Psych, vị trí có thể lệch.');
+        return pos;
+      }
+      return [Math.round(pos[0] + g.w / 2), Math.round(pos[1] + g.h)];
     };
-    if (!legacy.hide_girlfriend) characters.gf = { zIndex: 100, position: positions.gf, cameraOffsets: [0, 0] };
+    const characters = {
+      bf: { zIndex: 300, position: toVSlice(positions.bf, cast.player, 'player'), cameraOffsets: [0, 0] },
+      dad: { zIndex: 200, position: toVSlice(positions.dad, cast.opponent, 'opponent'), cameraOffsets: [0, 0] }
+    };
+    if (!legacy.hide_girlfriend) characters.gf = { zIndex: 100, position: toVSlice(positions.gf, cast.gf, 'girlfriend'), cameraOffsets: [0, 0] };
     const stageData = {
       version: '1.0.1',
       name: String(stageId).replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
@@ -819,9 +844,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         flipX: !!old.flip_x
       };
       out.set('data/characters/' + charId + '.json', { text: JSON.stringify(converted, null, 2) });
-      const png = await copyFile(fs, root, 'images/' + imagePath + '.png', out, 'images/' + imagePath + '.png');
-      const xml = await copyFile(fs, root, 'images/' + imagePath + '.xml', out, 'images/' + imagePath + '.xml');
-      const txt = await copyFile(fs, root, 'images/' + imagePath + '.txt', out, 'images/' + imagePath + '.txt');
+      const png = await copyFile(fs, root, 'images/' + imagePath + '.png', out, 'shared/images/' + imagePath + '.png');
+      const xml = await copyFile(fs, root, 'images/' + imagePath + '.xml', out, 'shared/images/' + imagePath + '.xml');
+      const txt = await copyFile(fs, root, 'images/' + imagePath + '.txt', out, 'shared/images/' + imagePath + '.txt');
+      if (xml) {
+        try {
+          const idleAnim = anims.find((a) => a.name === 'idle') || anims[0];
+          const xmlText = await fs.text(fs.real(root + 'images/' + imagePath + '.xml'));
+          const size = idleFrameSize(xmlText, idleAnim ? idleAnim.prefix : '', converted.scale);
+          if (size) charGeom[charId] = size;
+        } catch (error) { report.warnings.push('Character ' + charId + ': không đọc được XML để tính kích thước (' + error.message + ').'); }
+      }
       if (!png || (!xml && !txt)) report.warnings.push('Character ' + charId + ': thiếu ảnh PNG hoặc atlas XML/TXT.');
       const iconCandidates = [
         'images/icons/icon-' + healthIconId + '.png',
@@ -829,7 +862,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         'images/icons/icon-' + charId + '.png'
       ];
       const iconSource = firstExisting(fs, iconCandidates.map((p) => root + p));
-      if (iconSource) out.set('images/icons/icon-' + healthIconId + '.png', { bin: await fs.bin(iconSource) });
+      if (iconSource) out.set('shared/images/healthIcons/' + healthIconId + '.png', { bin: await fs.bin(iconSource) });
       report.convertedCharacters.push(charId);
     }
   }
@@ -851,6 +884,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     report.sourceRoot = root || '(thư mục gốc ZIP)';
     const levelSongs = [];
     const stageIds = new Set();
+    Object.keys(stageCast).forEach((k) => delete stageCast[k]);
+    Object.keys(charGeom).forEach((k) => delete charGeom[k]);
 
     for (const songId of songIds) {
       const chartFiles = getChartFiles(fs, root, songId);
@@ -890,6 +925,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         songReport.notes[diff] = converted.notes.length;
         const stage = String(song.stage || 'mainStage');
         stageIds.add(stage);
+        if (!stageCast[stage]) stageCast[stage] = { player: String(song.player1 || 'bf'), opponent: String(song.player2 || 'dad'), gf: String(song.gfVersion || song.player3 || 'gf') };
         songReport.stages.push(stage);
       }
       if (!parsedCharts.length) {
@@ -996,7 +1032,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     let titleAsset = null;
     if (packPng) {
       titleAsset = 'storymenu/titles/' + slug(String(modName || 'converted-mod').replace(/\.zip$/i, ''));
-      out.set('images/' + titleAsset + '.png', { bin: await fs.bin(packPng) });
+      out.set('shared/images/' + titleAsset + '.png', { bin: await fs.bin(packPng) });
     }
     if (levelSongs.length) {
       const level = {
