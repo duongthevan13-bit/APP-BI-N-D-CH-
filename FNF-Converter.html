@@ -14,7 +14,7 @@ button:disabled{opacity:.5}
 pre{white-space:pre-wrap;word-break:break-word;font-size:.82rem;margin:0;max-height:50vh;overflow:auto}
 </style></head><body>
 <h1>Psych Engine → FNF 0.8.x</h1>
-<p>Chọn 1 hoặc nhiều mod Psych Engine (.zip). Trang tự chuyển sang định dạng FNF chính thức 0.8.x và gộp thành <b>1 tệp</b> để tải về.</p>
+<p>Chọn 1 hoặc nhiều mod Psych Engine (.zip). Công cụ chỉ chuyển đổi tài nguyên mod có cấu trúc Psych Engine; không thể chuyển nguyên game PC (.exe) hoặc tự dịch mọi script/stage. Kết quả được gộp thành <b>1 tệp</b> để tải về.</p>
 <div class="box"><input id="f" type="file" accept=".zip,application/zip" multiple></div>
 <button id="go">Chuyển đổi</button>
 <div class="box"><pre id="log">Chưa có gì.</pre></div>
@@ -29,7 +29,16 @@ async function convertPsychMod(fs, out, log, modName) {
   // tim thu muc goc cua mod
   let root = '';
   const hit = fs.paths.find(p => /(^|\/)songs\/[^\/]+\/inst\.ogg$/i.test(p)) || fs.paths.find(p => /(^|\/)characters\/[^\/]+\.json$/i.test(p));
-  if (!hit) { log('! Khong thay thu muc songs/ hay characters/ -> khong phai mod Psych Engine, bo qua.'); return false; }
+  if (!hit) {
+    const hasExe = fs.paths.some(p => /\.exe$/i.test(p));
+    const hasAssets = fs.paths.some(p => /(^|\/)assets\/(data|songs|shared)\//i.test(p));
+    if (hasExe || hasAssets) {
+      log('! Tệp này có vẻ là bản game PC/đã đóng gói, không phải thư mục mod Psych Engine. Công cụ này không thể chuyển trực tiếp .exe hoặc tài nguyên game đã đóng gói. Hãy chọn ZIP mod có songs/<tên bài>/Inst.ogg, data/<tên bài>/*.json và characters/*.json.');
+    } else {
+      log('! Không tìm thấy songs/<tên bài>/Inst.ogg hoặc characters/*.json. ZIP không đúng cấu trúc mod Psych Engine.');
+    }
+    return false;
+  }
   root = hit.replace(/(songs|characters)\/.*$/i, '');
   const P = s => root + s;
   const has = p => low.has(p.toLowerCase());
