@@ -1,11 +1,11 @@
 {
-  "name": "Psych to FNF 0.8 Converter",
-  "short_name": "FNF Convert",
+  "name": "Psych to FNF V-Slice 0.8.8 Converter",
+  "short_name": "FNF Converter",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#15151a",
-  "theme_color": "#6a4cff",
+  "background_color": "#101116",
+  "theme_color": "#7052ff",
   "icons": [
     {
       "src": "icon-192.png",
