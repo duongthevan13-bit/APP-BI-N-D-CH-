@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6a4cff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Psych → FNF 0.8 Converter</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--card:#f3f3f6;--ac:#6a4cff;--mut:#777}
+@media (prefers-color-scheme:dark){:root{--bg:#15151a;--fg:#eee;--card:#23232b;--mut:#999}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:auto}
+h1{font-size:1.3rem;margin:.2em 0}p{color:var(--mut);margin:.3em 0 1em}
+.box{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+input[type=file]{width:100%}
+button,a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:14px;font-size:1rem;margin:10px 0;text-decoration:none}
+button:disabled{opacity:.5}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.82rem;margin:0;max-height:50vh;overflow:auto}
+</style></head><body>
+<h1>Psych Engine → FNF 0.8.x</h1>
+<p>Chọn 1 hoặc nhiều mod Psych Engine (.zip). Trang tự chuyển sang định dạng FNF chính thức 0.8.x và gộp thành <b>1 tệp</b> để tải về.</p>
+<div class="box"><input id="f" type="file" accept=".zip,application/zip" multiple></div>
+<button id="go">Chuyển đổi</button>
+<div class="box"><pre id="log">Chưa có gì.</pre></div>
+<div id="dl"></div>
+<p>Không chuyển được: script Lua, stage riêng, đổi nhân vật giữa bài, game độc lập (.exe), tệp RAR (hãy nén lại thành .zip).</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+// ===== LOI CHUYEN DOI: Psych Engine -> Friday Night Funkin' 0.8.x =====
+// fs: { paths:[...], text(p):Promise<string>, bin(p):Promise<Uint8Array> }
+async function convertPsychMod(fs, out, log, modName) {
+  const low = new Map(); for (const p of fs.paths) low.set(p.toLowerCase(), p);
+  // tim thu muc goc cua mod
+  let root = '';
+  const hit = fs.paths.find(p => /(^|\/)songs\/[^\/]+\/inst\.ogg$/i.test(p)) || fs.paths.find(p => /(^|\/)characters\/[^\/]+\.json$/i.test(p));
+  if (!hit) { log('! Khong thay thu muc songs/ hay characters/ -> khong phai mod Psych Engine, bo qua.'); return false; }
+  root = hit.replace(/(songs|characters)\/.*$/i, '');
+  const P = s => root + s;
+  const has = p => low.has(p.toLowerCase());
+  const real = p => low.get(p.toLowerCase());
+  const readJson = async p => JSON.parse((await fs.text(real(p))).replace(/^\uFEFF/, ''));
+  const copyBin = async (from, to) => { if (has(from)) { out.set(to, { bin: await fs.bin(real(from)) }); return true; } return false; };
+  const putJson = (p, o) => out.set(p, { text: JSON.stringify(o, null, 2) });
+
+  // ---- bai hat
+  const songIds = [...new Set(fs.paths.map(p => p.slice(root.length)).map(p => (p.match(/^songs\/([^\/]+)\/inst\.ogg$/i) || [])[1]).filter(Boolean))];
+  const usedChars = new Set(); const iconNeeded = new Set();
+  const charExists = id => has(P('characters/' + id + '.json'));
+  const mapChar = (id, fallback) => (id && charExists(id)) ? id : fallback;
+  for (const sid of songIds) {
+    const dir = P('data/' + sid + '/');
+    const chartFiles = fs.paths.filter(p => p.toLowerCase().startsWith(dir.toLowerCase()) && /\.json$/i.test(p) && !/events\.json$/i.test(p) && !/\/[^\/]+\/[^\/]+\//.test(p.slice(dir.length) ? '' : '')).filter(p => !p.slice(dir.length).includes('/'));
+    if (!chartFiles.length) { log('! Bai ' + sid + ': khong co file chart, bo qua.'); continue; }
+    const songDir = 'songs/' + sid + '/';
+    await copyBin(P('songs/' + sid + '/Inst.ogg'), songDir + 'Inst.ogg');
+    let events0 = [];
+    if (has(dir + 'events.json')) { try { events0 = (await readJson(dir + 'events.json')).song.events || []; } catch (e) {} }
+    const charts = {}; const metaInfo = {}; let first = null;
+    for (const f of chartFiles) {
+      const name = f.slice(dir.length).replace(/\.json$/i, '');
+      let diff = name.toLowerCase() === sid.toLowerCase() ? 'normal' : name.slice(sid.length + 1).toLowerCase();
+      if (!diff) diff = 'normal';
+      let j; try { j = await readJson(f); } catch (e) { log('! Khong doc duoc ' + f); continue; }
+      const s = j.song && typeof j.song === 'object' ? j.song : j;
+      if (!s.notes) continue;
+      const r = convertChart(s, events0, log);
+      charts[diff] = r; if (!first) first = { s, r, diff };
+    }
+    if (!first) continue;
+    const s = first.s;
+    const p1 = mapChar(s.player1, 'bf'), p2 = mapChar(s.player2, 'dad'), gf = mapChar(s.gfVersion || s.player3, 'gf');
+    [p1, p2, gf].forEach(c => usedChars.add(c));
+    // giong hat
+    let pv = [], ov = [];
+    const vPlayer = P(songDir + 'Voices-Player.ogg'), vOpp = P(songDir + 'Voices-Opponent.ogg'), vAll = P(songDir + 'Voices.ogg');
+    if (has(vPlayer) || has(vOpp)) {
+      if (await copyBin(vPlayer, songDir + 'Voices-' + p1 + '.ogg')) pv = [p1];
+      if (await copyBin(vOpp, songDir + 'Voices-' + p2 + '.ogg')) ov = [p2];
+    } else if (has(vAll)) { await copyBin(vAll, songDir + 'Voices-' + p1 + '.ogg'); pv = [p1]; }
+    const diffs = Object.keys(charts);
+    const ratings = {}; diffs.forEach(d => ratings[d] = 5);
+    const chart = { version: '2.0.0', scrollSpeed: {}, events: [], notes: {}, generatedBy: 'psych-to-funkin-0.8 web converter' };
+    diffs.forEach(d => { chart.scrollSpeed[d] = charts[d].speed; chart.notes[d] = charts[d].notes; });
+    chart.scrollSpeed.default = charts[diffs[0]].speed;
+    chart.events = charts[diffs.includes('normal') ? 'normal' : diffs[0]].events;
+    putJson('data/songs/' + sid + '/' + sid + '-chart.json', chart);
+    putJson('data/songs/' + sid + '/' + sid + '-metadata.json', {
+      version: '2.2.4', songName: s.song && typeof s.song === 'string' ? s.song : sid, artist: '', charter: '', divisions: 96, looped: false,
+      offsets: { instrumental: 0, altInstrumentals: {}, vocals: {}, altVocals: {} },
+      playData: { songVariations: [], difficulties: diffs, characters: { player: p1, girlfriend: gf, opponent: p2, instrumental: '', altInstrumentals: [], opponentVocals: ov, playerVocals: pv }, stage: 'mainStage', noteStyle: 'funkin', ratings, album: 'volume1', previewStart: 0, previewEnd: 15000 },
+      generatedBy: 'psych-to-funkin-0.8 web converter', timeFormat: 'ms', timeChanges: first.r.timeChanges });
+    log('+ Bai ' + sid + ': ' + diffs.join('/') + ', ' + charts[diffs[0]].notes.length + ' not');
+  }
+  // ---- nhan vat
+  const allChars = fs.paths.map(p => (p.slice(root.length).match(/^characters\/([^\/]+)\.json$/i) || [])[1]).filter(Boolean);
+  for (const c of allChars) {
+    let j; try { j = await readJson(P('characters/' + c + '.json')); } catch (e) { log('! Loi nhan vat ' + c); continue; }
+    const anims = (j.animations || []).map(a => ({ name: a.anim, prefix: a.name, offsets: a.offsets || [0, 0], looped: !!a.loop, frameRate: a.fps || 24, flipX: false, flipY: false, frameIndices: a.indices || [] }));
+    const icon = j.healthicon || c; iconNeeded.add(icon);
+    putJson('data/characters/' + c + '.json', { version: '1.0.0', name: c, renderType: 'sparrow', assetPath: j.image, scale: j.scale || 1,
+      healthIcon: { id: icon, scale: 1, flipX: false, isPixel: false, offsets: [0, 0] }, offsets: j.position || [0, 0], cameraOffsets: j.camera_position || [0, 0],
+      isPixel: !!j.no_antialiasing && false, danceEvery: 2, singTime: j.sing_duration || 4, animations: anims, flipX: !!j.flip_x });
+    const img = 'images/' + j.image;
+    await copyBin(P(img + '.png'), img + '.png'); await copyBin(P(img + '.xml'), img + '.xml');
+    if (!has(P(img + '.xml')) && has(P(img + '.txt'))) log('! ' + c + ' dung dinh dang Packer (.txt), game 0.8 khong doc duoc.');
+  }
+  log('+ ' + allChars.length + ' nhan vat');
+  // ---- icon
+  for (const ic of iconNeeded) {
+    const src = P('images/icons/icon-' + ic + '.png');
+    if (has(src)) { const b = await fs.bin(real(src)); out.set('images/icons/' + ic + '.png', { bin: b }); out.set('images/icons/icon-' + ic + '.png', { bin: b }); out.set('__pixelicon__/' + ic, { bin: b }); }
+  }
+  return true;
+}
+
+function convertChart(s, extraEvents, log) {
+  const bpm0 = s.bpm || 100; let bpm = bpm0, t = 0, beat = 0, focus = null;
+  const timeChanges = [{ t: 0, b: 0, bpm: bpm0, n: 4, d: 4, bt: [4, 4, 4, 4] }];
+  const notes = [], events = [];
+  const stepOf = () => 60000 / bpm / 4;
+  for (const sec of s.notes) {
+    if (sec.changeBPM && sec.bpm && sec.bpm !== bpm) { bpm = sec.bpm; timeChanges.push({ t: Math.round(t), b: +beat.toFixed(3), bpm, n: 4, d: 4, bt: [4, 4, 4, 4] }); }
+    const mh = !!sec.mustHitSection;
+    if (mh !== focus) { events.push({ t: Math.round(t), e: 'FocusCamera', v: { char: mh ? 0 : 1, x: 0, y: 0 } }); focus = mh; }
+    for (const n of (sec.sectionNotes || [])) {
+      const d = n[1] | 0; if (d < 0 || d > 7) continue;
+      if (n[3] && typeof n[3] === 'string' && n[3] !== '') { /* not dac biet: van giu nhu not thuong */ }
+      const player = (d < 4) === mh;
+      notes.push({ t: +(+n[0]).toFixed(2), d: player ? d % 4 : (d % 4) + 4, l: n[2] > 0 ? +(+n[2]).toFixed(2) : 0 });
+    }
+    const beats = sec.sectionBeats || ((sec.lengthInSteps || 16) / 4);
+    t += beats * 60000 / bpm; beat += beats;
+  }
+  const skipped = {};
+  const all = [].concat(extraEvents || [], s.events || []);
+  for (const [et, evs] of all) for (const e of evs) {
+    const name = e[0], v1 = e[1], v2 = e[2];
+    if (name === 'Cam Zoom Tween') { const sec = parseFloat(v2) || 0; events.push({ t: Math.round(et), e: 'ZoomCamera', v: { zoom: parseFloat(v1) || 1, duration: +(sec * 1000 / (60000 / bpm0 / 4)).toFixed(2), mode: 'direct', ease: sec > 0 ? 'quadOut' : 'linear' } }); }
+    else if (name === 'Play Animation') { const tg = String(v2 || 'dad').toLowerCase(); events.push({ t: Math.round(et), e: 'PlayAnimation', v: { target: (tg === 'bf' || tg === 'boyfriend' || tg === 'player') ? 'bf' : (tg === 'gf' || tg === 'girlfriend') ? 'gf' : 'dad', anim: String(v1), force: true } }); }
+    else skipped[name] = (skipped[name] || 0) + 1;
+  }
+  const keys = Object.keys(skipped); if (keys.length) log('  (bo qua event khong chuyen duoc: ' + keys.join(', ') + ')');
+  events.sort((a, b) => a.t - b.t); notes.sort((a, b) => a.t - b.t || a.d - b.d);
+  return { notes, events, timeChanges, speed: s.speed || 1 };
+}
+if (typeof module !== 'undefined') module.exports = { convertPsychMod, convertChart };
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const logEl=$('log');const log=m=>{logEl.textContent+=(logEl.textContent==='Chưa có gì.'?'':'\n')+m;logEl.scrollTop=1e9};
+function pixelIcon(bytes){return new Promise(res=>{const url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));const im=new Image();
+ im.onload=()=>{try{const h=im.height,c=document.createElement('canvas');c.width=c.height=50;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,h,h,0,0,50,50);
+ c.toBlob(b=>{URL.revokeObjectURL(url);b?b.arrayBuffer().then(a=>res(new Uint8Array(a))):res(null)},'image/png')}catch(e){res(null)}};im.onerror=()=>res(null);im.src=url});}
+$('go').onclick=async()=>{
+ const files=[...$('f').files];$('dl').innerHTML='';logEl.textContent='Chưa có gì.';
+ if(!files.length){log('Hãy chọn ít nhất 1 tệp .zip');return}
+ if(typeof JSZip==='undefined'){log('Không tải được thư viện JSZip - cần có mạng lần đầu.');return}
+ $('go').disabled=true;const out=new Map();let ok=0;
+ try{
+ for(const f of files){
+  log('\n=== '+f.name);
+  const buf=await f.arrayBuffer();const h=new Uint8Array(buf.slice(0,4));
+  if(h[0]==0x52&&h[1]==0x61&&h[2]==0x72){log('! Đây là tệp RAR đổi đuôi. Hãy giải nén rồi nén lại thành .zip thật.');continue}
+  let z;try{z=await JSZip.loadAsync(buf)}catch(e){log('! Không mở được: '+e.message);continue}
+  const paths=Object.keys(z.files).filter(p=>!z.files[p].dir);
+  const fs={paths,text:p=>z.file(p).async('string'),bin:p=>z.file(p).async('uint8array')};
+  if(await convertPsychMod(fs,out,log,f.name))ok++;
+ }
+ for(const k of [...out.keys()])if(k.startsWith('__pixelicon__/')){const id=k.slice(14);const b=await pixelIcon(out.get(k).bin);out.delete(k);if(b)out.set('images/freeplay/icons/'+id+'pixel.png',{bin:b})}
+ if(!ok){log('\nKhông chuyển được mod nào.');return}
+ const zo=new JSZip(),root='FNF-Converted/';
+ zo.file(root+'_polymod_meta.json',JSON.stringify({title:'Mod chuyen tu Psych',description:'Chuyen tu Psych Engine sang FNF 0.8.x',contributors:[{name:'Original mod authors'}],api_version:'0.8.8',mod_version:'1.0.0',license:'All Rights Reserved'},null,2));
+ for(const [p,v] of out)zo.file(root+p,v.text!==undefined?v.text:v.bin);
+ log('\nĐang nén...');
+ const blob=await zo.generateAsync({type:'blob',compression:'DEFLATE'},m=>{});
+ const a=document.createElement('a');a.className='btn';a.textContent='Tải FNF-Converted.zip ('+(blob.size/1048576).toFixed(1)+' MB)';a.href=URL.createObjectURL(blob);a.download='FNF-Converted.zip';$('dl').appendChild(a);
+ log('Xong! Giải nén rồi chép thư mục FNF-Converted vào thư mục mods của game.');
+ }catch(e){log('LỖI: '+e.message)}finally{$('go').disabled=false}
+};
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body></html>
