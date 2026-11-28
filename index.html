@@ -39,7 +39,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <script>
 // ===== LOI CHUYEN DOI: Psych Engine -> Friday Night Funkin' 0.8.x =====
 // fs: { paths:[...], text(p):Promise<string>, bin(p):Promise<Uint8Array> }
-async function convertPsychMod(fs, out, log, modName) {
+const OFFICIAL_IDS = new Set(['tutorial','bopeebo','fresh','dadbattle','spookeez','south','monster','pico','philly-nice','blammed','satin-panties','high','milf','cocoa','eggnog','winter-horrorland','senpai','roses','thorns','darnell','lit-up','2hot','blazin']);
+async function convertPsychMod(fs, out, log, modName, opts) {
+  opts = opts || {}; const renameDup = opts.renameDup !== false; const songsOut = [];
   const low = new Map(); for (const p of fs.paths) low.set(p.toLowerCase(), p);
   // tim thu muc goc cua mod
   let root = '';
@@ -62,8 +64,10 @@ async function convertPsychMod(fs, out, log, modName) {
     const dir = P('data/' + sid + '/');
     const chartFiles = fs.paths.filter(p => p.toLowerCase().startsWith(dir.toLowerCase()) && /\.json$/i.test(p) && !/events\.json$/i.test(p) && !/\/[^\/]+\/[^\/]+\//.test(p.slice(dir.length) ? '' : '')).filter(p => !p.slice(dir.length).includes('/'));
     if (!chartFiles.length) { log('! Bai ' + sid + ': khong co file chart, bo qua.'); continue; }
-    const songDir = 'songs/' + sid + '/';
-    await copyBin(P('songs/' + sid + '/Inst.ogg'), songDir + 'Inst.ogg');
+    const oid = (renameDup && OFFICIAL_IDS.has(sid.toLowerCase())) ? sid + '-psych' : sid;
+    if (oid !== sid) log('  (bai "' + sid + '" trung ten bai goc cua game -> doi thanh "' + oid + '")');
+    const songDir = 'songs/' + oid + '/', srcDir = 'songs/' + sid + '/';
+    await copyBin(P(srcDir + 'Inst.ogg'), songDir + 'Inst.ogg');
     let events0 = [];
     if (has(dir + 'events.json')) { try { events0 = (await readJson(dir + 'events.json')).song.events || []; } catch (e) {} }
     const charts = {}; const metaInfo = {}; let first = null;
@@ -83,7 +87,7 @@ async function convertPsychMod(fs, out, log, modName) {
     [p1, p2, gf].forEach(c => usedChars.add(c));
     // giong hat
     let pv = [], ov = [];
-    const vPlayer = P(songDir + 'Voices-Player.ogg'), vOpp = P(songDir + 'Voices-Opponent.ogg'), vAll = P(songDir + 'Voices.ogg');
+    const vPlayer = P(srcDir + 'Voices-Player.ogg'), vOpp = P(srcDir + 'Voices-Opponent.ogg'), vAll = P(srcDir + 'Voices.ogg');
     if (has(vPlayer) || has(vOpp)) {
       if (await copyBin(vPlayer, songDir + 'Voices-' + p1 + '.ogg')) pv = [p1];
       if (await copyBin(vOpp, songDir + 'Voices-' + p2 + '.ogg')) ov = [p2];
@@ -94,13 +98,18 @@ async function convertPsychMod(fs, out, log, modName) {
     diffs.forEach(d => { chart.scrollSpeed[d] = charts[d].speed; chart.notes[d] = charts[d].notes; });
     chart.scrollSpeed.default = charts[diffs[0]].speed;
     chart.events = charts[diffs.includes('normal') ? 'normal' : diffs[0]].events;
-    putJson('data/songs/' + sid + '/' + sid + '-chart.json', chart);
-    putJson('data/songs/' + sid + '/' + sid + '-metadata.json', {
-      version: '2.2.4', songName: s.song && typeof s.song === 'string' ? s.song : sid, artist: '', charter: '', divisions: 96, looped: false,
+    putJson('data/songs/' + oid + '/' + oid + '-chart.json', chart); songsOut.push(oid);
+    putJson('data/songs/' + oid + '/' + oid + '-metadata.json', {
+      version: '2.2.4', songName: (s.song && typeof s.song === 'string' ? s.song : sid) + (oid !== sid ? ' (Psych)' : ''), artist: '', charter: '', divisions: 96, looped: false,
       offsets: { instrumental: 0, altInstrumentals: {}, vocals: {}, altVocals: {} },
       playData: { songVariations: [], difficulties: diffs, characters: { player: p1, girlfriend: gf, opponent: p2, instrumental: '', altInstrumentals: [], opponentVocals: ov, playerVocals: pv }, stage: 'mainStage', noteStyle: 'funkin', ratings, album: 'volume1', previewStart: 0, previewEnd: 15000 },
       generatedBy: 'psych-to-funkin-0.8 web converter', timeFormat: 'ms', timeChanges: first.r.timeChanges });
     log('+ Bai ' + sid + ': ' + diffs.join('/') + ', ' + charts[diffs[0]].notes.length + ' not');
+  }
+  if (songsOut.length) {
+    const lid = (String(modName || 'mod').replace(/\.zip$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'mod');
+    putJson('data/levels/' + lid + '.json', { version: '1.0.0', name: String(modName || 'Mod').replace(/\.zip$/i, ''), titleAsset: 'storymenu/titles/week1',
+      props: [{ assetPath: 'storymenu/props/dad', scale: 1, offsets: [0, 0] }], background: '#F9CF51', songs: songsOut });
   }
   // ---- nhan vat
   const allChars = fs.paths.map(p => (p.slice(root.length).match(/^characters\/([^\/]+)\.json$/i) || [])[1]).filter(Boolean);
