@@ -79,12 +79,24 @@ public class MainActivity extends Activity {
             try {
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.Downloads.DISPLAY_NAME, name);
-                v.put(MediaStore.Downloads.MIME_TYPE, "application/zip");
                 v.put(MediaStore.Downloads.IS_PENDING, 1);
+                String lowerName = name == null ? "" : name.toLowerCase(java.util.Locale.ROOT);
+                String mime = lowerName.endsWith(".txt") ? "text/plain" : (lowerName.endsWith(".json") ? "application/json" : "application/zip");
+                v.put(MediaStore.Downloads.MIME_TYPE, mime);
                 uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (uri == null) return false;
                 os = getContentResolver().openOutputStream(uri);
-                return os != null;
+                if (os == null) {
+                    getContentResolver().delete(uri, null, null);
+                    uri = null;
+                    return false;
+                }
+                return true;
             } catch (Exception e) {
+                try { if (os != null) os.close(); } catch (Exception ignored) { }
+                try { if (uri != null) getContentResolver().delete(uri, null, null); } catch (Exception ignored) { }
+                os = null;
+                uri = null;
                 return false;
             }
         }
@@ -92,6 +104,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean chunk(String b64) {
             try {
+                if (os == null) return false;
                 os.write(Base64.decode(b64, Base64.DEFAULT));
                 return true;
             } catch (Exception e) {
@@ -102,10 +115,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void end() {
             try {
+                if (os == null || uri == null) return;
                 os.close();
                 ContentValues v = new ContentValues();
                 v.put(MediaStore.Downloads.IS_PENDING, 0);
                 getContentResolver().update(uri, v, null, null);
+                os = null;
+                uri = null;
                 runOnUiThread(new Runnable() {
                     public void run() {
                         Toast.makeText(MainActivity.this, "Da luu vao thu muc Tai xuong", Toast.LENGTH_LONG).show();

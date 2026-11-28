@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0b16">
-<meta name="description" content="Công cụ phân tích và chuyển mod Psych Engine sang cấu trúc FNF V-Slice 0.8.8 ngay trên trình duyệt.">
-<title>FNF V-Slice Converter · Psych Engine → V-Slice 0.8.8</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<meta name="description" content="Công cụ nhận diện engine mod Friday Night Funkin, chuyển Psych Engine sang V-Slice và giữ nguyên mod khi cùng engine; phân tích cấu trúc và báo lỗi tương thích.">
+<title>FNF Universal Mod Converter · Engine-aware</title>
 <style>
 :root{color-scheme:dark;--bg:#090a13;--surface:#111422;--surface2:#171b2d;--line:#292e48;--muted:#a5abc3;--text:#f6f6ff;--purple:#8667ff;--purple2:#b18cff;--cyan:#54d8ed;--green:#60d6a5;--yellow:#ffd27c;--red:#ff788c;--radius:22px;--shadow:0 20px 70px #0007}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% -5%,#3d267a66,transparent 35%),radial-gradient(ellipse at 100% 12%,#15465b55,transparent 31%),linear-gradient(180deg,#0b0c18,#090a13 55%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer}a{color:#c6b7ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{width:min(1120px,100% - 32px);margin:0 auto;padding:18px 0 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #705be2;border-radius:15px;background:linear-gradient(145deg,#35226e,#141a34);box-shadow:0 0 28px #805eff39;flex:0 0 auto}.brand-mark svg{width:25px;height:25px}.brand-name{font-weight:850;letter-spacing:.015em;font-size:1rem}.brand-sub{color:var(--muted);font-size:.78rem}.version{border:1px solid #5743a5;background:#241d42;color:#d7cbff;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:750;white-space:nowrap}.hero{position:relative;overflow:hidden;border:1px solid #51437d;border-radius:28px;padding:clamp(22px,5vw,42px);background:linear-gradient(120deg,#1c1636ed,#131c34e8 70%,#122f42e8);box-shadow:var(--shadow);margin-bottom:20px}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}.hero:before{width:260px;height:260px;right:-40px;top:-90px;background:radial-gradient(circle,#805eff66,transparent 68%)}.hero:after{width:220px;height:220px;right:120px;bottom:-170px;background:radial-gradient(circle,#23cce344,transparent 68%)}.hero-content{position:relative;z-index:1;max-width:750px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d3c9ff;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:15px 0 12px}.gradient{background:linear-gradient(90deg,#c5b2ff,#65dff0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;color:#b6bbd2;margin:0;font-size:clamp(.92rem,2vw,1.04rem)}.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #444365;background:#171d32bd;border-radius:999px;color:#d6d9ee;font-size:.76rem}.pill svg{width:14px;height:14px;color:#a893ff}.arrows{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;gap:8px;opacity:.6}.arrow{font-size:clamp(2rem,7vw,4rem);font-weight:900;color:#9a7aff;text-shadow:0 0 25px #815cff}.arrow:nth-child(2){color:#57d7ef}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:start}.main-col,.side-col{min-width:0}.panel{background:linear-gradient(180deg,#15192aee,#101321f5);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,22px);box-shadow:0 10px 32px #0003;margin-bottom:17px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title{font-size:1rem;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}.step{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#30245b;border:1px solid #6956b8;color:#d9ceff;font-size:.8rem}.panel-note{color:var(--muted);font-size:.78rem;margin:5px 0 0}.dropzone{position:relative;border:1.5px dashed #6c5caf;border-radius:19px;min-height:178px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#2b2055a8,transparent 70%),#0d1020;transition:.2s;cursor:pointer}.dropzone.dragging{border-color:var(--cyan);background:#12283a}.drop-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#5d48bf,#2e72a1);box-shadow:0 12px 26px #7653ff40;margin-bottom:12px}.drop-icon svg{width:29px;height:29px}.drop-title{font-weight:800;font-size:1rem}.drop-sub{color:var(--muted);font-size:.82rem;margin-top:4px}.drop-hint{color:#8d93ae;font-size:.72rem;margin-top:10px}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.file-card{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #315e57;background:#12251f;border-radius:14px}.file-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#1c4938;color:var(--green);flex:0 0 auto}.file-info{min-width:0;flex:1}.file-name{font-weight:750;overflow-wrap:anywhere;font-size:.84rem}.file-meta{font-size:.73rem;color:#a2cbbb}.file-change{border:1px solid #42685a;color:#d3f5e4;background:#183429;padding:7px 10px;border-radius:10px;font-size:.72rem}.action-row{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:.88rem;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}.btn svg{width:18px;height:18px}.btn-secondary{color:#e8e3ff;background:#25213e;border:1px solid #554c82}.btn-primary{color:#fff;background:linear-gradient(105deg,#7052f6,#9649e9);box-shadow:0 9px 24px #7749ef45}.progress-wrap{margin-top:15px}.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.73rem;margin-bottom:7px}.progress-track{height:8px;border-radius:99px;background:#252940;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#765aff,#56d5e9);border-radius:inherit;transition:width .22s}.status-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.status-label{color:var(--muted);font-size:.75rem}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid #3f455f;background:#1b2032;color:#c5cbe0}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.good{color:var(--green);background:#153127;border-color:#2b6652}.status-pill.bad{color:var(--red);background:#3b1b28;border-color:#71394b}.status-pill.busy{color:#bbaaff;background:#2a2150;border-color:#6150a4}.options{display:grid;gap:10px;margin-top:16px}.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #292f49;border-radius:13px;background:#121728}.option input{accent-color:#9b7cff;margin-top:3px;width:17px;height:17px;flex:0 0 auto}.option strong{display:block;font-size:.79rem}.option small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat-card{border:1px solid #303650;background:#12182a;border-radius:14px;padding:12px}.stat-card span,.result-metric span{display:block;color:var(--muted);font-size:.7rem}.stat-card strong,.result-metric strong{display:block;font-size:1.25rem;margin-top:4px;letter-spacing:-.02em}.song-list{border:1px solid #2a3048;border-radius:14px;overflow:hidden}.song-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#121728;border-bottom:1px solid #272d43}.song-row:last-child{border-bottom:0}.song-row strong{font-size:.82rem;display:block;overflow-wrap:anywhere}.song-row small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.song-count{text-align:right;font-weight:800;color:#d6ceff;font-size:.82rem;white-space:nowrap}.song-count small{color:var(--muted);font-weight:500}.scan-meta,.scan-resources{font-size:.72rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.scan-warning{border-left:3px solid var(--yellow);padding:8px 11px;background:#2d2616;border-radius:0 10px 10px 0;color:#f5d99e;font-size:.75rem;margin-top:12px}.result-panel{border-color:#356b59;background:linear-gradient(145deg,#122a22,#111b24)}.result-panel h2{margin:0 0 5px;font-size:1.05rem}.result-panel p{color:#a6cabb;font-size:.78rem;margin:0}.result-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.result-metric{border:1px solid #2d5448;background:#163328;border-radius:12px;padding:10px}.result-metric strong{color:#bcf4d8}.download-links{display:grid;gap:9px}.download-link{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;font-size:.83rem;font-weight:850;min-height:46px}.primary-download{background:linear-gradient(100deg,#19a46f,#27c78b);color:#061b13;box-shadow:0 8px 22px #14a36c33}.secondary-download{background:#222c37;border:1px solid #3e5960;color:#d4edf0}.log{font: .75rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c6cce2;background:#090e19;border:1px solid #252c43;border-radius:14px;padding:13px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px}.side-card{background:linear-gradient(145deg,#171b2c,#111625);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}.side-title{font-size:.9rem;font-weight:850;margin:0 0 12px;display:flex;align-items:center;gap:9px}.feature{display:flex;gap:10px;margin:11px 0;color:#d6daec;font-size:.78rem}.feature-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;background:#2a2450;color:#beaaff}.feature-icon svg{width:14px;height:14px}.feature strong{display:block;font-size:.78rem}.feature small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.notice{border:1px solid #604e30;background:#2b2418;border-radius:16px;padding:14px;color:#ead6aa;font-size:.75rem}.notice strong{display:block;color:#ffe1a3;margin-bottom:5px}.docs-list{display:grid;gap:8px}.docs-list a{font-size:.76rem;text-decoration:none;color:#c4b6ff;padding:8px 10px;border:1px solid #30294b;border-radius:10px;background:#19162c}.docs-list a:hover{border-color:#7862c3}.footer{color:#777f9e;text-align:center;font-size:.7rem;padding:20px 8px}.footer strong{color:#ac9bff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden,[hidden]{display:none!important}
@@ -13,22 +15,28 @@
 @media(max-width:520px){.shell{width:calc(100% - 20px);padding-top:10px}.topbar{margin-bottom:13px}.brand-mark{width:39px;height:39px}.brand-name{font-size:.88rem}.brand-sub{font-size:.69rem}.hero{border-radius:22px;padding:22px 18px;margin-bottom:13px}h1{font-size:1.8rem}.arrows{right:8px;top:auto;bottom:12px;transform:none}.arrow{font-size:2rem}.hero-pills{gap:6px;margin-top:16px}.pill{font-size:.68rem;padding:6px 8px}.layout{gap:12px}.panel{border-radius:18px;margin-bottom:12px;padding:15px}.side-col{grid-template-columns:1fr}.action-row{grid-template-columns:1fr}.btn{min-height:46px}.dropzone{min-height:158px}.stats-grid{grid-template-columns:repeat(2,1fr)}.result-metrics{grid-template-columns:repeat(2,1fr)}.status-line{align-items:flex-start;flex-direction:column}.panel-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<style>
+.target-picker{display:grid;gap:7px;margin:0 0 14px;padding:13px 14px;border:1px solid #383451;border-radius:14px;background:#111728}
+.target-picker label{font-size:.78rem;font-weight:800;color:#e8e2ff}
+.target-select{width:100%;min-height:46px;border:1px solid #6554a0;border-radius:11px;background:#1b1d34;color:#f6f6ff;padding:10px 12px;font:inherit;font-size:.86rem}
+.target-picker small{color:var(--muted);font-size:.7rem;line-height:1.45}
+</style>
 </head>
 <body>
 <div class="shell">
   <nav class="topbar" aria-label="Thông tin ứng dụng">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
-      <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Psych Engine → V-Slice</div></div>
+      <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Universal · Engine-aware</div></div>
     </div>
-    <span class="version">WEB 2.0 · API 0.8.8 · FIX4</span>
+    <span class="version">WEB 3.0 · UNIVERSAL · FIX6</span>
   </nav>
 
   <header class="hero">
     <div class="hero-content">
       <div class="eyebrow"><span class="live-dot"></span> Bộ chuyển đổi chạy trên trình duyệt</div>
-      <h1>Chuyển mod sang<br><span class="gradient">FNF V-Slice 0.8.8</span></h1>
-      <p>Đọc ZIP, phân tích chart và tài nguyên trước khi đóng gói. Tệp được xử lý ngay trên thiết bị; các phần không tương thích sẽ được ghi rõ trong báo cáo.</p>
+      <h1>Chuyển mod sang<br><span class="gradient">bản FNF bạn đang chơi</span></h1>
+      <p>Nhận diện engine nguồn, so sánh với bản game đích rồi chọn đúng cách xử lý: chuyển dữ liệu có thể ánh xạ hoặc giữ nguyên cấu trúc khi cùng engine. Tệp được xử lý ngay trên thiết bị.</p>
       <div class="hero-pills">
         <span class="pill">✦ Chart & BPM</span><span class="pill">♫ Nhạc & vocal</span><span class="pill">▣ Nhân vật & stage</span><span class="pill">⌘ Kiểm tra Lua</span>
       </div>
@@ -39,12 +47,22 @@
   <div class="layout">
     <main class="main-col">
       <section class="panel" aria-labelledby="sourceTitle">
-        <div class="panel-head"><div><h2 class="panel-title" id="sourceTitle"><span class="step">01</span> Chọn mod nguồn</h2><p class="panel-note">Chọn một tệp ZIP Psych Engine. Không chọn bộ cài game hoặc APK.</p></div></div>
+        <div class="panel-head"><div><h2 class="panel-title" id="sourceTitle"><span class="step">01</span> Chọn mod nguồn</h2><p class="panel-note">Chọn ZIP mod FNF. Công cụ tự nhận diện engine, phiên bản cấu trúc và đường dẫn mod lồng thư mục.</p></div></div>
+        <div class="target-picker">
+          <label for="targetEngine">Bản FNF bạn đang chơi (định dạng đích)</label>
+          <select id="targetEngine" class="target-select">
+            <option value="vslice">FNF V-Slice 0.8.8</option>
+            <option value="psych">Psych Engine (đóng gói nguyên trạng)</option>
+            <option value="codename">Codename Engine (giữ cấu trúc gốc)</option>
+            <option value="legacy">Kade / Legacy (giữ cấu trúc gốc)</option>
+          </select>
+          <small>Chọn đúng engine của game đang cài. Bộ chuyển hiện có: Psych → V-Slice; cùng engine thì đóng gói giữ nguyên. Khác engine cần bộ dịch chuyên biệt, không thể chỉ đổi tên ZIP.</small>
+        </div>
         <label id="dropzone" class="dropzone" for="f">
           <span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
-          <span class="drop-title">Chạm để chọn tệp ZIP</span>
-          <span class="drop-sub">Hoặc thả tệp vào khu vực này trên máy tính</span>
-          <span class="drop-hint">Chỉ nhận .zip · Một mod mỗi lần chuyển</span>
+          <span class="drop-title">Chạm để chọn ZIP mod FNF</span>
+          <span class="drop-sub">Có thể là mod đã giải nén rồi nén lại, kể cả nằm trong thư mục con</span>
+          <span class="drop-hint">ZIP mod · Một mod mỗi lần chuyển · Không nhận APK/EXE của game</span>
           <input class="sr-only" id="f" type="file" accept=".zip,application/zip">
         </label>
         <div class="file-card" id="fileCard" hidden>
@@ -53,7 +71,7 @@
         </div>
         <div class="action-row">
           <button type="button" class="btn btn-secondary" id="analyze" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/><path d="M11 7v8m-4-4h8"/></svg>Phân tích ZIP</button>
-          <button type="button" class="btn btn-primary" id="go" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/></svg>Chuyển đổi V-Slice</button>
+          <button type="button" class="btn btn-primary" id="go" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5l2 2"/><path d="M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-5h5"/></svg>Chuyển theo bản đích</button>
         </div>
         <div class="progress-wrap" id="progressWrap" hidden><div class="progress-top"><span id="progressText">Đang xử lý…</span><span>Tiến trình</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
         <div class="status-line"><span class="status-label">Trạng thái hệ thống</span><span class="status-pill idle" id="statusPill">Chưa chọn tệp</span></div>
@@ -63,12 +81,14 @@
         <div class="panel-head"><div><h2 class="panel-title" id="scanTitle"><span class="step">02</span> Kết quả phân tích</h2><p class="panel-note">Thông tin đọc từ ZIP gốc, chưa phải kết quả trong game.</p></div></div>
         <div class="stats-grid" id="scanStats"></div>
         <div class="song-list" id="scanSongList"></div>
+        <div class="scan-meta" id="scanEngine"></div>
         <div class="scan-meta" id="scanMeta"></div>
         <div class="scan-resources" id="scanResources"></div>
         <div class="scan-warning" id="scanWarning"></div>
         <div class="options">
-          <label class="option"><input type="checkbox" id="optLuaReference" checked><span><strong>Lưu Lua gốc trong thư mục tham khảo</strong><small>Đưa các tệp .lua vào _conversion_reference/psych-lua/; V-Slice không chạy chúng từ vị trí này.</small></span></label>
-          <label class="option"><input type="checkbox" id="optStoryVisible"><span><strong>Hiện level trong Story Mode</strong><small>Mặc định tắt: level vẫn đăng ký các bài để hỗ trợ Freeplay nhưng không hiện thành tuần Story Mode.</small></span></label>
+          <label class="option"><input type="checkbox" id="optLuaReference" checked><span><strong>Lưu Lua gốc trong thư mục tham khảo</strong><small>Chỉ áp dụng khi chuyển Psych sang V-Slice; lưu script gốc để viết lại, không tự chạy Lua.</small></span></label>
+          <label class="option"><input type="checkbox" id="optPreserveExtras"><span><strong>Lưu toàn bộ tài nguyên nguồn chưa ánh xạ</strong><small>Đưa file ảnh/âm thanh/script gốc vào _conversion_reference/psych-original/ để không thất lạc; ZIP đầu ra có thể lớn hơn nhiều.</small></span></label>
+          <label class="option"><input type="checkbox" id="optStoryVisible" checked><span><strong>Hiện level trong Story Mode</strong><small>Mặc định bật (giống mod mẫu Stargazer) để bài hiện ở cả Story lẫn Freeplay. Tắt nếu chỉ muốn Freeplay.</small></span></label>
         </div>
       </section>
 
@@ -92,7 +112,7 @@
         <div class="feature"><span class="feature-icon">⌘</span><div><strong>Phân tích Lua</strong><small>Đọc callback/API tĩnh; không thực thi mã và không giả vờ dịch toàn bộ gameplay.</small></div></div>
         <div class="feature"><span class="feature-icon">✓</span><div><strong>Kiểm tra cấu trúc đầu ra</strong><small>Kiểm tra JSON, đường dẫn an toàn, metadata và gói ZIP trước khi tải.</small></div></div>
       </section>
-      <section class="notice"><strong>⚠ Giới hạn cần biết</strong>Psych Engine Lua không tương thích trực tiếp với V-Slice. Callback gameplay, tween, video, custom note mechanics và event riêng cần viết lại bằng hệ thống script/event của V-Slice. Công cụ sẽ liệt kê phần chưa chuyển trong báo cáo.</section>
+      <section class="notice"><strong>⚠ Giới hạn tương thích</strong>Công cụ tự nhận diện Psych, V-Slice, Codename và Kade/Legacy. Psych → V-Slice có bộ chuyển chart/tài nguyên; cùng engine thì đóng gói giữ nguyên cấu trúc. Chuyển chéo Codename/Kade hoặc gameplay Lua, HScript, custom note và video cần bộ dịch riêng — công cụ sẽ chặn thay vì tạo ZIP giả vờ tương thích.</section>
       <section class="side-card">
         <h2 class="side-title">Tài liệu V-Slice</h2>
         <div class="docs-list">
@@ -102,10 +122,10 @@
           <a href="https://funkincrew.github.io/funkin-modding-docs/20-using-hscript/20-01-what-is-hscript.html" target="_blank" rel="noopener">HScript trong V-Slice ↗</a>
         </div>
       </section>
-      <section class="side-card"><h2 class="side-title">Quy trình</h2><div class="feature"><span class="feature-icon">1</span><div><strong>Chọn ZIP</strong><small>Chọn gói mod Psych Engine gốc.</small></div></div><div class="feature"><span class="feature-icon">2</span><div><strong>Phân tích</strong><small>Kiểm tra chart, nhân vật, stage và Lua.</small></div></div><div class="feature"><span class="feature-icon">3</span><div><strong>Chuyển và tải</strong><small>Nhận ZIP cùng báo cáo chi tiết.</small></div></div></section>
+      <section class="side-card"><h2 class="side-title">Quy trình</h2><div class="feature"><span class="feature-icon">1</span><div><strong>Chọn engine đích</strong><small>Chọn đúng loại engine của bản game đang chơi.</small></div></div><div class="feature"><span class="feature-icon">2</span><div><strong>Tự nhận diện ZIP nguồn</strong><small>Đọc cấu trúc, chart, âm thanh, nhân vật, stage và script.</small></div></div><div class="feature"><span class="feature-icon">3</span><div><strong>Chuyển / giữ cấu trúc</strong><small>Chỉ xuất ZIP khi có đường xử lý hợp lệ và kèm báo cáo.</small></div></div></section>
     </aside>
   </div>
-  <footer class="footer">FNF Converter Web 2.0 · Xử lý ZIP cục bộ trong trình duyệt · <strong>Không tải tệp lên máy chủ</strong><br>Hãy kiểm tra ZIP trong game trước khi chia sẻ bản mod đã chuyển đổi.</footer>
+  <footer class="footer">FNF Universal Mod Converter 3.0 · Xử lý ZIP cục bộ trong trình duyệt · <strong>Không tải tệp lên máy chủ</strong><br>Hãy kiểm tra ZIP trong game trước khi chia sẻ bản mod đã chuyển đổi.</footer>
 </div>
 <script>
 
@@ -140,6 +160,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const goButton = $('go');
   const fileInput = $('f');
   const analyzeButton = $('analyze');
+  const targetEngineEl = $('targetEngine');
   const dropZone = $('dropzone');
   const fileCard = $('fileCard');
   const fileNameEl = $('fileName');
@@ -170,6 +191,35 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       .replace(/^-+|-+$/g, '') || 'converted-mod';
   }
 
+
+  // ---- FIX5: tạo ảnh PNG bằng canvas (icon Freeplay, ảnh tiêu đề level) ----
+  function canvasToPng(w, h, draw) {
+    return new Promise((resolve) => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        draw(c.getContext('2d'), w, h);
+        c.toBlob(async (b) => { resolve(b ? new Uint8Array(await b.arrayBuffer()) : null); }, 'image/png');
+      } catch (e) { resolve(null); }
+    });
+  }
+  async function makeFreeplayIcon(iconBin) {
+    try {
+      const bmp = await createImageBitmap(new Blob([iconBin], { type: 'image/png' }));
+      const frame = Math.min(bmp.width, bmp.height);
+      return await canvasToPng(50, 50, (g) => { g.imageSmoothingEnabled = true; g.drawImage(bmp, 0, 0, frame, frame, 0, 0, 50, 50); });
+    } catch (e) { return null; }
+  }
+  async function makeTitlePng(text) {
+    return canvasToPng(502, 173, (g, w, h) => {
+      let size = 64;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      do { g.font = '800 ' + size + 'px Arial, sans-serif'; size -= 2; } while (g.measureText(text).width > w - 40 && size > 14);
+      g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = '#1b1240';
+      g.strokeText(text, w / 2, h / 2); g.fillStyle = '#ffffff'; g.fillText(text, w / 2, h / 2);
+    });
+  }
+
   function cleanPath(path) {
     return String(path || '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/{2,}/g, '/').replace(/\/$/, '');
   }
@@ -194,13 +244,28 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   function createFS(zip) {
-    const paths = Object.keys(zip.files)
-      .filter((p) => !zip.files[p].dir)
-      .map(cleanPath)
-      .filter(isSafeRelativePath);
-    const byLower = new Map(paths.map((p) => [p.toLowerCase(), p]));
+    const allFiles = Object.keys(zip.files).filter(path => !zip.files[path].dir);
+    const normalized = allFiles.map(path => [path, cleanPath(path)]);
+    const unsafePaths = normalized.filter(([, path]) => !isSafeRelativePath(path)).map(([path]) => path);
+    const safePaths = normalized.filter(([, path]) => isSafeRelativePath(path));
+    const paths = safePaths.map(([, path]) => path);
+    const byLower = new Map();
+    const collisions = [];
+    const duplicateOriginals = new Set();
+    for (const [original, path] of safePaths) {
+      const key = path.toLowerCase();
+      if (byLower.has(key) && byLower.get(key) !== original) {
+        collisions.push({ first: byLower.get(key), second: original });
+        duplicateOriginals.add(original);
+        continue; // Keep the first entry deterministically; never alias two ZIP paths to one file.
+      }
+      byLower.set(key, original);
+    }
+    const uniquePaths = safePaths.filter(([original]) => !duplicateOriginals.has(original)).map(([, path]) => path);
     return {
-      paths,
+      paths: uniquePaths,
+      unsafePaths,
+      collisions,
       has(path) { return byLower.has(cleanPath(path).toLowerCase()); },
       real(path) { return byLower.get(cleanPath(path).toLowerCase()) || null; },
       async text(path) {
@@ -216,51 +281,148 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     };
   }
 
+  const RESERVED_DATA_DIRS = new Set(['songs', 'levels', 'characters', 'stages', 'weeks', 'events', 'scripts', 'storymenu']);
+
+  function candidateRoots(fs) {
+    const roots = new Set(['']);
+    for (const path of fs.paths) {
+      const parts = path.split('/');
+      for (let i = 0; i < parts.length; i++) {
+        const segment = parts[i].toLowerCase();
+        if (['songs', 'data', 'characters', 'stages', 'assets', 'mods'].includes(segment)) {
+          roots.add(parts.slice(0, i).join('/') + (i ? '/' : ''));
+        }
+        if (segment === '_polymod_meta.json') roots.add(parts.slice(0, i).join('/') + (i ? '/' : ''));
+      }
+    }
+    return [...roots];
+  }
+
+  function psychRootScore(fs, root) {
+    // Prevent Kade/Legacy paths such as assets/data and assets/songs from being misread as Psych.
+    if (/(^|\/)assets\/$/i.test(root)) return { root, score: 0, chartCount: 0, audioCount: 0, characterCount: 0, stageCount: 0 };
+    const lowerRoot = root.toLowerCase();
+    const under = (path, dir) => path.toLowerCase().startsWith((root + dir).toLowerCase());
+    const chartDirs = new Set();
+    let chartFiles = 0;
+    let audioDirs = new Set();
+    for (const path of fs.paths) {
+      if (under(path, 'data/')) {
+        const rest = path.slice((root + 'data/').length);
+        const match = rest.match(/^([^/]+)\/(?:.+)\.json$/i);
+        if (match && !RESERVED_DATA_DIRS.has(match[1].toLowerCase()) && !/^_/.test(match[1])) {
+          chartDirs.add(match[1].toLowerCase()); chartFiles++;
+        }
+        const topJson = rest.match(/^([^/]+)\.json$/i);
+        if (topJson && !RESERVED_DATA_DIRS.has(topJson[1].toLowerCase())) {
+          chartDirs.add(topJson[1].toLowerCase()); chartFiles++;
+        }
+      }
+      if (under(path, 'songs/')) {
+        const rest = path.slice((root + 'songs/').length);
+        const match = rest.match(/^([^/]+)\/(?:inst|instrumental)\.(?:ogg|mp3|wav)$/i);
+        if (match) audioDirs.add(match[1].toLowerCase());
+      }
+    }
+    const charCount = fs.paths.filter(p => under(p, 'characters/') && /\.json$/i.test(p)).length;
+    const stageCount = fs.paths.filter(p => under(p, 'stages/') && /\.(json|lua)$/i.test(p)).length;
+    const overlap = [...chartDirs].filter(id => audioDirs.has(id)).length;
+    const score = Math.min(chartDirs.size, 4) * 5 + Math.min(audioDirs.size, 4) * 3 + Math.min(charCount, 2) + Math.min(stageCount, 2) + overlap * 2;
+    return { root, score, chartCount: chartDirs.size, audioCount: audioDirs.size, characterCount: charCount, stageCount };
+  }
+
   function findModRoot(fs) {
-    const candidates = [];
-    for (const p of fs.paths) {
-      const m = p.match(/^(.*?)(?:^|\/)songs\/([^/]+)\/(?:inst|instrumental)\.ogg$/i);
-      if (!m) continue;
-      const root = m[1] ? (m[1].endsWith('/') ? m[1] : m[1] + '/') : '';
-      const songId = m[2];
-      const score = (fs.has(root + 'data/' + songId + '/' + songId + '-hard.json') ? 3 : 0)
-        + (fs.paths.some((x) => x.toLowerCase().startsWith((root + 'data/' + songId + '/').toLowerCase()) && x.toLowerCase().endsWith('.json')) ? 2 : 0)
-        + (fs.has(root + 'characters/ichika.json') ? 1 : 0);
-      candidates.push({ root, score });
+    const candidates = candidateRoots(fs).map(root => psychRootScore(fs, root));
+    candidates.sort((a, b) => b.score - a.score || b.chartCount - a.chartCount || b.audioCount - a.audioCount || a.root.length - b.root.length);
+    const best = candidates[0];
+    return best && best.chartCount > 0 && best.score >= 5 ? best.root : null;
+  }
+
+  function detectSourceProfile(fs) {
+    const paths = fs.paths;
+    const lower = paths.map(p => p.toLowerCase());
+    const roots = candidateRoots(fs);
+    const hasAt = (root, rel) => fs.has(root + rel);
+
+    // V-Slice/Polymod: manifest plus the dedicated songs/<id> chart/metadata layout.
+    const sliceCandidates = [];
+    for (const root of roots) {
+      const meta = hasAt(root, '_polymod_meta.json');
+      const chartPaths = paths.filter(p => p.toLowerCase().startsWith((root + 'data/songs/').toLowerCase()) && /-chart\.json$/i.test(p));
+      const metadataPaths = paths.filter(p => p.toLowerCase().startsWith((root + 'data/songs/').toLowerCase()) && /-metadata\.json$/i.test(p));
+      if ((meta && (chartPaths.length || metadataPaths.length)) || (chartPaths.length && metadataPaths.length)) {
+        sliceCandidates.push({ engine: 'vslice', label: 'FNF V-Slice / Polymod', root, confidence: meta && chartPaths.length ? 'cao' : 'trung bình', chartFiles: chartPaths, metadataFiles: metadataPaths, reasons: [meta ? 'Có _polymod_meta.json' : 'Có cấu trúc dữ liệu bài hát V-Slice', chartPaths.length + ' chart V-Slice', metadataPaths.length + ' metadata bài hát'] });
+      }
     }
-    if (candidates.length) {
-      candidates.sort((a, b) => b.score - a.score || a.root.length - b.root.length);
-      return candidates[0].root;
+    if (sliceCandidates.length) {
+      sliceCandidates.sort((a, b) => (b.chartFiles.length + b.metadataFiles.length) - (a.chartFiles.length + a.metadataFiles.length));
+      return sliceCandidates[0];
     }
-    const charPath = fs.paths.find((p) => /(^|\/)characters\/[^/]+\.json$/i.test(p));
-    if (charPath) return charPath.replace(/characters\/.*$/i, '');
-    return null;
+
+    const psychRoots = roots.map(root => psychRootScore(fs, root))
+      .filter(x => x.chartCount > 0 && x.score >= 5)
+      .sort((a, b) => b.score - a.score || b.chartCount - a.chartCount || a.root.length - b.root.length);
+    if (psychRoots.length) {
+      const best = psychRoots[0];
+      return { engine: 'psych', label: 'Psych Engine (legacy song charts)', root: best.root, confidence: best.audioCount && best.chartCount ? 'cao' : 'trung bình', reasons: [best.chartCount + ' thư mục chart', best.audioCount + ' thư mục nhạc dạng Psych', best.characterCount + ' JSON nhân vật', best.stageCount + ' tệp stage'] };
+    }
+
+    // Codename is more specific than the generic assets/data legacy signature.
+    const codenameRoot = roots.find(root => {
+      const hasScripts = paths.some(p => p.toLowerCase().startsWith((root + 'scripts/').toLowerCase()) && /\.(hx|hscript|lua)$/i.test(p));
+      const hasModernData = paths.some(p => p.toLowerCase().startsWith((root + 'data/songs/').toLowerCase()) && /\.(json|jsonc)$/i.test(p));
+      return hasScripts && hasModernData;
+    });
+    if (codenameRoot !== undefined) {
+      return { engine: 'codename', label: 'Codename Engine (ước lượng theo cấu trúc)', root: codenameRoot, confidence: 'trung bình', reasons: ['Có scripts/ và data/songs/', 'Cần giữ nguyên engine để tránh dịch sai API'] };
+    }
+
+    // Kade/older builds commonly keep content below assets/data and assets/songs.
+    const legacyRoot = roots.find(root => paths.some(p => p.toLowerCase().startsWith((root + 'assets/data/').toLowerCase()) || p.toLowerCase().startsWith((root + 'assets/preload/data/').toLowerCase())));
+    if (legacyRoot !== undefined) {
+      return { engine: 'legacy', label: 'Kade / Legacy HaxeFlixel', root: legacyRoot, confidence: 'trung bình', reasons: ['Phát hiện thư mục assets/data hoặc assets/preload/data', 'Giữ nguyên cấu trúc gốc khi đích cùng engine'] };
+    }
+
+    const hasExe = paths.some(p => /\.(exe|apk|aab|so|dll)$/i.test(p));
+    const hasAssets = lower.some(p => /(^|\/)assets\/(images|music|sounds)\//.test(p));
+    return { engine: 'unknown', label: hasExe ? 'Bộ game / tệp thực thi, không phải ZIP mod thuần' : (hasAssets ? 'Gói tài nguyên FNF chưa xác định engine' : 'Không nhận diện được định dạng mod'), root: '', confidence: 'thấp', reasons: [hasExe ? 'Có tệp thực thi APK/EXE/DLL' : 'Thiếu dấu hiệu cấu trúc chart/metadata đã biết'] };
   }
 
   function listSongIds(fs, root) {
     const found = new Map();
-    const prefix = (root + 'songs/').toLowerCase();
-    for (const p of fs.paths) {
-      if (!p.toLowerCase().startsWith(prefix)) continue;
-      const rest = p.slice((root + 'songs/').length);
-      const m = rest.match(/^([^/]+)\/(?:inst|instrumental)\.ogg$/i);
-      if (m && safeSongId(m[1])) found.set(m[1].toLowerCase(), m[1]);
+    const add = id => { if (safeSongId(id) && !RESERVED_DATA_DIRS.has(String(id).toLowerCase())) found.set(String(id).toLowerCase(), String(id)); };
+    const songPrefix = (root + 'songs/').toLowerCase();
+    const dataPrefix = (root + 'data/').toLowerCase();
+    for (const path of fs.paths) {
+      const lowerPath = path.toLowerCase();
+      if (lowerPath.startsWith(songPrefix)) {
+        const rest = path.slice((root + 'songs/').length);
+        const match = rest.match(/^([^/]+)\/(?:inst|instrumental)\.(?:ogg|mp3|wav)$/i);
+        if (match) add(match[1]);
+      }
+      if (lowerPath.startsWith(dataPrefix) && /\.json$/i.test(path)) {
+        const rest = path.slice((root + 'data/').length);
+        const folder = rest.match(/^([^/]+)\//);
+        const topFile = rest.match(/^([^/]+)\.json$/i);
+        if (folder) add(folder[1]);
+        else if (topFile) add(topFile[1]);
+      }
     }
     return [...found.values()];
   }
 
   function getChartFiles(fs, root, songId) {
     const prefix = (root + 'data/' + songId + '/').toLowerCase();
-    const direct = fs.paths.filter((p) => {
-      if (!p.toLowerCase().startsWith(prefix) || !/\.json$/i.test(p)) return false;
-      const relative = p.slice((root + 'data/' + songId + '/').length);
-      return !relative.includes('/') && !/^events\.json$/i.test(relative);
+    const directSongFile = root + 'data/' + songId + '.json';
+    const files = fs.paths.filter(path => {
+      const lowerPath = path.toLowerCase();
+      if (!lowerPath.startsWith(prefix) || !/\.json$/i.test(path)) return false;
+      const leaf = path.split('/').pop().replace(/\.json$/i, '').toLowerCase();
+      return !['events', 'metadata', 'meta', 'modchart', 'dialogue', 'characters'].includes(leaf);
     });
-    return direct.filter((p) => {
-      const base = p.split('/').pop().replace(/\.json$/i, '');
-      return base.toLowerCase() === songId.toLowerCase() || base.toLowerCase().startsWith(songId.toLowerCase() + '-');
-    }).sort((a, b) => {
-      const order = (path) => {
+    if (fs.has(directSongFile)) files.push(fs.real(directSongFile));
+    return [...new Set(files)].sort((a, b) => {
+      const order = path => {
         const d = difficultyFromPath(path, songId);
         const preferred = ['full', 'hard', 'normal', 'easy', 'easier'];
         const index = preferred.indexOf(d);
@@ -268,6 +430,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       };
       return order(a) - order(b) || a.localeCompare(b, undefined, { numeric: true });
     });
+  }
+
+  function listVSliceSongs(profile) {
+    const ids = new Map();
+    for (const path of profile.chartFiles || []) {
+      const relative = path.slice((profile.root + 'data/songs/').length);
+      const id = relative.split('/')[0];
+      if (safeSongId(id)) ids.set(id.toLowerCase(), id);
+    }
+    return [...ids.values()];
   }
 
   function fileKey(file) {
@@ -305,6 +477,56 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return count;
   }
 
+  function targetLabel(target) {
+    return ({ vslice: 'FNF V-Slice 0.8.8', psych: 'Psych Engine', codename: 'Codename Engine', legacy: 'Kade / Legacy' })[target] || 'định dạng đích';
+  }
+
+  function canConvertProfile(profile, target) {
+    if (!profile) return false;
+    if (target === 'vslice') return profile.engine === 'psych' || profile.engine === 'vslice';
+    return profile.engine === target;
+  }
+
+  function summarizeProfile(profile, target) {
+    const same = profile.engine === target;
+    if (target === 'vslice' && profile.engine === 'psych') return 'Có thể chuyển Psych → V-Slice 0.8.8. Những API Lua/custom gameplay không tương đương sẽ được ghi trong báo cáo.';
+    if (same) return 'Nguồn đã cùng engine đích. Công cụ sẽ đóng gói lại và giữ nguyên đường dẫn/tài nguyên, không sửa chart hoặc script.';
+    if (profile.engine === 'vslice' && target === 'vslice') return 'Nguồn đã là V-Slice; chỉ cần giữ nguyên cấu trúc và đóng gói lại.';
+    return 'Không có bộ chuyển đổi chéo từ ' + profile.label + ' sang ' + targetLabel(target) + '. Công cụ sẽ không tạo ZIP giả dạng tương thích.';
+  }
+
+  async function scanVSliceProfile(fs, profile) {
+    const grouped = new Map();
+    for (const chartPath of profile.chartFiles || []) {
+      const relative = chartPath.slice((profile.root + 'data/songs/').length);
+      const songId = relative.split('/')[0];
+      if (!grouped.has(songId)) grouped.set(songId, []);
+      grouped.get(songId).push(chartPath);
+    }
+    const songs = [];
+    let chartCount = 0, noteCount = 0;
+    for (const [id, paths] of grouped) {
+      const entry = { id, difficulties: [], notes: 0, sourceEvents: 0, stages: [] };
+      for (const path of paths) {
+        try {
+          const data = safeJSON(await fs.text(path), path);
+          const notes = data && data.notes && typeof data.notes === 'object' ? data.notes : {};
+          for (const [diff, rows] of Object.entries(notes)) {
+            if (!Array.isArray(rows)) continue;
+            entry.difficulties.push(diff);
+            entry.notes += rows.length;
+            chartCount++;
+          }
+          entry.sourceEvents += Array.isArray(data.events) ? data.events.length : 0;
+        } catch (_) { /* bad source chart is counted in profile diagnostics */ }
+      }
+      entry.difficulties = [...new Set(entry.difficulties)];
+      noteCount += entry.notes;
+      songs.push(entry);
+    }
+    return { songs, chartCount, noteCount, eventCount: songs.reduce((n, x) => n + x.sourceEvents, 0) };
+  }
+
   async function analyzeSelectedFile() {
     const file = fileInput.files && fileInput.files[0];
     if (!file) { logEl.textContent = 'Hãy chọn một tệp ZIP mod trước.'; setStatus('Chưa chọn tệp', 'idle'); return; }
@@ -312,8 +534,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
     const key = fileKey(file);
     if (cachedArchive && cachedArchive.key === key) {
-      setStatus('Đã phân tích', 'good');
-      goButton.disabled = false;
+      const target = targetEngineEl ? targetEngineEl.value : 'vslice';
+      const supported = canConvertProfile(cachedArchive.profile, target);
+      setStatus(supported ? 'Sẵn sàng xử lý' : 'Khác engine đích', supported ? 'good' : 'bad');
+      goButton.disabled = !supported;
       return;
     }
 
@@ -325,94 +549,118 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     logEl.textContent = '';
     resetProgress();
     setStatus('Đang đọc ZIP…', 'busy');
-    setProgress(8, 'Đang đọc tệp ZIP…');
+    setProgress(8, 'Đang đọc ZIP…');
     log('Tệp: ' + file.name + ' (' + (file.size / 1048576).toFixed(1) + ' MB)');
-    if (file.size > 100 * 1024 * 1024) {
-      log('Cảnh báo: ZIP lớn hơn 100 MB. Trình duyệt điện thoại có thể cần nhiều RAM; không chuyển ứng dụng sang nền trong lúc xử lý.');
-    }
+    if (file.size > 100 * 1024 * 1024) log('Cảnh báo: ZIP lớn hơn 100 MB. Điện thoại có thể thiếu RAM; không chuyển ứng dụng sang nền trong lúc xử lý.');
 
     try {
       const zip = await JSZip.loadAsync(await file.arrayBuffer(), { checkCRC32: false, createFolders: false });
-      setProgress(38, 'Đang kiểm tra cấu trúc…');
+      setProgress(32, 'Đang kiểm tra cấu trúc và đường dẫn…');
       const fs = createFS(zip);
-      if (fs.paths.length > 25000) throw new Error('ZIP có quá nhiều tệp (' + fs.paths.length + '). Giới hạn an toàn của web app là 25.000 tệp.');
+      if (fs.paths.length > 25000) throw new Error('ZIP có quá nhiều tệp (' + fs.paths.length + '). Giới hạn an toàn là 25.000 tệp.');
       const totalUncompressed = Object.values(zip.files).reduce((sum, entry) => sum + (!entry.dir && entry._data && Number(entry._data.uncompressedSize) || 0), 0);
       if (totalUncompressed > 900 * 1024 * 1024) throw new Error('Tổng dung lượng giải nén vượt giới hạn an toàn 900 MB.');
+      const oversized = Object.entries(zip.files).find(([path, entry]) => !entry.dir && entry._data && Number(entry._data.uncompressedSize) > 350 * 1024 * 1024);
+      if (oversized) throw new Error('Tệp bên trong ZIP quá lớn để xử lý an toàn trên trình duyệt: ' + oversized[0]);
 
-      const root = findModRoot(fs);
-      if (root === null) {
-        const executable = fs.paths.some(p => /\.exe$/i.test(p));
-        throw new Error(executable
-          ? 'Tệp này có vẻ là bản game PC chứa EXE, không phải gói mod Psych Engine. Hãy chọn ZIP mod, không chọn bộ cài game.'
-          : 'Không tìm thấy cấu trúc songs/<tên-bài>/Inst.ogg hoặc inst.ogg. Đây có thể không phải mod Psych Engine dạng ZIP.');
+      const profile = detectSourceProfile(fs);
+      const root = profile.root || '';
+      if (profile.engine === 'unknown') {
+        throw new Error('Không nhận diện được mod: ' + profile.label + '. ' + profile.reasons.join('; ') + '. Hãy gửi ZIP chứa thư mục mod đã giải nén (không phải APK/EXE của cả game).');
       }
-
-      const songIds = listSongIds(fs, root);
-      if (!songIds.length) throw new Error('Đã tìm thấy thư mục tài nguyên nhưng không có bài hát hợp lệ.');
+      const psych = profile.engine === 'psych';
+      const vslice = profile.engine === 'vslice';
+      const songIds = psych ? listSongIds(fs, root) : (vslice ? listVSliceSongs(profile) : []);
       const scan = {
-        fileCount: fs.paths.length,
-        uncompressedMB: (totalUncompressed / 1048576).toFixed(1),
-        sourceRoot: root || '(thư mục gốc ZIP)',
-        songs: [],
-        characterIds: fs.paths.map(p => p.slice(root.length).match(/^characters\/([^/]+)\.json$/i)?.[1]).filter(Boolean),
-        stageJson: fs.paths.filter(p => p.toLowerCase().startsWith((root + 'stages/').toLowerCase()) && /\.json$/i.test(p)).map(p => p.slice(root.length)),
-        stageLua: fs.paths.filter(p => p.toLowerCase().startsWith((root + 'stages/').toLowerCase()) && /\.lua$/i.test(p)).map(p => p.slice(root.length)),
-        luaFiles: fs.paths.filter(p => p.toLowerCase().startsWith(root.toLowerCase()) && /\.lua$/i.test(p)).map(p => p.slice(root.length)),
-        customEvents: fs.paths.filter(p => p.toLowerCase().startsWith((root + 'custom_events/').toLowerCase()) && /\.lua$/i.test(p)).length,
-        customNoteTypes: fs.paths.filter(p => p.toLowerCase().startsWith((root + 'custom_notetypes/').toLowerCase()) && /\.lua$/i.test(p)).length,
-        imageCount: fs.paths.filter(p => p.toLowerCase().startsWith((root + 'images/').toLowerCase()) && /\.(png|jpg|jpeg|webp)$/i.test(p)).length,
-        soundCount: fs.paths.filter(p => p.toLowerCase().startsWith((root + 'sounds/').toLowerCase()) && /\.(ogg|wav|mp3)$/i.test(p)).length,
-        warnings: []
+        engine: profile.label, engineKey: profile.engine, confidence: profile.confidence,
+        profileReasons: profile.reasons, sourceRoot: root || '(thư mục gốc ZIP)',
+        fileCount: fs.paths.length, uncompressedMB: (totalUncompressed / 1048576).toFixed(1),
+        songs: [], characterIds: [], stageJson: [], stageLua: [], luaFiles: [],
+        customEvents: 0, customNoteTypes: 0, imageCount: 0, soundCount: 0,
+        warnings: [ ...(fs.unsafePaths || []).map(p => 'Bỏ qua đường dẫn không an toàn: ' + p), ...(fs.collisions || []).map(c => 'Trùng đường dẫn không phân biệt hoa/thường; giữ bản đầu tiên: ' + c.first + ' | bỏ: ' + c.second) ]
       };
-      const allStages = new Set();
-      setProgress(52, 'Đang đọc chart và dữ liệu…');
-      for (let i = 0; i < songIds.length; i++) {
-        const songId = songIds[i];
-        const chartFiles = getChartFiles(fs, root, songId);
-        const entry = { id: songId, difficulties: [], notes: 0, sourceEvents: 0, stages: [] };
-        for (const chartPath of chartFiles) {
-          try {
-            const parsed = safeJSON(await fs.text(chartPath), chartPath);
-            const song = parsed && parsed.song && typeof parsed.song === 'object' ? parsed.song : parsed;
-            if (!song || !Array.isArray(song.notes)) continue;
-            const diff = difficultyFromPath(chartPath, songId);
-            entry.difficulties.push(diff);
-            entry.notes += countNotes(song);
-            entry.sourceEvents += normalizeEventRows(Array.isArray(song.events) ? song.events : []).length;
-            const stage = String(song.stage || 'mainStage');
-            entry.stages.push(stage); allStages.add(stage);
-          } catch (error) { scan.warnings.push(error.message); }
+
+      if (psych) {
+        scan.characterIds = fs.paths.map(p => p.slice(root.length).match(/^characters\/([^/]+)\.json$/i)?.[1]).filter(Boolean);
+        scan.stageJson = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'stages/').toLowerCase()) && /\.json$/i.test(p)).map(p => p.slice(root.length));
+        scan.stageLua = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'stages/').toLowerCase()) && /\.lua$/i.test(p)).map(p => p.slice(root.length));
+        scan.luaFiles = fs.paths.filter(p => p.toLowerCase().startsWith(root.toLowerCase()) && /\.lua$/i.test(p)).map(p => p.slice(root.length));
+        scan.customEvents = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'custom_events/').toLowerCase()) && /\.lua$/i.test(p)).length;
+        scan.customNoteTypes = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'custom_notetypes/').toLowerCase()) && /\.lua$/i.test(p)).length;
+        scan.imageCount = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'images/').toLowerCase()) && /\.(png|jpg|jpeg|webp)$/i.test(p)).length;
+        scan.soundCount = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'sounds/').toLowerCase()) && /\.(ogg|wav|mp3)$/i.test(p)).length;
+        const allStages = new Set();
+        setProgress(45, 'Đang đọc chart Psych Engine…');
+        for (let i = 0; i < songIds.length; i++) {
+          const songId = songIds[i];
+          const chartFiles = getChartFiles(fs, root, songId);
+          const entry = { id: songId, difficulties: [], notes: 0, sourceEvents: 0, stages: [] };
+          for (const chartPath of chartFiles) {
+            try {
+              const parsed = safeJSON(await fs.text(chartPath), chartPath);
+              const song = parsed && parsed.song && typeof parsed.song === 'object' ? parsed.song : parsed;
+              if (!song || !Array.isArray(song.notes)) continue;
+              const diff = difficultyFromPath(chartPath, songId);
+              entry.difficulties.push(diff);
+              entry.notes += countNotes(song);
+              entry.sourceEvents += normalizeEventRows(Array.isArray(song.events) ? song.events : []).length;
+              const stage = String(song.stage || 'mainStage');
+              entry.stages.push(stage); allStages.add(stage);
+            } catch (error) { scan.warnings.push(error.message); }
+          }
+          const externalPath = root + 'data/' + songId + '/events.json';
+          if (fs.has(externalPath)) {
+            try {
+              const ext = safeJSON(await fs.text(externalPath), externalPath);
+              const rows = ext.song && Array.isArray(ext.song.events) ? ext.song.events : (Array.isArray(ext.events) ? ext.events : []);
+              entry.sourceEvents += normalizeEventRows(rows).length;
+            } catch (error) { scan.warnings.push(error.message); }
+          }
+          entry.difficulties = [...new Set(entry.difficulties)];
+          entry.stages = [...new Set(entry.stages)];
+          scan.songs.push(entry);
+          setProgress(45 + (i + 1) / Math.max(1, songIds.length) * 32, 'Đã quét ' + (i + 1) + '/' + songIds.length + ' bài…');
         }
-        const externalPath = root + 'data/' + songId + '/events.json';
-        if (fs.has(externalPath)) {
-          try {
-            const ext = safeJSON(await fs.text(externalPath), externalPath);
-            const rows = ext.song && Array.isArray(ext.song.events) ? ext.song.events : (Array.isArray(ext.events) ? ext.events : []);
-            entry.sourceEvents += normalizeEventRows(rows).length;
-          } catch (error) { scan.warnings.push(error.message); }
-        }
-        entry.difficulties = [...new Set(entry.difficulties)];
-        entry.stages = [...new Set(entry.stages)];
-        scan.songs.push(entry);
-        setProgress(52 + (i + 1) / songIds.length * 28, 'Đã quét ' + (i + 1) + '/' + songIds.length + ' bài…');
+        scan.stageIds = [...allStages];
+      } else if (vslice) {
+        const sliceScan = await scanVSliceProfile(fs, profile);
+        scan.songs = sliceScan.songs;
+        scan.chartCount = sliceScan.chartCount;
+        scan.noteCount = sliceScan.noteCount;
+        scan.eventCount = sliceScan.eventCount;
+        scan.luaFiles = fs.paths.filter(p => p.toLowerCase().startsWith(root.toLowerCase()) && /\.(lua|hscript|hx)$/i.test(p)).map(p => p.slice(root.length));
+        scan.luaCount = scan.luaFiles.length;
+        scan.imageCount = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'images/').toLowerCase()) && /\.(png|jpg|jpeg|webp)$/i.test(p)).length;
+        if (!scan.songs.length) scan.warnings.push('Có manifest V-Slice nhưng không đọc được chart bài hát hợp lệ.');
+      } else {
+        scan.luaFiles = fs.paths.filter(p => p.toLowerCase().startsWith(root.toLowerCase()) && /\.(lua|hscript|hx)$/i.test(p)).map(p => p.slice(root.length));
+        scan.luaCount = scan.luaFiles.length;
+        scan.imageCount = fs.paths.filter(p => /\.(png|jpg|jpeg|webp)$/i.test(p)).length;
+        scan.soundCount = fs.paths.filter(p => /\.(ogg|wav|mp3)$/i.test(p)).length;
+        scan.songs = [];
+        scan.warnings.push('Đây là kiểm tra cấu trúc cơ bản; công cụ không tự dịch chart hoặc script engine này sang engine khác.');
       }
-      scan.stageIds = [...allStages];
-      scan.luaCount = scan.luaFiles.length;
-      scan.chartCount = scan.songs.reduce((sum, song) => sum + song.difficulties.length, 0);
-      scan.noteCount = scan.songs.reduce((sum, song) => sum + song.notes, 0);
-      scan.eventCount = scan.songs.reduce((sum, song) => sum + song.sourceEvents, 0);
+      scan.chartCount = scan.chartCount ?? scan.songs.reduce((sum, song) => sum + song.difficulties.length, 0);
+      scan.noteCount = scan.noteCount ?? scan.songs.reduce((sum, song) => sum + song.notes, 0);
+      scan.eventCount = scan.eventCount ?? scan.songs.reduce((sum, song) => sum + song.sourceEvents, 0);
       scan.characterIds = [...new Set(scan.characterIds)];
-      cachedArchive = { key, zip, fs, root, scan, fileName: file.name };
+      scan.luaCount = scan.luaCount ?? scan.luaFiles.length;
+      const target = targetEngineEl ? targetEngineEl.value : 'vslice';
+      const supported = canConvertProfile(profile, target);
+      cachedArchive = { key, zip, fs, root, scan, profile, fileName: file.name, totalUncompressed };
       renderScan(scan, file);
       setProgress(100, 'Phân tích hoàn tất');
-      setStatus('Sẵn sàng chuyển', 'good');
-      goButton.disabled = false;
-      log('Phân tích hoàn tất: ' + scan.songs.length + ' bài, ' + scan.chartCount + ' chart, ' + scan.noteCount.toLocaleString('vi-VN') + ' nốt.');
-      log('Lua: ' + scan.luaCount + ' tệp; event nguồn: ' + scan.eventCount + '.');
-      log('Dữ liệu chỉ được đọc trong trình duyệt của bạn; web app không tải ZIP lên máy chủ.');
+      setStatus(supported ? 'Sẵn sàng xử lý' : 'Khác engine đích', supported ? 'good' : 'bad');
+      goButton.disabled = !supported;
+      log('Nhận diện: ' + profile.label + ' (' + profile.confidence + ' tin cậy).');
+      log('Thành phần: ' + scan.songs.length + ' bài, ' + scan.chartCount + ' chart, ' + scan.noteCount.toLocaleString('vi-VN') + ' nốt.');
+      log('Đích: ' + targetLabel(target) + '. ' + summarizeProfile(profile, target));
+      if (scan.luaCount) log('Phát hiện ' + scan.luaCount + ' script. Script được đọc tĩnh, tuyệt đối không thực thi.');
+      log('ZIP được đọc và xử lý cục bộ trong trình duyệt; không tải lên máy chủ.');
+      if (!supported) log('Hãy đổi engine đích về đúng engine nguồn hoặc chọn mod nguồn khác.');
     } catch (error) {
       cachedArchive = null;
-      setStatus('Không đọc được ZIP', 'bad');
+      setStatus('Không thể xử lý ZIP', 'bad');
       log('LỖI PHÂN TÍCH: ' + (error && error.message ? error.message : String(error)));
       setProgress(0, 'Không hoàn tất');
     } finally {
@@ -424,29 +672,38 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!scanPanel) return;
     const cards = [
       ['Bài hát', scan.songs.length, 'music'],
-      ['Chart', scan.chartCount, 'chart'],
-      ['Nốt', scan.noteCount.toLocaleString('vi-VN'), 'notes'],
+      ['Chart', scan.chartCount || 0, 'chart'],
+      ['Nốt', (scan.noteCount || 0).toLocaleString('vi-VN'), 'notes'],
       ['Nhân vật', scan.characterIds.length, 'character'],
-      ['Lua', scan.luaCount, 'lua'],
-      ['Sự kiện nguồn', scan.eventCount, 'events']
+      ['Script', scan.luaCount || 0, 'lua'],
+      ['Sự kiện nguồn', scan.eventCount || 0, 'events']
     ];
     scanStats.innerHTML = cards.map(([label, value]) => '<div class="stat-card"><span>' + label + '</span><strong>' + value + '</strong></div>').join('');
-    scanSongList.innerHTML = scan.songs.map(song => '<div class="song-row"><div><strong>' + escapeHtml(song.id) + '</strong><small>' + escapeHtml(song.difficulties.join(' · ') || 'Chưa có chart hợp lệ') + '</small></div><div class="song-count">' + song.notes.toLocaleString('vi-VN') + '<small>nốt</small></div></div>').join('');
+    scanSongList.innerHTML = scan.songs.length
+      ? scan.songs.map(song => '<div class="song-row"><div><strong>' + escapeHtml(song.id) + '</strong><small>' + escapeHtml((song.difficulties || []).join(' · ') || 'Chưa có chart hợp lệ') + '</small></div><div class="song-count">' + (song.notes || 0).toLocaleString('vi-VN') + '<small>nốt</small></div></div>').join('')
+      : '<div class="song-row"><div><strong>Không có bảng chart để thống kê</strong><small>Gói này vẫn có thể đóng gói nguyên trạng nếu trùng engine đích.</small></div></div>';
+    $('scanEngine').textContent = 'Engine nguồn: ' + scan.engine + ' · Độ tin cậy nhận diện: ' + scan.confidence + ' · ' + (scan.profileReasons || []).join(' / ');
     $('scanMeta').textContent = scan.fileCount.toLocaleString('vi-VN') + ' tệp · ' + scan.uncompressedMB + ' MB sau giải nén · thư mục nguồn: ' + scan.sourceRoot;
-    $('scanResources').textContent = scan.characterIds.length + ' nhân vật · ' + scan.stageJson.length + ' stage JSON · ' + scan.stageLua.length + ' stage Lua · ' + scan.customEvents + ' custom event Lua · ' + scan.customNoteTypes + ' custom note type Lua · ' + scan.imageCount + ' ảnh · ' + scan.soundCount + ' âm thanh';
-    const warning = file.size > 100 * 1024 * 1024 ? 'ZIP lớn: điện thoại có thể thiếu bộ nhớ khi đóng gói. ' : '';
-    $('scanWarning').textContent = warning + (scan.luaCount ? 'Có ' + scan.luaCount + ' tệp Lua. Chúng chỉ được phân tích tĩnh; không thể bảo đảm dịch nguyên trạng logic Lua sang V-Slice.' : 'Không phát hiện tệp Lua.');
+    $('scanResources').textContent = (scan.characterIds.length || 0) + ' nhân vật · ' + (scan.stageJson.length || 0) + ' stage JSON · ' + (scan.stageLua.length || 0) + ' stage Lua · ' + (scan.customEvents || 0) + ' custom event · ' + (scan.customNoteTypes || 0) + ' custom note type · ' + (scan.imageCount || 0) + ' ảnh · ' + (scan.soundCount || 0) + ' âm thanh';
+    const target = targetEngineEl ? targetEngineEl.value : 'vslice';
+    const warningParts = [];
+    if (file.size > 100 * 1024 * 1024) warningParts.push('ZIP lớn: điện thoại có thể thiếu bộ nhớ khi đóng gói.');
+    warningParts.push(summarizeProfile({ engine: scan.engineKey, label: scan.engine }, target));
+    if (scan.luaCount) warningParts.push('Có ' + scan.luaCount + ' script; công cụ không thực thi và không tự dịch logic script.');
+    if (scan.warnings && scan.warnings.length) warningParts.push(scan.warnings.slice(0, 5).join(' · '));
+    $('scanWarning').textContent = warningParts.join(' ');
     scanPanel.hidden = false;
   }
 
   function difficultyFromPath(path, songId) {
-    const base = path.split('/').pop().replace(/\.json$/i, '');
-    let diff = base.toLowerCase() === songId.toLowerCase()
-      ? 'normal'
-      : base.slice(songId.length + 1).toLowerCase();
+    const base = path.split('/').pop().replace(/\.json$/i, '').toLowerCase();
+    const song = String(songId || '').toLowerCase();
+    let diff = 'normal';
+    if (base === song || base === 'chart' || base === 'song') diff = 'normal';
+    else if (base.startsWith(song + '-')) diff = base.slice(song.length + 1);
+    else diff = base;
     diff = slug(diff || 'normal');
     if (diff === 'full-easier' || diff === 'full_easy') diff = 'easier';
-    // FNF's standard IDs stay untouched; custom labels such as FULL remain custom IDs.
     return diff;
   }
 
@@ -709,6 +966,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // charGeom lưu kích thước khung idle (đã nhân scale) để đổi hệ tọa độ trong stage.
   const charGeom = {};
   const stageCast = {};
+  // Official Psych Engine -> V-Slice names for the six shared base-game stages.
+  // Several later/base stages keep the same ID in both engines.
+  const PSYCH_VSLICE_STAGE_MAP = Object.freeze({
+    stage: 'mainStage', mainstage: 'mainStage',
+    spooky: 'spookyMansion', philly: 'phillyTrain', limo: 'limoRide',
+    mall: 'mallXmas', tank: 'tankmanBattlefield',
+    school: 'school', schoolevil: 'schoolEvil', mallevil: 'mallEvil',
+    phillystreets: 'phillyStreets', phillyblazin: 'phillyBlazin'
+  });
+  const PSYCH_PIXEL_STAGE_IDS = new Set(['school', 'schoolevil']);
+
   function idleFrameSize(xmlText, prefix, scale) {
     const tags = String(xmlText || '').match(/<SubTexture\b[^>]*>/g) || [];
     const attr = (tag, name) => { const m = tag.match(new RegExp('\\b' + name + '="(-?[0-9.]+)"')); return m ? Number(m[1]) : null; };
@@ -725,6 +993,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!stageId || stageId.toLowerCase() === 'mainstage') return false;
     const stageJsonPath = root + 'stages/' + stageId + '.json';
     const stageLuaPath = root + 'stages/' + stageId + '.lua';
+    if (Object.prototype.hasOwnProperty.call(PSYCH_VSLICE_STAGE_MAP, stageId.toLowerCase())) {
+      if (fs.has(stageJsonPath) || fs.has(stageLuaPath)) {
+        report.warnings.push('Stage ' + stageId + ' trùng tên sân khấu tích hợp. Metadata được ánh xạ sang stage V-Slice tương ứng; các thay đổi riêng trong stages/' + stageId + '.json/.lua không ghi đè sân khấu mặc định và cần dựng lại thủ công nếu mod có chỉnh sửa.');
+      }
+      return false;
+    }
     if (!fs.has(stageJsonPath) && !fs.has(stageLuaPath)) {
       report.warnings.push('Không có stages/' + stageId + '.json hoặc .lua; bài hát vẫn trỏ tới stage này nhưng stage sẽ không được dựng.');
       return false;
@@ -739,9 +1013,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const props = [];
     let order = 0;
     for (const sprite of sprites) {
-      const extensionBase = 'images/' + sprite.image;
-      const targetName = sprite.image.split('/').pop();
-      const targetAssetPath = 'stages/' + slug(stageId) + '/' + targetName;
+      const imageRelative = cleanPath(String(sprite.image || '').replace(/\.(png|xml|txt)$/i, ''));
+      if (!isSafeRelativePath(imageRelative)) {
+        report.warnings.push('Stage prop ' + sprite.name + ': đường dẫn ảnh không an toàn; đã bỏ prop này.');
+        continue;
+      }
+      const extensionBase = 'images/' + imageRelative;
+      const targetAssetPath = 'stages/' + slug(stageId) + '/' + imageRelative.split('/').map(slug).filter(Boolean).join('/');
       const copiedPng = await copyFile(fs, root, extensionBase + '.png', out, 'shared/images/' + targetAssetPath + '.png');
       const copiedXml = await copyFile(fs, root, extensionBase + '.xml', out, 'shared/images/' + targetAssetPath + '.xml');
       const copiedTxt = await copyFile(fs, root, extensionBase + '.txt', out, 'shared/images/' + targetAssetPath + '.txt');
@@ -867,10 +1145,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const iconSource = firstExisting(fs, iconCandidates.map((p) => root + p));
       if (iconSource) {
         const iconBin = await fs.bin(iconSource);
-        // Vị trí icon phụ thuộc bản game: ghi ở cả 3 nơi V-Slice có thể đọc.
-        out.set('images/healthIcons/' + healthIconId + '.png', { bin: iconBin });
-        out.set('preload/images/healthIcons/' + healthIconId + '.png', { bin: iconBin });
-        out.set('shared/images/healthIcons/' + healthIconId + '.png', { bin: iconBin });
+        // FIX5: đúng bố cục mod mẫu Stargazer: images/icons/icon-<id>.png + images/freeplay/icons/<id>pixel.png
+        out.set('images/icons/icon-' + healthIconId + '.png', { bin: iconBin });
+        const fpIcon = await makeFreeplayIcon(iconBin);
+        if (fpIcon) out.set('images/freeplay/icons/' + charId + 'pixel.png', { bin: fpIcon });
+        else report.warnings.push('Character ' + charId + ': không tạo được icon Freeplay (50x50).');
+      } else {
+        report.warnings.push('Character ' + charId + ': không tìm thấy health icon nguồn.');
       }
       report.convertedCharacters.push(charId);
     }
@@ -893,10 +1174,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     report.sourceRoot = root || '(thư mục gốc ZIP)';
     const levelSongs = [];
     const stageIds = new Set();
+    const usedOutputSongIds = new Set();
     Object.keys(stageCast).forEach((k) => delete stageCast[k]);
     Object.keys(charGeom).forEach((k) => delete charGeom[k]);
 
     for (const songId of songIds) {
+      const baseSid = slug(songId); // V-Slice song IDs are lowercase slugs.
+      let sid = baseSid;
+      let suffix = 2;
+      while (usedOutputSongIds.has(sid)) sid = baseSid + '-' + suffix++;
+      usedOutputSongIds.add(sid);
+      if (sid !== baseSid) report.warnings.push('Tên bài hát "' + songId + '" trùng ID sau khi chuẩn hóa; đã đổi ID đầu ra thành "' + sid + '" để tránh ghi đè dữ liệu.')
       const chartFiles = getChartFiles(fs, root, songId);
       if (!chartFiles.length) {
         report.warnings.push(songId + ': có nhạc nhưng không tìm thấy chart JSON trực tiếp trong data/' + songId + '/.');
@@ -998,7 +1286,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       // Audio
       const sourceSongFolder = root + 'songs/' + songId + '/';
       const instrumental = firstExisting(fs, [sourceSongFolder + 'Inst.ogg', sourceSongFolder + 'inst.ogg', sourceSongFolder + 'Instrumental.ogg']);
-      if (instrumental) out.set('songs/' + songId + '/Inst.ogg', { bin: await fs.bin(instrumental) });
+      if (instrumental) out.set('songs/' + sid + '/Inst.ogg', { bin: await fs.bin(instrumental) });
       else report.warnings.push(songId + ': thiếu Inst.ogg.');
 
       const playerId = String(firstSong.player1 || 'bf');
@@ -1009,15 +1297,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const playerVocals = [];
       const opponentVocals = [];
       if (playerVoice) {
-        out.set('songs/' + songId + '/Voices-' + playerId + '.ogg', { bin: await fs.bin(playerVoice) });
+        out.set('songs/' + sid + '/Voices-' + playerId + '.ogg', { bin: await fs.bin(playerVoice) });
         playerVocals.push(playerId);
       }
       if (opponentVoice) {
-        out.set('songs/' + songId + '/Voices-' + opponentId + '.ogg', { bin: await fs.bin(opponentVoice) });
+        out.set('songs/' + sid + '/Voices-' + opponentId + '.ogg', { bin: await fs.bin(opponentVoice) });
         opponentVocals.push(opponentId);
       }
       if (!playerVoice && !opponentVoice && combinedVoice) {
-        out.set('songs/' + songId + '/Voices-' + playerId + '.ogg', { bin: await fs.bin(combinedVoice) });
+        out.set('songs/' + sid + '/Voices-' + playerId + '.ogg', { bin: await fs.bin(combinedVoice) });
         playerVocals.push(playerId);
         report.warnings.push(songId + ': chỉ có một file Voices.ogg trộn chung; đã giữ nguyên thành Voices-' + playerId + '.ogg, không thể tách giọng hai nhân vật khi không có stem riêng.');
       }
@@ -1027,7 +1315,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         scrollSpeed: {},
         events: firstConverted.events,
         notes: {},
-        generatedBy: 'Psych Engine to FNF V-Slice 0.8.8 Converter'
+        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.0'
       };
       const diffIds = Object.keys(chartDiffs);
       for (const diff of diffIds) {
@@ -1035,15 +1323,34 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         chart.notes[diff] = chartDiffs[diff].notes;
       }
       chart.scrollSpeed.default = chartDiffs[diffIds[0]].speed;
-      out.set('data/songs/' + songId + '/' + songId + '-chart.json', { text: JSON.stringify(chart, null, 2) });
+      out.set('data/songs/' + sid + '/' + sid + '-chart.json', { text: JSON.stringify(chart, null, 2) });
 
       let stageHidesGf = false;
+      let stageLegacyData = {};
+      const rawStage = String(firstSong.stage || 'stage');
+      const stageJsonSrc = root + 'stages/' + rawStage + '.json';
+      const stageLuaSrc = root + 'stages/' + rawStage + '.lua';
       try {
-        const stageJsonSrc = root + 'stages/' + String(firstSong.stage || 'mainStage') + '.json';
-        if (fs.has(stageJsonSrc)) stageHidesGf = !!safeJSON(await fs.text(stageJsonSrc), stageJsonSrc).hide_girlfriend;
-      } catch (error) { /* bỏ qua: giữ gf */ }
+        if (fs.has(stageJsonSrc)) {
+          stageLegacyData = safeJSON(await fs.text(stageJsonSrc), stageJsonSrc);
+          stageHidesGf = !!stageLegacyData.hide_girlfriend;
+        }
+      } catch (error) { report.warnings.push('Không đọc được stage JSON ' + stageJsonSrc + ': ' + error.message); }
       const girlfriendId = String(firstSong.gfVersion || firstSong.player3 || 'gf');
       const charExists = (id) => fs.has(root + 'characters/' + id + '.json') || ['bf','dad','gf'].includes(id);
+      const stageKey = rawStage.toLowerCase();
+      const hasCustomStageData = fs.has(stageJsonSrc) || fs.has(stageLuaSrc);
+      const mappedStage = PSYCH_VSLICE_STAGE_MAP[stageKey];
+      let stageOutId;
+      if (mappedStage) {
+        stageOutId = mappedStage;
+      } else if (hasCustomStageData) {
+        stageOutId = slug(rawStage);
+      } else {
+        stageOutId = 'mainStage';
+        report.warnings.push(songId + ': stage "' + rawStage + '" không có stages/' + rawStage + '.json/.lua và không nằm trong danh sách stage tích hợp đã biết; tạm dùng mainStage để tránh trỏ tới stage không tồn tại.');
+      }
+      const stageIsPixel = !!(stageLegacyData.isPixelStage || stageLegacyData.isPixel || PSYCH_PIXEL_STAGE_IDS.has(stageKey));
       const metadata = {
         version: '2.2.4',
         songName: typeof firstSong.song === 'string' ? firstSong.song : songId,
@@ -1058,18 +1365,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             instrumental: '', altInstrumentals: [],
             opponentVocals, playerVocals
           },
-          stage: String(firstSong.stage || 'mainStage'),
-          noteStyle: 'funkin',
+          stage: stageOutId,
+          noteStyle: stageIsPixel ? 'pixel' : 'funkin',
           ratings: Object.fromEntries(diffIds.map((d) => [d, Number.isFinite(Number(firstSong.rating)) && Number(firstSong.rating) >= 0 ? Number(firstSong.rating) : 0])),
-          album: null,
+          album: 'volume1', stickerPack: 'default',
           previewStart: 0, previewEnd: 15000
         },
-        generatedBy: 'Psych Engine to FNF V-Slice 0.8.8 Converter',
+        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.0',
         timeFormat: 'ms',
         timeChanges: firstConverted.timeChanges
       };
-      out.set('data/songs/' + songId + '/' + songId + '-metadata.json', { text: JSON.stringify(metadata, null, 2) });
-      levelSongs.push(songId);
+      out.set('data/songs/' + sid + '/' + sid + '-metadata.json', { text: JSON.stringify(metadata, null, 2) });
+      levelSongs.push(sid);
       report.songs.push({ ...songReport, eventCount: firstConverted.events.length });
       if (firstConverted.notes.length === 0) report.warnings.push(songId + ': chart có 0 nốt trong tệp gốc; converter không tự bịa nốt.');
     }
@@ -1077,15 +1384,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     await convertCharacters(fs, root, out, report);
     for (const stageId of stageIds) await convertStage(fs, root, stageId, out, report);
 
-    // Keep the pack cover as the custom level's title art, if supplied.
+    // FIX5: level LUÔN có titleAsset (thiếu sẽ làm Story Mode lỗi). Dùng pack.png nếu có, không thì tự vẽ từ tên mod.
+    const levelName = String(modName || 'Converted Psych Mod').replace(/\.zip$/i, '');
+    const levelSlug = slug(levelName);
+    const titleAsset = 'storymenu/titles/' + levelSlug;
     const packPng = firstExisting(fs, [root + 'pack.png', root + 'images/pack.png']);
-    let titleAsset = null;
-    if (packPng) {
-      titleAsset = 'storymenu/titles/' + slug(String(modName || 'converted-mod').replace(/\.zip$/i, ''));
-      const titleBin = await fs.bin(packPng);
-      out.set('images/' + titleAsset + '.png', { bin: titleBin });
-      out.set('preload/images/' + titleAsset + '.png', { bin: titleBin });
-    }
+    let titleBin = null;
+    if (packPng) titleBin = await fs.bin(packPng);
+    if (!titleBin) titleBin = await makeTitlePng(levelName);
+    if (titleBin) out.set('shared/images/' + titleAsset + '.png', { bin: titleBin });
+    else report.warnings.push('Không tạo được ảnh tiêu đề level; Story Mode có thể lỗi nếu level hiện.');
     if (levelSongs.length) {
       const level = {
         version: '1.0.0',
@@ -1095,7 +1403,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         visible: !!($('optStoryVisible') && $('optStoryVisible').checked),
         props: []
       };
-      if (titleAsset) level.titleAsset = titleAsset;
+      level.titleAsset = titleAsset;
       const levelId = slug(String(modName || 'converted-mod').replace(/\.zip$/i, ''));
       out.set('data/levels/' + levelId + '.json', { text: JSON.stringify(level, null, 2) });
       report.levels.push({ id: levelId, songs: level.songs, visible: level.visible });
@@ -1115,10 +1423,52 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return levelSongs.length > 0;
   }
 
+  async function preservePsychSourceFiles(fs, root, out, report) {
+    const blocked = /\.(exe|apk|aab|dll|so|bat|cmd|ps1|sh)$/i;
+    let copied = 0, skipped = 0;
+    for (const path of fs.paths) {
+      if (root && !path.toLowerCase().startsWith(root.toLowerCase())) continue;
+      const relative = root ? path.slice(root.length) : path;
+      if (!isSafeRelativePath(relative) || blocked.test(relative)) { skipped++; continue; }
+      out.set('_conversion_reference/psych-original/' + relative, { bin: await fs.bin(path) });
+      copied++;
+    }
+    report.originalFilesArchived = copied;
+    report.originalFilesSkipped = skipped;
+    report.warnings.push('Đã lưu ' + copied + ' tệp nguồn trong _conversion_reference/psych-original/. Các tệp này chỉ để tham khảo, không phải tài nguyên đã chuyển sang V-Slice.');
+    if (skipped) report.warnings.push('Không lưu ' + skipped + ' tệp thực thi/đường dẫn không an toàn trong bản tham khảo.');
+  }
+
+  async function repackModArchive(fs, root, out, report) {
+    const blockedExt = /\.(exe|apk|aab|dll|so|bat|cmd|ps1|sh)$/i;
+    let copied = 0;
+    let skipped = 0;
+    const normalizedRoot = String(root || '');
+    for (let i = 0; i < fs.paths.length; i++) {
+      const path = fs.paths[i];
+      const lowerPath = path.toLowerCase();
+      const lowerRoot = normalizedRoot.toLowerCase();
+      if (lowerRoot && !lowerPath.startsWith(lowerRoot)) continue;
+      const relative = normalizedRoot ? path.slice(normalizedRoot.length) : path;
+      if (!isSafeRelativePath(relative) || blockedExt.test(relative)) { skipped++; continue; }
+      out.set(relative, { bin: await fs.bin(path) });
+      copied++;
+      if (i % 150 === 0) setProgress(15 + (i / Math.max(1, fs.paths.length)) * 35, 'Đang giữ tài nguyên gốc: ' + copied + ' tệp…');
+    }
+    report.filesPreserved = copied;
+    report.filesSkipped = skipped;
+    if (skipped) report.warnings.push('Đã bỏ qua ' + skipped + ' đường dẫn không an toàn hoặc tệp thực thi; không sao chép APK/EXE/DLL/SO/script shell vào mod.');
+    report.warnings.push('Đã giữ nguyên định dạng và nội dung của engine nguồn. Đây không phải chuyển đổi phiên bản engine; những API riêng của bản game đích vẫn có thể cần sửa thủ công.');
+    return copied > 0;
+  }
+
   function buildReport(report) {
     const summaries = [];
-    summaries.push('KẾT QUẢ CHUYỂN ĐỔI V-SLICE ' + VERSION);
-    summaries.push('Nguồn: ' + report.sourceRoot);
+    summaries.push('BÁO CÁO FNF UNIVERSAL MOD CONVERTER');
+    summaries.push('Engine nguồn: ' + (report.sourceEngine || 'không rõ'));
+    summaries.push('Engine đích: ' + (report.targetEngine || 'không rõ'));
+    summaries.push('Chế độ: ' + (report.conversionMode || 'chưa xác định'));
+    summaries.push('Thư mục nguồn: ' + report.sourceRoot);
     summaries.push('Bài hát được tạo: ' + report.songs.length);
     summaries.push('Nhân vật được tạo: ' + report.convertedCharacters.length + (report.convertedCharacters.length ? ' (' + report.convertedCharacters.join(', ') + ')' : ''));
     summaries.push('Sân khấu được tạo: ' + report.convertedStages.length);
@@ -1183,7 +1533,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return {
       sourceRoot: '', songs: [], levels: [], convertedCharacters: [], convertedStages: [],
       unsupportedEvents: {}, unsupportedEventSamples: [], unsupportedNoteKinds: {},
-      noteKinds: {}, invalidNotes: 0, warnings: [], errors: [], unsupportedScripts: [], luaAnalysis: []
+      noteKinds: {}, invalidNotes: 0, warnings: [], errors: [], unsupportedScripts: [], luaAnalysis: [],
+      sourceEngine: '', targetEngine: '', conversionMode: '', filesPreserved: 0, filesSkipped: 0, originalFilesArchived: 0, originalFilesSkipped: 0
     };
   }
 
@@ -1193,7 +1544,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     link.href = URL.createObjectURL(blob);
     link.download = name;
     link.textContent = label;
-    link.addEventListener('click', () => setTimeout(() => URL.revokeObjectURL(link.href), 60000), { once: true });
+    link.addEventListener('click', (event) => {
+      // Android WebView does not reliably download blob: URLs. Use the existing
+      // bridge so ZIP and report files are written directly to the Downloads folder.
+      if (window.Android && typeof window.Android.begin === 'function') {
+        event.preventDefault();
+        saveAndroid(blob, name, link).finally(() => URL.revokeObjectURL(link.href));
+      } else {
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      }
+    }, { once: true });
     parent.appendChild(link);
     return link;
   }
@@ -1207,74 +1567,97 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!cachedArchive || cachedArchive.key !== fileKey(file)) await analyzeSelectedFile();
     if (!cachedArchive || cachedArchive.key !== fileKey(file)) return;
 
+    const target = targetEngineEl ? targetEngineEl.value : 'vslice';
+    const profile = cachedArchive.profile;
+    if (!canConvertProfile(profile, target)) {
+      setStatus('Không tương thích engine', 'bad');
+      log('DỪNG: ' + summarizeProfile(profile, target));
+      return;
+    }
+
     goButton.disabled = true;
     analyzeButton.disabled = true;
-    setStatus('Đang chuyển đổi…', 'busy');
-    setProgress(4, 'Chuẩn bị chuyển đổi…');
-    log('\nBắt đầu tạo mod V-Slice 0.8.8…');
+    setStatus('Đang xử lý…', 'busy');
+    setProgress(4, 'Chuẩn bị tạo ZIP…');
+    log('\nBắt đầu xử lý ' + profile.label + ' → ' + targetLabel(target) + '…');
     const out = new Map();
     const report = emptyReport();
     try {
       const fs = cachedArchive.fs;
-      const localReport = emptyReport();
-      const ok = await convertOneMod(fs, out, file.name, localReport);
-      if (!ok) {
-        report.errors.push(...localReport.errors);
-        report.warnings.push(...localReport.warnings);
-        throw new Error(report.errors.join('\n') || 'Không tạo được mod từ ZIP này.');
-      }
-      Object.assign(report, localReport);
-      setProgress(58, 'Đang kiểm tra Lua và tài nguyên…');
-      log('✓ Đã chuyển dữ liệu bài hát, chart, nhân vật và stage có thể nhận diện.');
+      let conversionMode = '';
+      if (profile.engine === 'psych' && target === 'vslice') {
+        const localReport = emptyReport();
+        const ok = await convertOneMod(fs, out, file.name, localReport);
+        Object.assign(report, localReport);
+        if (!ok) throw new Error(report.errors.join('\n') || 'Không tạo được chart V-Slice từ ZIP này.');
+        conversionMode = 'Psych Engine → V-Slice 0.8.8 (chuyển chart / nhạc / nhân vật / stage hỗ trợ)';
+        log('✓ Đã tạo cấu trúc V-Slice từ dữ liệu Psych có thể nhận diện.');
 
-      // Optional source archive: kept outside runtime folders, so Psych Lua is not executed by V-Slice.
-      if ($('optLuaReference') && $('optLuaReference').checked) {
-        let copied = 0;
-        for (const path of fs.paths.filter(p => p.toLowerCase().startsWith(cachedArchive.root.toLowerCase()) && /\.lua$/i.test(p))) {
-          const relative = path.slice(cachedArchive.root.length);
-          if (!isSafeRelativePath(relative)) continue;
-          out.set('_conversion_reference/psych-lua/' + relative, { bin: await fs.bin(path) });
-          copied++;
-        }
-        report.luaReferenceIncluded = copied;
-        log('Đã lưu ' + copied + ' tệp Lua gốc vào _conversion_reference/psych-lua/ để tham khảo (không kích hoạt).');
+        if ($('optLuaReference') && $('optLuaReference').checked) {
+          let copied = 0;
+          for (const path of fs.paths.filter(p => p.toLowerCase().startsWith(cachedArchive.root.toLowerCase()) && /\.lua$/i.test(p))) {
+            const relative = path.slice(cachedArchive.root.length);
+            if (!isSafeRelativePath(relative)) continue;
+            out.set('_conversion_reference/psych-lua/' + relative, { bin: await fs.bin(path) });
+            copied++;
+          }
+          report.luaReferenceIncluded = copied;
+          log('Đã lưu ' + copied + ' tệp Lua gốc vào _conversion_reference/psych-lua/ để tham khảo, không kích hoạt.');
+        } else report.luaReferenceIncluded = 0;
+        if ($('optPreserveExtras') && $('optPreserveExtras').checked) {
+          await preservePsychSourceFiles(fs, cachedArchive.root, out, report);
+          log('Đã lưu thêm tài nguyên gốc chưa ánh xạ trong thư mục tham khảo.');
+        } else report.originalFilesArchived = 0;
       } else {
-        report.luaReferenceIncluded = 0;
+        const copied = await repackModArchive(fs, profile.root || '', out, report);
+        if (!copied) throw new Error('Không tìm thấy tệp mod an toàn để đóng gói.');
+        conversionMode = 'Giữ nguyên định dạng ' + profile.label + ' (không dịch engine hoặc script)';
+        report.songs = cachedArchive.scan.songs || [];
+        report.warnings.push('Gói được giữ nguyên theo engine nguồn. Nếu bản game đích là một phiên bản khác cùng engine, vẫn cần kiểm tra API, chart version và asset path của phiên bản đó.');
+        log('✓ Đã giữ nguyên ' + copied + ' tệp của mod; không chỉnh sửa chart, audio hoặc script.');
       }
 
-      report.convertedCharacters = [...new Set(report.convertedCharacters)];
-      report.convertedStages = [...new Map(report.convertedStages.map(s => [s.id, s])).values()];
+      report.sourceEngine = profile.label;
+      report.targetEngine = targetLabel(target);
+      report.conversionMode = conversionMode;
+      report.sourceRoot = profile.root || '(thư mục gốc ZIP)';
+      report.convertedCharacters = [...new Set(report.convertedCharacters || [])];
+      report.convertedStages = [...new Map((report.convertedStages || []).map(s => [s.id, s])).values()];
+      report.warnings = [...new Set(report.warnings || [])];
+
+      setProgress(58, 'Đang lập báo cáo và kiểm tra cấu trúc…');
       const reportText = buildReport(report);
       out.set('_conversion_report.txt', { text: reportText });
       out.set('_conversion_report.json', { text: JSON.stringify(report, null, 2) });
       out.set('_lua_compatibility.json', { text: JSON.stringify({
-        notice: 'Static analysis only. Lua scripts were not executed or automatically translated.',
+        notice: 'Static analysis only. Lua/HScript/Haxe source code was not executed or automatically translated.',
         files: report.luaAnalysis || [],
-        copiedToReferenceFolder: report.luaReferenceIncluded || 0
+        copiedToReferenceFolder: report.luaReferenceIncluded || 0,
+        sourceEngine: report.sourceEngine,
+        targetEngine: report.targetEngine
       }, null, 2) });
 
-      // Validate generated JSON before packaging.
-      const jsonPaths = [...out.keys()].filter(p => p.toLowerCase().endsWith('.json'));
+      const jsonPaths = [...out.keys()].filter(path => path.toLowerCase().endsWith('.json'));
       for (const path of jsonPaths) {
         const entry = out.get(path);
         if (!entry || typeof entry.text !== 'string') continue;
         try { JSON.parse(entry.text); }
         catch (error) { throw new Error('JSON đầu ra không hợp lệ (' + path + '): ' + error.message); }
       }
-      if (!out.has('_conversion_report.txt') || !out.has('_lua_compatibility.json')) {
-        throw new Error('Thiếu báo cáo bắt buộc trong ZIP đầu ra.');
-      }
+      if (!out.has('_conversion_report.txt') || !out.has('_lua_compatibility.json')) throw new Error('Thiếu báo cáo bắt buộc trong ZIP đầu ra.');
 
       const outputZip = new JSZip();
-      const manifest = {
-        title: file.name.replace(/\.zip$/i, ''),
-        description: 'Psych Engine conversion for Friday Night Funkin\' V-Slice 0.8.8. Review _conversion_report.txt for limitations.',
-        contributors: [{ name: 'Original mod authors; see source mod credits' }],
-        api_version: VERSION,
-        mod_version: '1.0.0',
-        ...(report.sourceLicense ? { license: report.sourceLicense } : {})
-      };
-      outputZip.file(TARGET_ROOT + '_polymod_meta.json', JSON.stringify(manifest, null, 2));
+      if (target === 'vslice' && !out.has('_polymod_meta.json')) {
+        const manifest = {
+          title: file.name.replace(/\.zip$/i, ''),
+          description: 'Converted with FNF Universal Mod Converter Web 3.0. See _conversion_report.txt for known limitations.',
+          contributors: [{ name: 'Original mod authors; see source mod credits' }],
+          api_version: VERSION,
+          mod_version: '1.0.0',
+          ...(report.sourceLicense ? { license: report.sourceLicense } : {})
+        };
+        outputZip.file(TARGET_ROOT + '_polymod_meta.json', JSON.stringify(manifest, null, 2));
+      }
       for (const [path, data] of out) {
         const safe = cleanPath(path).replace(/^\/+/, '');
         if (!isSafeRelativePath(safe)) {
@@ -1287,18 +1670,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       setProgress(72, 'Đang nén ZIP đầu ra…');
       const blob = await outputZip.generateAsync({
         type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 1 }, streamFiles: true
-      }, (meta) => {
+      }, meta => {
         if (meta && Number.isFinite(meta.percent)) setProgress(72 + meta.percent * 0.28, 'Đang nén ZIP: ' + Math.round(meta.percent) + '%');
       });
       const outputSize = (blob.size / 1048576).toFixed(1) + ' MB';
-      const resultText = 'Đã tạo ZIP ' + outputSize + ' · ' + report.songs.length + ' bài · ' + report.convertedCharacters.length + ' nhân vật · ' + report.convertedStages.length + ' stage.';
+      const resultText = 'Đã tạo ZIP ' + outputSize + ' · ' + (report.songs || []).length + ' bài · ' + report.convertedCharacters.length + ' nhân vật · ' + report.convertedStages.length + ' stage · ' + (report.filesPreserved || 0) + ' tệp giữ nguyên.';
       $('resultTitle').textContent = 'Đã tạo gói mod';
       $('resultMeta').textContent = resultText;
       $('resultMetrics').innerHTML = [
-        ['Bài hát', report.songs.length],
+        ['Bài hát', (report.songs || []).length],
         ['Nhân vật', report.convertedCharacters.length],
         ['Sân khấu', report.convertedStages.length],
-        ['Lua phân tích', (report.luaAnalysis || []).length]
+        ['Tệp giữ nguyên', report.filesPreserved || 0]
       ].map(([label, value]) => '<div class="result-metric"><span>' + label + '</span><strong>' + value + '</strong></div>').join('');
       addFileDownload(outputEl, blob, 'FNF-Converted.zip', 'Tải FNF-Converted.zip · ' + outputSize, 'download-link primary-download');
       const reportBlob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
@@ -1309,11 +1692,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       setProgress(100, 'Hoàn tất');
       setStatus('Hoàn tất', 'good');
       log('\n' + reportText);
-      log('\nĐã tạo ZIP. Giải nén rồi chép thư mục FNF-Converted vào thư mục mods của FNF V-Slice.');
-      log('Lưu ý: đây là chuyển đổi có giới hạn; hãy xem báo cáo Lua/event trước khi thử trong game.');
+      log('\nGiải nén ZIP và chép thư mục FNF-Converted vào thư mục mods của ' + targetLabel(target) + '.');
+      log('Lưu ý: ZIP được tạo thành công không đồng nghĩa mọi script/custom mechanic đã tương thích; đọc _conversion_report.txt trước khi chạy.');
       cachedArchive = null;
     } catch (error) {
-      setStatus('Có lỗi khi chuyển', 'bad');
+      setStatus('Có lỗi khi xử lý', 'bad');
       log('LỖI: ' + (error && error.stack ? error.stack : String(error)));
     } finally {
       goButton.disabled = false;
@@ -1346,6 +1729,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   fileInput.addEventListener('change', updateSelectedFile);
+  if (targetEngineEl) targetEngineEl.addEventListener('change', () => {
+    if (!cachedArchive) return;
+    const target = targetEngineEl.value;
+    const supported = canConvertProfile(cachedArchive.profile, target);
+    goButton.disabled = !supported;
+    setStatus(supported ? 'Sẵn sàng xử lý' : 'Khác engine đích', supported ? 'good' : 'bad');
+    $('scanWarning').textContent = summarizeProfile(cachedArchive.profile, target);
+    log('Đã chọn engine đích: ' + targetLabel(target) + '. ' + summarizeProfile(cachedArchive.profile, target));
+  });
   analyzeButton.addEventListener('click', analyzeSelectedFile);
   goButton.addEventListener('click', runConversion);
   dropZone.addEventListener('dragover', event => { event.preventDefault(); dropZone.classList.add('dragging'); });
@@ -1358,7 +1750,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     updateSelectedFile();
   });
   // Expose pure helpers for local diagnostics and regression tests.
-  window.FNFConverter = { findModRoot, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, mapPsychEvents, convertOneMod, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, analyzeSelectedFile };
+  window.FNFConverter = { createFS, findModRoot, detectSourceProfile, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, mapPsychEvents, convertOneMod, repackModArchive, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, canConvertProfile, analyzeSelectedFile, runConversion, PSYCH_VSLICE_STAGE_MAP };
 
 })();
 
