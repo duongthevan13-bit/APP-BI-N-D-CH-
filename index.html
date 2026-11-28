@@ -21,7 +21,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Psych Engine → V-Slice</div></div>
     </div>
-    <span class="version">WEB 2.0 · API 0.8.8 · FIX2</span>
+    <span class="version">WEB 2.0 · API 0.8.8 · FIX3</span>
   </nav>
 
   <header class="hero">
@@ -931,6 +931,42 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (!parsedCharts.length) {
         report.warnings.push(songId + ': không có chart nào chuyển được.');
         continue;
+      }
+
+      // V-Slice chỉ nhận độ khó chuẩn (easy / normal / hard). Đổi tên các độ khó tùy chỉnh (full, easier...)
+      // và bảo đảm luôn có "normal", nếu không game báo "Error loading PlayState".
+      {
+        const alias = { easy: 'easy', easier: 'easy', beginner: 'easy', normal: 'normal', medium: 'normal', hard: 'hard', harder: 'hard', hardest: 'hard', erect: 'erect', nightmare: 'nightmare' };
+        const used = new Set();
+        const remapped = {};
+        const unknown = [];
+        for (const [name, data] of Object.entries(chartDiffs)) {
+          const target = alias[name];
+          if (target && !used.has(target)) { used.add(target); remapped[target] = { data, from: name }; }
+          else unknown.push([name, data]);
+        }
+        // Độ khó tùy chỉnh (vd. FULL): ưu tiên normal, rồi hard, rồi easy.
+        unknown.sort((a, b) => b[1].notes.length - a[1].notes.length);
+        for (const [name, data] of unknown) {
+          const target = ['normal', 'hard', 'easy'].find((t) => !used.has(t));
+          if (!target) { report.warnings.push(songId + ': bỏ độ khó "' + name + '" vì đã đủ easy/normal/hard.'); continue; }
+          used.add(target); remapped[target] = { data, from: name };
+        }
+        if (!remapped.normal) {
+          const donor = remapped.hard || remapped.easy || Object.values(remapped)[0];
+          if (donor) { remapped.normal = { data: donor.data, from: donor.from + ' (sao chép)' }; report.warnings.push(songId + ': thiếu độ khó normal; đã sao chép từ ' + donor.from + ' để game không báo lỗi.'); }
+        }
+        const order = ['easy', 'normal', 'hard', 'erect', 'nightmare'];
+        for (const k of Object.keys(chartDiffs)) delete chartDiffs[k];
+        songReport.difficulties = [];
+        songReport.notes = {};
+        for (const key of order) {
+          if (!remapped[key]) continue;
+          chartDiffs[key] = remapped[key].data;
+          songReport.difficulties.push(key);
+          songReport.notes[key] = remapped[key].data.notes.length;
+          if (remapped[key].from !== key) report.warnings.push(songId + ': độ khó "' + remapped[key].from + '" được đổi thành "' + key + '".');
+        }
       }
 
       // Pick the chart variant with the richest event data (e.g. FULL instead of easier).
