@@ -6,14 +6,17 @@
 <meta name="theme-color" content="#0a0b16">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
-<meta name="description" content="Công cụ nhận diện engine mod Friday Night Funkin, chuyển Psych Engine sang V-Slice và giữ nguyên mod khi cùng engine; phân tích cấu trúc và báo lỗi tương thích.">
-<title>FNF Universal Mod Converter · Engine-aware</title>
+<meta name="description" content="Công cụ phân tích và chuyển mod Friday Night Funkin, tập trung kiểm tra sprite nhân vật, atlas, ảnh nền và stage khi chuyển Psych Engine sang V-Slice.">
+<title>FNF Universal Mod Converter · Visual Conversion 3.1.1</title>
 <style>
 :root{color-scheme:dark;--bg:#090a13;--surface:#111422;--surface2:#171b2d;--line:#292e48;--muted:#a5abc3;--text:#f6f6ff;--purple:#8667ff;--purple2:#b18cff;--cyan:#54d8ed;--green:#60d6a5;--yellow:#ffd27c;--red:#ff788c;--radius:22px;--shadow:0 20px 70px #0007}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% -5%,#3d267a66,transparent 35%),radial-gradient(ellipse at 100% 12%,#15465b55,transparent 31%),linear-gradient(180deg,#0b0c18,#090a13 55%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer}a{color:#c6b7ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{width:min(1120px,100% - 32px);margin:0 auto;padding:18px 0 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #705be2;border-radius:15px;background:linear-gradient(145deg,#35226e,#141a34);box-shadow:0 0 28px #805eff39;flex:0 0 auto}.brand-mark svg{width:25px;height:25px}.brand-name{font-weight:850;letter-spacing:.015em;font-size:1rem}.brand-sub{color:var(--muted);font-size:.78rem}.version{border:1px solid #5743a5;background:#241d42;color:#d7cbff;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:750;white-space:nowrap}.hero{position:relative;overflow:hidden;border:1px solid #51437d;border-radius:28px;padding:clamp(22px,5vw,42px);background:linear-gradient(120deg,#1c1636ed,#131c34e8 70%,#122f42e8);box-shadow:var(--shadow);margin-bottom:20px}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}.hero:before{width:260px;height:260px;right:-40px;top:-90px;background:radial-gradient(circle,#805eff66,transparent 68%)}.hero:after{width:220px;height:220px;right:120px;bottom:-170px;background:radial-gradient(circle,#23cce344,transparent 68%)}.hero-content{position:relative;z-index:1;max-width:750px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d3c9ff;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:15px 0 12px}.gradient{background:linear-gradient(90deg,#c5b2ff,#65dff0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;color:#b6bbd2;margin:0;font-size:clamp(.92rem,2vw,1.04rem)}.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #444365;background:#171d32bd;border-radius:999px;color:#d6d9ee;font-size:.76rem}.pill svg{width:14px;height:14px;color:#a893ff}.arrows{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;gap:8px;opacity:.6}.arrow{font-size:clamp(2rem,7vw,4rem);font-weight:900;color:#9a7aff;text-shadow:0 0 25px #815cff}.arrow:nth-child(2){color:#57d7ef}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:start}.main-col,.side-col{min-width:0}.panel{background:linear-gradient(180deg,#15192aee,#101321f5);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,22px);box-shadow:0 10px 32px #0003;margin-bottom:17px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title{font-size:1rem;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}.step{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#30245b;border:1px solid #6956b8;color:#d9ceff;font-size:.8rem}.panel-note{color:var(--muted);font-size:.78rem;margin:5px 0 0}.dropzone{position:relative;border:1.5px dashed #6c5caf;border-radius:19px;min-height:178px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#2b2055a8,transparent 70%),#0d1020;transition:.2s;cursor:pointer}.dropzone.dragging{border-color:var(--cyan);background:#12283a}.drop-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#5d48bf,#2e72a1);box-shadow:0 12px 26px #7653ff40;margin-bottom:12px}.drop-icon svg{width:29px;height:29px}.drop-title{font-weight:800;font-size:1rem}.drop-sub{color:var(--muted);font-size:.82rem;margin-top:4px}.drop-hint{color:#8d93ae;font-size:.72rem;margin-top:10px}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.file-card{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #315e57;background:#12251f;border-radius:14px}.file-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#1c4938;color:var(--green);flex:0 0 auto}.file-info{min-width:0;flex:1}.file-name{font-weight:750;overflow-wrap:anywhere;font-size:.84rem}.file-meta{font-size:.73rem;color:#a2cbbb}.file-change{border:1px solid #42685a;color:#d3f5e4;background:#183429;padding:7px 10px;border-radius:10px;font-size:.72rem}.action-row{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:.88rem;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}.btn svg{width:18px;height:18px}.btn-secondary{color:#e8e3ff;background:#25213e;border:1px solid #554c82}.btn-primary{color:#fff;background:linear-gradient(105deg,#7052f6,#9649e9);box-shadow:0 9px 24px #7749ef45}.progress-wrap{margin-top:15px}.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.73rem;margin-bottom:7px}.progress-track{height:8px;border-radius:99px;background:#252940;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#765aff,#56d5e9);border-radius:inherit;transition:width .22s}.status-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.status-label{color:var(--muted);font-size:.75rem}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid #3f455f;background:#1b2032;color:#c5cbe0}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.good{color:var(--green);background:#153127;border-color:#2b6652}.status-pill.bad{color:var(--red);background:#3b1b28;border-color:#71394b}.status-pill.busy{color:#bbaaff;background:#2a2150;border-color:#6150a4}.options{display:grid;gap:10px;margin-top:16px}.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #292f49;border-radius:13px;background:#121728}.option input{accent-color:#9b7cff;margin-top:3px;width:17px;height:17px;flex:0 0 auto}.option strong{display:block;font-size:.79rem}.option small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat-card{border:1px solid #303650;background:#12182a;border-radius:14px;padding:12px}.stat-card span,.result-metric span{display:block;color:var(--muted);font-size:.7rem}.stat-card strong,.result-metric strong{display:block;font-size:1.25rem;margin-top:4px;letter-spacing:-.02em}.song-list{border:1px solid #2a3048;border-radius:14px;overflow:hidden}.song-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#121728;border-bottom:1px solid #272d43}.song-row:last-child{border-bottom:0}.song-row strong{font-size:.82rem;display:block;overflow-wrap:anywhere}.song-row small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.song-count{text-align:right;font-weight:800;color:#d6ceff;font-size:.82rem;white-space:nowrap}.song-count small{color:var(--muted);font-weight:500}.scan-meta,.scan-resources{font-size:.72rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.scan-warning{border-left:3px solid var(--yellow);padding:8px 11px;background:#2d2616;border-radius:0 10px 10px 0;color:#f5d99e;font-size:.75rem;margin-top:12px}.result-panel{border-color:#356b59;background:linear-gradient(145deg,#122a22,#111b24)}.result-panel h2{margin:0 0 5px;font-size:1.05rem}.result-panel p{color:#a6cabb;font-size:.78rem;margin:0}.result-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.result-metric{border:1px solid #2d5448;background:#163328;border-radius:12px;padding:10px}.result-metric strong{color:#bcf4d8}.download-links{display:grid;gap:9px}.download-link{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;font-size:.83rem;font-weight:850;min-height:46px}.primary-download{background:linear-gradient(100deg,#19a46f,#27c78b);color:#061b13;box-shadow:0 8px 22px #14a36c33}.secondary-download{background:#222c37;border:1px solid #3e5960;color:#d4edf0}.log{font: .75rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c6cce2;background:#090e19;border:1px solid #252c43;border-radius:14px;padding:13px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px}.side-card{background:linear-gradient(145deg,#171b2c,#111625);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}.side-title{font-size:.9rem;font-weight:850;margin:0 0 12px;display:flex;align-items:center;gap:9px}.feature{display:flex;gap:10px;margin:11px 0;color:#d6daec;font-size:.78rem}.feature-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;background:#2a2450;color:#beaaff}.feature-icon svg{width:14px;height:14px}.feature strong{display:block;font-size:.78rem}.feature small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.notice{border:1px solid #604e30;background:#2b2418;border-radius:16px;padding:14px;color:#ead6aa;font-size:.75rem}.notice strong{display:block;color:#ffe1a3;margin-bottom:5px}.docs-list{display:grid;gap:8px}.docs-list a{font-size:.76rem;text-decoration:none;color:#c4b6ff;padding:8px 10px;border:1px solid #30294b;border-radius:10px;background:#19162c}.docs-list a:hover{border-color:#7862c3}.footer{color:#777f9e;text-align:center;font-size:.7rem;padding:20px 8px}.footer strong{color:#ac9bff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden,[hidden]{display:none!important}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.side-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card{margin-bottom:0}.hero{padding-right:20px}.arrows{opacity:.22;right:15px}.shell{width:min(100% - 24px,680px)}}
 @media(max-width:520px){.shell{width:calc(100% - 20px);padding-top:10px}.topbar{margin-bottom:13px}.brand-mark{width:39px;height:39px}.brand-name{font-size:.88rem}.brand-sub{font-size:.69rem}.hero{border-radius:22px;padding:22px 18px;margin-bottom:13px}h1{font-size:1.8rem}.arrows{right:8px;top:auto;bottom:12px;transform:none}.arrow{font-size:2rem}.hero-pills{gap:6px;margin-top:16px}.pill{font-size:.68rem;padding:6px 8px}.layout{gap:12px}.panel{border-radius:18px;margin-bottom:12px;padding:15px}.side-col{grid-template-columns:1fr}.action-row{grid-template-columns:1fr}.btn{min-height:46px}.dropzone{min-height:158px}.stats-grid{grid-template-columns:repeat(2,1fr)}.result-metrics{grid-template-columns:repeat(2,1fr)}.status-line{align-items:flex-start;flex-direction:column}.panel-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+.visual-audit{margin-top:15px;border:1px solid #343b58;border-radius:16px;background:#0e1424;padding:13px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.visual-head strong{font-size:.86rem}.visual-summary{color:#aab2d0;font-size:.72rem}.visual-section{margin-top:13px}.visual-section h3{font-size:.78rem;margin:0 0 8px;color:#d9d4ff}.visual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.visual-card{min-width:0;border:1px solid #303751;border-radius:12px;background:#151b2d;padding:9px}.visual-preview{height:108px;display:grid;place-items:center;border-radius:9px;background:repeating-conic-gradient(#222a3d 0 25%,#151c2d 0 50%) 0/16px 16px;overflow:hidden;margin-bottom:8px}.visual-preview img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}.visual-preview .no-preview{font-size:.68rem;color:#858da9}.visual-name{font-size:.75rem;font-weight:800;overflow-wrap:anywhere}.visual-meta{font-size:.67rem;color:#aab2c8;overflow-wrap:anywhere;margin-top:3px}.visual-status{display:inline-block;border-radius:99px;padding:3px 7px;font-size:.62rem;font-weight:800;margin-top:6px;background:#26334b;color:#c8d9ff}.visual-status.good{background:#143b30;color:#8ce0ba}.visual-status.warn{background:#493719;color:#ffdc9b}.visual-status.bad{background:#4a202b;color:#ffabb8}.visual-issues{font-size:.66rem;color:#f2c78a;margin-top:5px;line-height:1.4}.visual-alt-atlases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}.visual-alt{min-width:0;border:1px solid #343d57;border-radius:8px;padding:4px;background:#101728}.visual-alt-preview{height:45px;display:grid;place-items:center;overflow:hidden;background:#0b1020;border-radius:5px}.visual-alt-preview img{max-width:100%;max-height:100%;object-fit:contain}.visual-alt-preview span{color:#7f8aa6;font-size:.65rem}.visual-alt-label{font-size:.58rem;color:#c0c7dc;overflow-wrap:anywhere;margin-top:3px}.visual-empty{color:#9da5be;font-size:.73rem;padding:8px}
+@media(max-width:620px){.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-preview{height:94px}}
 </style>
 <style>
 .target-picker{display:grid;gap:7px;margin:0 0 14px;padding:13px 14px;border:1px solid #383451;border-radius:14px;background:#111728}
@@ -29,16 +32,16 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Universal · Engine-aware</div></div>
     </div>
-    <span class="version">WEB 3.0 · UNIVERSAL · FIX6</span>
+    <span class="version">WEB 3.1.1 · VISUAL FOCUS</span>
   </nav>
 
   <header class="hero">
     <div class="hero-content">
       <div class="eyebrow"><span class="live-dot"></span> Bộ chuyển đổi chạy trên trình duyệt</div>
       <h1>Chuyển mod sang<br><span class="gradient">bản FNF bạn đang chơi</span></h1>
-      <p>Nhận diện engine nguồn, so sánh với bản game đích rồi chọn đúng cách xử lý: chuyển dữ liệu có thể ánh xạ hoặc giữ nguyên cấu trúc khi cùng engine. Tệp được xử lý ngay trên thiết bị.</p>
+      <p>Ưu tiên chuyển đúng hình nền, lớp sân khấu, nhân vật, sprite sheet và animation: giữ đường dẫn ảnh, khung hình, tỉ lệ, vị trí, lớp trước/sau và icon. Tệp được xử lý ngay trên thiết bị.</p>
       <div class="hero-pills">
-        <span class="pill">✦ Chart & BPM</span><span class="pill">♫ Nhạc & vocal</span><span class="pill">▣ Nhân vật & stage</span><span class="pill">⌘ Kiểm tra Lua</span>
+        <span class="pill">▣ Nhân vật & animation</span><span class="pill">▧ Sparrow / Packer / Animate</span><span class="pill">▤ Stage & lớp nền</span><span class="pill">↗ Scale · Offset · Z-order</span>
       </div>
     </div>
     <div class="arrows" aria-hidden="true"><span class="arrow">←</span><span class="arrow">→</span><span class="arrow">↑</span></div>
@@ -47,7 +50,7 @@
   <div class="layout">
     <main class="main-col">
       <section class="panel" aria-labelledby="sourceTitle">
-        <div class="panel-head"><div><h2 class="panel-title" id="sourceTitle"><span class="step">01</span> Chọn mod nguồn</h2><p class="panel-note">Chọn ZIP mod FNF. Công cụ tự nhận diện engine, phiên bản cấu trúc và đường dẫn mod lồng thư mục.</p></div></div>
+        <div class="panel-head"><div><h2 class="panel-title" id="sourceTitle"><span class="step">01</span> Chọn mod nguồn</h2><p class="panel-note">Chọn ZIP mod FNF. Công cụ sẽ kiểm tra cấu trúc nhân vật, atlas, icon, thư mục ảnh và các lớp nền của stage.</p></div></div>
         <div class="target-picker">
           <label for="targetEngine">Bản FNF bạn đang chơi (định dạng đích)</label>
           <select id="targetEngine" class="target-select">
@@ -85,6 +88,11 @@
         <div class="scan-meta" id="scanMeta"></div>
         <div class="scan-resources" id="scanResources"></div>
         <div class="scan-warning" id="scanWarning"></div>
+        <div class="visual-audit" id="visualAudit" hidden>
+          <div class="visual-head"><strong>Kiểm tra hình nền & nhân vật</strong><span class="visual-summary" id="visualSummary"></span></div>
+          <div id="visualCharacterSection" class="visual-section"></div>
+          <div id="visualStageSection" class="visual-section"></div>
+        </div>
         <div class="options">
           <label class="option"><input type="checkbox" id="optLuaReference" checked><span><strong>Lưu Lua gốc trong thư mục tham khảo</strong><small>Chỉ áp dụng khi chuyển Psych sang V-Slice; lưu script gốc để viết lại, không tự chạy Lua.</small></span></label>
           <label class="option"><input type="checkbox" id="optPreserveExtras"><span><strong>Lưu toàn bộ tài nguyên nguồn chưa ánh xạ</strong><small>Đưa file ảnh/âm thanh/script gốc vào _conversion_reference/psych-original/ để không thất lạc; ZIP đầu ra có thể lớn hơn nhiều.</small></span></label>
@@ -108,7 +116,7 @@
       <section class="side-card">
         <h2 class="side-title">✦ Thành phần được xử lý</h2>
         <div class="feature"><span class="feature-icon">♫</span><div><strong>Chart, BPM và nhạc</strong><small>Nốt, sustain, nhiều độ khó, BPM thay đổi, instrumental và vocal stem nhận diện được.</small></div></div>
-        <div class="feature"><span class="feature-icon">▣</span><div><strong>Nhân vật và stage</strong><small>Character JSON, Sparrow/Packer atlas và các khai báo sprite stage tĩnh đơn giản.</small></div></div>
+        <div class="feature"><span class="feature-icon">▣</span><div><strong>Nhân vật và stage</strong><small>Sparrow, Packer, Animate Atlas, MultiSparrow; ảnh PNG/WebP/JPG/JPEG, nền màu và ghép lớp vào stage mặc định.</small></div></div>
         <div class="feature"><span class="feature-icon">⌘</span><div><strong>Phân tích Lua</strong><small>Đọc callback/API tĩnh; không thực thi mã và không giả vờ dịch toàn bộ gameplay.</small></div></div>
         <div class="feature"><span class="feature-icon">✓</span><div><strong>Kiểm tra cấu trúc đầu ra</strong><small>Kiểm tra JSON, đường dẫn an toàn, metadata và gói ZIP trước khi tải.</small></div></div>
       </section>
@@ -125,7 +133,7 @@
       <section class="side-card"><h2 class="side-title">Quy trình</h2><div class="feature"><span class="feature-icon">1</span><div><strong>Chọn engine đích</strong><small>Chọn đúng loại engine của bản game đang chơi.</small></div></div><div class="feature"><span class="feature-icon">2</span><div><strong>Tự nhận diện ZIP nguồn</strong><small>Đọc cấu trúc, chart, âm thanh, nhân vật, stage và script.</small></div></div><div class="feature"><span class="feature-icon">3</span><div><strong>Chuyển / giữ cấu trúc</strong><small>Chỉ xuất ZIP khi có đường xử lý hợp lệ và kèm báo cáo.</small></div></div></section>
     </aside>
   </div>
-  <footer class="footer">FNF Universal Mod Converter 3.0 · Xử lý ZIP cục bộ trong trình duyệt · <strong>Không tải tệp lên máy chủ</strong><br>Hãy kiểm tra ZIP trong game trước khi chia sẻ bản mod đã chuyển đổi.</footer>
+  <footer class="footer">FNF Universal Mod Converter 3.1.1 · Xử lý ZIP cục bộ trong trình duyệt · <strong>Không tải tệp lên máy chủ</strong><br>Hãy kiểm tra ZIP trong game trước khi chia sẻ bản mod đã chuyển đổi.</footer>
 </div>
 <script>
 
@@ -645,6 +653,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       scan.eventCount = scan.eventCount ?? scan.songs.reduce((sum, song) => sum + song.sourceEvents, 0);
       scan.characterIds = [...new Set(scan.characterIds)];
       scan.luaCount = scan.luaCount ?? scan.luaFiles.length;
+      if (psych) {
+        setProgress(80, 'Đang kiểm tra sprite, atlas và ảnh nền…');
+        scan.visual = await inspectPsychVisualAssets(fs, root, scan);
+        renderVisualAudit(scan.visual);
+      } else renderVisualAudit(null);
       const target = targetEngineEl ? targetEngineEl.value : 'vslice';
       const supported = canConvertProfile(profile, target);
       cachedArchive = { key, zip, fs, root, scan, profile, fileName: file.name, totalUncompressed };
@@ -887,27 +900,79 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   function parseLuaStage(luaText) {
-    // Parse only simple visual sprite declarations. Never execute Lua or attempt to translate code.
+    // Static parser for common Psych Engine stage-visual calls. This never executes Lua.
     const sprites = new Map();
-    const source = String(luaText || '');
-    const spriteRx = /(makeLuaSprite|makeAnimatedLuaSprite)\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g;
+    const source = String(luaText || '').replace(/--\[\[[\s\S]*?\]\]/g, '').replace(/--[^\n]*/g, '');
+    const readArgs = (text) => {
+      const out = []; let current = '', quote = '', depth = 0;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (quote) { current += ch; if (ch === quote && text[i - 1] !== '\\') quote = ''; continue; }
+        if (ch === '"' || ch === "'") { quote = ch; current += ch; continue; }
+        if (ch === '(' || ch === '{' || ch === '[') depth++;
+        if (ch === ')' || ch === '}' || ch === ']') depth--;
+        if (ch === ',' && depth === 0) { out.push(current.trim()); current = ''; }
+        else current += ch;
+      }
+      if (current.trim()) out.push(current.trim());
+      return out;
+    };
+    const unquote = (v) => { const x = String(v || '').trim(); return ((x[0] === '"' && x.at(-1) === '"') || (x[0] === "'" && x.at(-1) === "'")) ? x.slice(1, -1) : x; };
+    const numeric = (v, fallback) => { const x = Number(String(v || '').trim()); return Number.isFinite(x) ? x : fallback; };
+    const callRx = /\b(makeLuaSprite|makeAnimatedLuaSprite)\s*\(([^)]*)\)/g;
     let match;
-    while ((match = spriteRx.exec(source))) {
-      sprites.set(match[2], { name: match[2], image: match[3], x: Number(match[4]), y: Number(match[5]), animated: match[1] === 'makeAnimatedLuaSprite', scroll: [1, 1], scale: [1, 1], alpha: 1, front: false, animations: [] });
+    while ((match = callRx.exec(source))) {
+      const a = readArgs(match[2]);
+      if (a.length < 4) continue;
+      const tag = unquote(a[0]), rawImage = unquote(a[1]);
+      const image = /^(nil|null|false)$/i.test(rawImage) ? '' : rawImage;
+      if (!tag) continue;
+      sprites.set(tag, { name: tag, image, x: numeric(a[2], 0), y: numeric(a[3], 0), animated: match[1] === 'makeAnimatedLuaSprite', scroll: [1, 1], scale: [1, 1], alpha: 1, front: false, zIndex: null, graphicSize: null, graphic: null, angle: 0, flipX: false, flipY: false, startingAnimation: '', animations: [] });
     }
-    const scrollRx = /setScrollFactor\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g;
-    while ((match = scrollRx.exec(source))) if (sprites.has(match[1])) sprites.get(match[1]).scroll = [Number(match[2]), Number(match[3])];
-    const scaleRx = /scaleObject\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g;
-    while ((match = scaleRx.exec(source))) if (sprites.has(match[1])) sprites.get(match[1]).scale = [Number(match[2]), Number(match[3])];
-    const alphaRx = /setProperty\s*\(\s*['"]([^.'"]+)\.alpha['"]\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g;
-    while ((match = alphaRx.exec(source))) if (sprites.has(match[1])) sprites.get(match[1]).alpha = Math.max(0, Math.min(1, Number(match[2])));
-    // Static final-state approximation for simple alpha tweens; no Lua code is executed.
-    const alphaTweenRx = /doTweenAlpha\s*\(\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*(-?\d+(?:\.\d+)?)/g;
-    while ((match = alphaTweenRx.exec(source))) if (sprites.has(match[1]) && Number(match[2]) <= 0) sprites.get(match[1]).alpha = 0;
-    const frontRx = /addLuaSprite\s*\(\s*['"]([^'"]+)['"]\s*,\s*(true|false)\s*\)/g;
-    while ((match = frontRx.exec(source))) if (sprites.has(match[1])) sprites.get(match[1]).front = match[2] === 'true';
-    const animRx = /addAnimationByPrefix\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*(\d+)\s*,\s*(true|false)\s*\)/g;
-    while ((match = animRx.exec(source))) if (sprites.has(match[1])) sprites.get(match[1]).animations.push({ name: match[2], prefix: match[3], frameRate: Number(match[4]), looped: match[5] === 'true' });
+    const apply = (regex, fn) => { regex.lastIndex = 0; while ((m = regex.exec(source))) fn(m); };
+    let m;
+    apply(/\bsetScrollFactor\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).scroll = [Number(m[2]), Number(m[3])]; });
+    apply(/\bscaleObject\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).scale = [Number(m[2]), Number(m[3])]; });
+    apply(/\bsetGraphicSize\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?[\d.]+)\s*,?\s*(-?[\d.]*)/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).graphicSize = [numeric(m[2], 0), numeric(m[3], 0)]; });
+    apply(/\bmakeGraphic\s*\(\s*['"]([^'"]+)['"]\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([^,)]+)(?:,[^)]*)?\)/g, m => {
+      if (!sprites.has(m[1])) return;
+      const sp = sprites.get(m[1]);
+      let color = unquote(m[4]).trim().replace(/^['"]|['"]$/g, '');
+      let alpha = 1;
+      if (/^0x[0-9a-f]{8}$/i.test(color)) { alpha = parseInt(color.slice(2, 4), 16) / 255; color = color.slice(4); }
+      else if (/^0x[0-9a-f]{6}$/i.test(color)) color = color.slice(2);
+      color = color.replace(/^#/, '');
+      if (/^[0-9a-f]{6}$/i.test(color)) sp.graphic = { color: '#' + color.toUpperCase(), alpha, width: Number(m[2]), height: Number(m[3]) };
+      if (alpha < 1) sp.alpha = alpha;
+    });
+    apply(/\bsetProperty\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?[\d.]+|true|false)\s*\)/g, m => {
+      const path = m[1], value = m[2], parts = path.split('.'), tag = parts[0], field = parts[1];
+      if (!sprites.has(tag)) return;
+      const sp = sprites.get(tag);
+      if (field === 'alpha') sp.alpha = Math.max(0, Math.min(1, numeric(value, 1)));
+      else if (field === 'x') sp.x = numeric(value, sp.x);
+      else if (field === 'y') sp.y = numeric(value, sp.y);
+      else if (field === 'angle') sp.angle = numeric(value, sp.angle);
+      else if (field === 'visible' && value === 'false') sp.alpha = 0;
+      else if (field === 'visible' && value === 'true' && sp.alpha === 0) sp.alpha = 1;
+      else if (field === 'flipX') sp.flipX = value === 'true';
+      else if (field === 'flipY') sp.flipY = value === 'true';
+      else if (field === 'scale' && parts[2] === 'x') sp.scale[0] = numeric(value, sp.scale[0]);
+      else if (field === 'scale' && parts[2] === 'y') sp.scale[1] = numeric(value, sp.scale[1]);
+    });
+    // Psych tween calls are only approximated at their final alpha state when obvious.
+    apply(/\bdoTweenAlpha\s*\(\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*(-?[\d.]+)/g, m => { if (sprites.has(m[1]) && Number(m[2]) <= 0) sprites.get(m[1]).alpha = 0; });
+    apply(/\baddLuaSprite\s*\(\s*['"]([^'"]+)['"]\s*,\s*(true|false)?/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).front = m[2] === 'true'; });
+    apply(/\bsetObjectOrder\s*\(\s*['"]([^'"]+)['"]\s*,\s*(-?\d+)/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).zIndex = Number(m[2]); });
+    apply(/\baddAnimationByPrefix\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*(\d+)\s*,\s*(true|false)\s*\)/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).animations.push({ name: m[2], prefix: m[3], frameRate: Number(m[4]), looped: m[5] === 'true' }); });
+    apply(/\baddAnimationByIndices\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*,\s*(\d+)\s*\)/g, m => {
+      if (sprites.has(m[1])) {
+        const indices = m[4].split(/[\s,]+/).map(Number).filter(Number.isInteger);
+        sprites.get(m[1]).animations.push({ name: m[2], prefix: m[3], frameRate: Number(m[5]), looped: false, indices });
+      }
+    });
+    apply(/\bobjectPlayAnimation\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).startingAnimation = m[2]; });
+    apply(/\bplayAnim\s*\(\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]/g, m => { if (sprites.has(m[1])) sprites.get(m[1]).startingAnimation = m[2]; });
     return [...sprites.values()];
   }
 
@@ -977,30 +1042,350 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   });
   const PSYCH_PIXEL_STAGE_IDS = new Set(['school', 'schoolevil']);
 
+  function decodeXmlText(value) {
+    return String(value || '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  }
+
+  function parseSparrowAtlas(xmlText) {
+    const frames = [];
+    const tags = String(xmlText || '').match(/<SubTexture\b[^>]*>/gi) || [];
+    for (const tag of tags) {
+      const attrs = {};
+      const rx = /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+      let m;
+      while ((m = rx.exec(tag))) attrs[m[1].toLowerCase()] = decodeXmlText(m[2] ?? m[3] ?? '');
+      const n = (key, fallback = null) => attrs[key] == null ? fallback : Number(attrs[key]);
+      const frame = {
+        name: attrs.name || '', x: n('x'), y: n('y'), width: n('width'), height: n('height'),
+        frameX: n('framex', 0), frameY: n('framey', 0), frameWidth: n('framewidth'), frameHeight: n('frameheight'),
+        rotated: attrs.rotated === 'true'
+      };
+      if (frame.name && frame.x != null && frame.y != null && frame.width > 0 && frame.height > 0) frames.push(frame);
+    }
+    return frames;
+  }
+
+  function parsePackerAtlas(txtText) {
+    const frames = [];
+    const lines = String(txtText || '').replace(/\r/g, '').split('\n');
+    let current = null;
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      const packed = line.match(/^(.+?)\s*=\s*(-?\d+)\s+(-?\d+)\s+(\d+)\s+(\d+)/);
+      if (packed) {
+        const name = packed[1].replace(/\.(png|jpe?g|webp|gif|bmp)$/i, '');
+        frames.push({ name, x: +packed[2], y: +packed[3], width: +packed[4], height: +packed[5], frameX: 0, frameY: 0, frameWidth: +packed[4], frameHeight: +packed[5], rotated: false });
+        current = frames.at(-1); continue;
+      }
+      const fileLine = line.match(/^(.+?\.(?:png|jpe?g|webp|gif|bmp))$/i);
+      if (fileLine) {
+        frames.push({ name: fileLine[1].replace(/\.(png|jpe?g|webp|gif|bmp)$/i, ''), x: null, y: null, width: null, height: null, frameX: 0, frameY: 0, frameWidth: null, frameHeight: null, rotated: false });
+        current = frames.at(-1); continue;
+      }
+      if (!current) continue;
+      let m;
+      if ((m = line.match(/^xy:\s*(-?\d+)\s*,\s*(-?\d+)/i))) { current.x = +m[1]; current.y = +m[2]; }
+      else if ((m = line.match(/^size:\s*(\d+)\s*,\s*(\d+)/i))) { current.width = +m[1]; current.height = +m[2]; }
+      else if ((m = line.match(/^orig:\s*(\d+)\s*,\s*(\d+)/i))) { current.frameWidth = +m[1]; current.frameHeight = +m[2]; }
+      else if ((m = line.match(/^offset:\s*(-?\d+)\s*,\s*(-?\d+)/i))) { current.frameX = -Number(m[1]); current.frameY = -Number(m[2]); }
+      else if (/^rotate:\s*true/i.test(line)) current.rotated = true;
+    }
+    return frames;
+  }
+
+  function normalizePsychAssetBase(rawValue) {
+    let value = cleanPath(String(rawValue || '').trim()).replace(/^\/+/, '');
+    if (!value) return '';
+    // Psych mods sometimes store a path relative to the game root instead of images/.
+    const lower = value.toLowerCase();
+    const imageMarker = lower.lastIndexOf('/images/');
+    if (imageMarker >= 0) value = value.slice(imageMarker + 8);
+    else if (/^(assets\/)?images\//i.test(value)) value = value.replace(/^(assets\/)?images\//i, '');
+    value = value.replace(/\.(png|webp|jpe?g|gif|bmp|xml|txt)$/i, '');
+    return isSafeRelativePath(value) ? value : '';
+  }
+
+  function resolvePsychImageBundle(fs, root, rawBase) {
+    const base = normalizePsychAssetBase(rawBase);
+    if (!base) return { base: '', image: null, atlas: null, atlasType: '', animateDir: null };
+    const image = firstExisting(fs, ['png','webp','jpg','jpeg','gif','bmp'].map(ext => root + 'images/' + base + '.' + ext));
+    const xml = firstExisting(fs, [root + 'images/' + base + '.xml']);
+    const txt = firstExisting(fs, [root + 'images/' + base + '.txt']);
+    const animateMeta = firstExisting(fs, [root + 'images/' + base + '/Animation.json', root + 'images/' + base + '/animation.json']);
+    return {
+      base, image, atlas: xml || txt, atlasType: xml ? 'sparrow' : (txt ? 'packer' : ''),
+      animateDir: animateMeta ? root + 'images/' + base + '/' : null, animateMeta
+    };
+  }
+
+  async function decodeImageBytes(bytes, mime) {
+    const blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    if (typeof createImageBitmap === 'function') {
+      const bitmap = await createImageBitmap(blob);
+      return { bitmap, width: bitmap.width, height: bitmap.height };
+    }
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = await new Promise((resolve, reject) => { const el = new Image(); el.onload = () => resolve(el); el.onerror = () => reject(new Error('Trình duyệt không giải mã được ảnh.')); el.src = url; });
+      return { bitmap: img, width: img.naturalWidth, height: img.naturalHeight, close() {} };
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  async function imageAssetToPng(fs, sourcePath) {
+    const bytes = await fs.bin(sourcePath);
+    const ext = (sourcePath.match(/\.([^.]+)$/)?.[1] || '').toLowerCase();
+    const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : (ext === 'webp' ? 'image/webp' : (ext === 'gif' ? 'image/gif' : (ext === 'bmp' ? 'image/bmp' : 'image/png')));
+    const decoded = await decodeImageBytes(bytes, mime);
+    let png = bytes;
+    if (ext !== 'png') {
+      const converted = await canvasToPng(decoded.width, decoded.height, (ctx) => ctx.drawImage(decoded.bitmap, 0, 0));
+      if (!converted) throw new Error('Không thể chuyển ' + ext.toUpperCase() + ' sang PNG.');
+      png = converted;
+    }
+    if (decoded.bitmap && typeof decoded.bitmap.close === 'function') decoded.bitmap.close();
+    return { bin: png, width: decoded.width, height: decoded.height, wasTranscoded: ext !== 'png' };
+  }
+
+  async function makeVisualThumbnail(fs, imagePath, frame) {
+    if (!imagePath || typeof createImageBitmap !== 'function') return '';
+    try {
+      const bytes = await fs.bin(imagePath);
+      // Avoid decoding a huge sheet just to create a tiny audit thumbnail on mobile.
+      if (bytes.byteLength > 40 * 1024 * 1024) return '';
+      const ext = (imagePath.match(/\.([^.]+)$/)?.[1] || '').toLowerCase();
+      const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : (ext === 'webp' ? 'image/webp' : (ext === 'gif' ? 'image/gif' : (ext === 'bmp' ? 'image/bmp' : 'image/png')));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: mime }));
+      const canvas = document.createElement('canvas'); canvas.width = 144; canvas.height = 112;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (frame && !frame.rotated && Number.isFinite(frame.x) && Number.isFinite(frame.y) && frame.width > 0 && frame.height > 0) {
+        const fw = frame.frameWidth > 0 ? frame.frameWidth : frame.width;
+        const fh = frame.frameHeight > 0 ? frame.frameHeight : frame.height;
+        const scale = Math.min(132 / fw, 100 / fh);
+        const dw = fw * scale, dh = fh * scale;
+        const dx = (canvas.width - dw) / 2 - (frame.frameX || 0) * scale;
+        const dy = (canvas.height - dh) / 2 - (frame.frameY || 0) * scale;
+        ctx.drawImage(bitmap, frame.x, frame.y, frame.width, frame.height, dx, dy, frame.width * scale, frame.height * scale);
+      } else {
+        const scale = Math.min(132 / bitmap.width, 100 / bitmap.height);
+        const dw = bitmap.width * scale, dh = bitmap.height * scale;
+        ctx.drawImage(bitmap, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      }
+      bitmap.close();
+      return canvas.toDataURL('image/png');
+    } catch (_) { return ''; }
+  }
+
+  async function writePsychImageBundle(fs, root, bundle, targetBase, out, report, label) {
+    if (!bundle || !bundle.image || !isSafeRelativePath(targetBase)) return { ok: false };
+    try {
+      const converted = await imageAssetToPng(fs, bundle.image);
+      out.set('shared/images/' + targetBase + '.png', { bin: converted.bin });
+      if (converted.wasTranscoded) report.visualNotes.push(label + ': ảnh ' + bundle.image + ' đã được giải mã và xuất lại PNG (' + converted.width + '×' + converted.height + ').');
+      let atlasType = bundle.atlasType;
+      if (bundle.atlas) {
+        const ext = atlasType === 'sparrow' ? '.xml' : '.txt';
+        let atlasText = await fs.text(bundle.atlas);
+        const outputImageName = targetBase.split('/').pop() + '.png';
+        if (atlasType === 'sparrow') {
+          // Repoint Sparrow XML to the normalized PNG written above. This matters
+          // when the original source sheet was WebP/JPG but the target is PNG.
+          let changed = false;
+          atlasText = atlasText.replace(/(\bimagePath\s*=\s*)(["']).*?\2/i, (_m, head, quote) => { changed = true; return head + quote + outputImageName + quote; });
+          if (converted.wasTranscoded && !changed) report.warnings.push(label + ': ảnh đã đổi sang PNG nhưng Sparrow XML không có imagePath chuẩn để sửa; hãy kiểm tra atlas.');
+        } else if (atlasType === 'packer') {
+          // Packer TXT commonly stores the sheet filename on its first non-empty line.
+          const lines = atlasText.replace(/\r/g, '').split('\n');
+          const first = lines.findIndex(line => line.trim());
+          if (first >= 0 && /\.(png|webp|jpe?g|gif|bmp)$/i.test(lines[first].trim())) lines[first] = outputImageName;
+          atlasText = lines.join('\n');
+        }
+        out.set('shared/images/' + targetBase + ext, { text: atlasText });
+      }
+      return { ok: true, width: converted.width, height: converted.height, atlasType, imageWasTranscoded: converted.wasTranscoded };
+    } catch (error) {
+      report.warnings.push(label + ': lỗi khi xử lý ảnh: ' + error.message);
+      return { ok: false };
+    }
+  }
+
+  function atlasFrames(bundle, atlasText) {
+    if (!bundle || !bundle.atlasType) return [];
+    return bundle.atlasType === 'sparrow' ? parseSparrowAtlas(atlasText) : parsePackerAtlas(atlasText);
+  }
+
+  function findFramesForPrefix(frames, prefix) {
+    const value = String(prefix || '');
+    return value ? frames.filter(frame => frame.name.startsWith(value)) : [];
+  }
+
+  function firstFramePrefix(frames) {
+    if (!frames.length) return '';
+    const name = String(frames[0].name || '');
+    return name.replace(/\d+$/, '') || name;
+  }
+
   function idleFrameSize(xmlText, prefix, scale) {
-    const tags = String(xmlText || '').match(/<SubTexture\b[^>]*>/g) || [];
-    const attr = (tag, name) => { const m = tag.match(new RegExp('\\b' + name + '="(-?[0-9.]+)"')); return m ? Number(m[1]) : null; };
-    const nameOf = (tag) => { const m = tag.match(/\bname="([^"]*)"/); return m ? m[1] : ''; };
-    const pick = tags.find((t) => nameOf(t).startsWith(prefix)) || tags[0];
-    if (!pick) return null;
-    const w = attr(pick, 'frameWidth') ?? attr(pick, 'width');
-    const h = attr(pick, 'frameHeight') ?? attr(pick, 'height');
+    const frames = parseSparrowAtlas(xmlText);
+    const frame = findFramesForPrefix(frames, prefix)[0] || (prefix ? null : frames[0]);
+    if (!frame) return null;
+    const w = frame.frameWidth > 0 ? frame.frameWidth : frame.width;
+    const h = frame.frameHeight > 0 ? frame.frameHeight : frame.height;
     if (!(w > 0) || !(h > 0)) return null;
     return { w: w * scale, h: h * scale };
   }
 
+  function characterAnimationData(old, bundle, frames, charId, report) {
+    const result = [];
+    const sourceAnims = Array.isArray(old.animations) ? old.animations : [];
+    for (const anim of sourceAnims) {
+      if (!anim || !anim.anim || !anim.name) continue;
+      const name = String(anim.anim).trim(), prefix = String(anim.name).trim();
+      if (!name || !prefix) continue;
+      let matching = [];
+      if (bundle.atlasType === 'sparrow' || bundle.atlasType === 'packer') matching = findFramesForPrefix(frames, prefix);
+      const hasAnimationAtlas = !!(anim.assetPath || anim.image || anim.atlas || anim.file);
+      if ((bundle.atlasType === 'sparrow' || bundle.atlasType === 'packer') && !matching.length && !hasAnimationAtlas) {
+        report.warnings.push('Nhân vật ' + charId + ': animation "' + name + '" không tìm thấy prefix "' + prefix + '" trong atlas; không xuất animation bị lỗi này.');
+        continue;
+      }
+      const converted = {
+        name, prefix,
+        offsets: Array.isArray(anim.offsets) && anim.offsets.length >= 2 ? [Number(anim.offsets[0]) || 0, Number(anim.offsets[1]) || 0] : [0, 0],
+        looped: !!anim.loop, frameRate: Number(anim.fps) > 0 ? Number(anim.fps) : 24,
+        flipX: !!anim.flip_x, flipY: !!anim.flip_y
+      };
+      if (Array.isArray(anim.indices) && anim.indices.length) {
+        const valid = anim.indices.map(Number).filter(i => Number.isInteger(i) && i >= 0 && (!matching.length || i < matching.length));
+        if (valid.length) converted.frameIndices = valid;
+        if (valid.length !== anim.indices.length) report.warnings.push('Nhân vật ' + charId + ': animation "' + name + '" có frameIndices ngoài phạm vi atlas; đã lọc ' + (anim.indices.length - valid.length) + ' chỉ số.');
+      }
+      result.push(converted);
+    }
+    return result;
+  }
+
+  async function attachMultiSparrowAssets(fs, root, old, charId, mainBundle, anims, out, report) {
+    // V-Slice multisparrow lets individual animations load from their own Sparrow atlas.
+    // Psych mods rarely use this extension, but support it when explicit per-animation paths exist.
+    if (!mainBundle || mainBundle.atlasType !== 'sparrow') return { count: 0, idleFrame: null };
+    const sourceAnims = Array.isArray(old.animations) ? old.animations : [];
+    let count = 0, idleFrame = null;
+    const usedPaths = new Set();
+    for (const sourceAnim of sourceAnims) {
+      if (!sourceAnim || !sourceAnim.anim) continue;
+      const rawPath = sourceAnim.assetPath || sourceAnim.image || sourceAnim.atlas || sourceAnim.file;
+      if (!rawPath) continue;
+      const targetAnim = anims.find(a => a.name === String(sourceAnim.anim));
+      if (!targetAnim) continue;
+      const bundle = resolvePsychImageBundle(fs, root, rawPath);
+      if (!bundle.base || !bundle.image || !bundle.atlas || bundle.atlasType !== 'sparrow') {
+        report.warnings.push('Nhân vật ' + charId + ': atlas riêng của animation "' + targetAnim.name + '" không đủ PNG/XML hoặc không phải Sparrow; giữ atlas chính nếu prefix có sẵn.');
+        continue;
+      }
+      const targetBase = 'characters/' + slug(charId) + '/anims/' + slug(targetAnim.name);
+      if (usedPaths.has(targetBase)) {
+        report.warnings.push('Nhân vật ' + charId + ': tên animation tạo đường dẫn atlas phụ trùng; bỏ atlas phụ của ' + targetAnim.name + '.');
+        continue;
+      }
+      const atlasText = await fs.text(bundle.atlas);
+      const altFrames = parseSparrowAtlas(atlasText);
+      const prefix = String(sourceAnim.name || targetAnim.prefix || '').trim();
+      const matching = findFramesForPrefix(altFrames, prefix);
+      if (!matching.length) {
+        report.warnings.push('Nhân vật ' + charId + ': atlas phụ của "' + targetAnim.name + '" không có prefix "' + prefix + '"; animation không được đổi sang atlas phụ.');
+        continue;
+      }
+      const written = await writePsychImageBundle(fs, root, bundle, targetBase, out, report, 'Character ' + charId + ' / ' + targetAnim.name);
+      if (!written.ok) continue;
+      targetAnim.assetPath = targetBase;
+      targetAnim.prefix = prefix;
+      if (Array.isArray(targetAnim.frameIndices)) {
+        const requestedIndices = targetAnim.frameIndices.slice();
+        const valid = requestedIndices.filter(i => Number.isInteger(i) && i >= 0 && i < matching.length);
+        if (valid.length) targetAnim.frameIndices = valid;
+        else delete targetAnim.frameIndices;
+        if (valid.length !== requestedIndices.length) report.warnings.push('Nhân vật ' + charId + ': đã lọc ' + (requestedIndices.length - valid.length) + ' frameIndices ngoài atlas phụ của "' + targetAnim.name + '".');
+      }
+      if ((targetAnim.name === 'idle' || targetAnim.name === 'danceLeft' || targetAnim.name === 'danceRight') && !idleFrame) idleFrame = matching[0];
+      usedPaths.add(targetBase);
+      count++;
+    }
+    if (count) report.visualNotes.push('Character ' + charId + ': đã chuyển ' + count + ' atlas Sparrow riêng theo animation (multisparrow).');
+    return { count, idleFrame };
+  }
+
+  function findAnimateAtlasPreviewImage(fs, bundle) {
+    if (!bundle?.animateDir) return '';
+    const prefix = bundle.animateDir.toLowerCase();
+    const candidates = fs.paths.filter(path => path.toLowerCase().startsWith(prefix) && /\.(png|webp|jpe?g|gif|bmp)$/i.test(path));
+    const rank = path => {
+      const rel = path.slice(bundle.animateDir.length).toLowerCase();
+      const match = rel.match(/^spritemap(\d*)\.(?:png|webp|jpe?g|gif|bmp)$/i);
+      if (!match) return 100000;
+      return match[1] ? Number(match[1]) + 1 : 0;
+    };
+    candidates.sort((a, b) => rank(a) - rank(b));
+    return candidates[0] || '';
+  }
+
+  async function copyAnimateAtlasDirectory(fs, root, bundle, out, targetBase, report, label) {
+    if (!bundle.animateDir) return 0;
+    const prefix = bundle.animateDir.toLowerCase();
+    let copied = 0;
+    const paths = fs.paths.filter(path => path.toLowerCase().startsWith(prefix) && /\.(json|png|xml|txt|webp|jpe?g|gif|bmp)$/i.test(path));
+    // Process PNG first so an existing lossless PNG wins over a duplicate WebP/JPG.
+    paths.sort((a, b) => Number(!/\.png$/i.test(a)) - Number(!/\.png$/i.test(b)));
+    const writtenImages = new Set();
+    for (const path of paths) {
+      const relative = path.slice(bundle.animateDir.length);
+      if (!relative || !isSafeRelativePath(relative)) continue;
+      try {
+        if (/\.json$/i.test(relative)) {
+          let text = await fs.text(path);
+          // Animate's loader resolves spritemap pages as PNG; repair references when
+          // a source folder contains WebP/JPEG pages and we normalize them below.
+          text = text.replace(/(spritemap\d*)\.(?:webp|jpe?g|gif|bmp)(?=["'\s])/gi, '$1.png');
+          out.set('shared/images/' + targetBase + '/' + relative, { text });
+          copied++;
+          continue;
+        }
+        if (/\.(png|webp|jpe?g|gif|bmp)$/i.test(relative)) {
+          const outputRelative = relative.replace(/\.(?:webp|jpe?g|gif|bmp)$/i, '.png');
+          const outputKey = outputRelative.toLowerCase();
+          if (writtenImages.has(outputKey)) continue;
+          if (/\.png$/i.test(relative)) {
+            out.set('shared/images/' + targetBase + '/' + outputRelative, { bin: await fs.bin(path) });
+          } else {
+            const converted = await imageAssetToPng(fs, path);
+            out.set('shared/images/' + targetBase + '/' + outputRelative, { bin: converted.bin });
+            if (/\.gif$/i.test(relative)) report.warnings.push(label + ': ' + relative + ' là GIF; chỉ frame đầu được xuất sang PNG, chuyển động cần Animate Atlas/spritemap riêng.');
+            else report.visualNotes.push(label + ': đã chuẩn hóa ' + relative + ' thành ' + outputRelative + ' cho Animate Atlas.');
+          }
+          writtenImages.add(outputKey);
+          copied++;
+          continue;
+        }
+        out.set('shared/images/' + targetBase + '/' + relative, { bin: await fs.bin(path) });
+        copied++;
+      } catch (error) { report.warnings.push(label + ': không sao chép được ' + relative + ' (' + error.message + ')'); }
+    }
+    const hasAnimationMeta = paths.some(path => /\/Animation\.json$/i.test(path));
+    const hasSpritemapMeta = paths.some(path => /\/spritemap\d*\.json$/i.test(path));
+    const hasSpritemapImage = [...writtenImages].some(path => /(?:^|\/)spritemap\d*\.png$/i.test(path));
+    if (!hasAnimationMeta || !hasSpritemapMeta || !hasSpritemapImage) report.warnings.push(label + ': Animate Atlas thiếu Animation.json, spritemap*.json hoặc spritemap*.png; có thể cần bổ sung tài nguyên để V-Slice tải được nhân vật.');
+    return copied;
+  }
+
   async function convertStage(fs, root, stageId, out, report) {
-    if (!stageId || stageId.toLowerCase() === 'mainstage') return false;
+    if (!stageId) return false;
     const stageJsonPath = root + 'stages/' + stageId + '.json';
     const stageLuaPath = root + 'stages/' + stageId + '.lua';
-    if (Object.prototype.hasOwnProperty.call(PSYCH_VSLICE_STAGE_MAP, stageId.toLowerCase())) {
-      if (fs.has(stageJsonPath) || fs.has(stageLuaPath)) {
-        report.warnings.push('Stage ' + stageId + ' trùng tên sân khấu tích hợp. Metadata được ánh xạ sang stage V-Slice tương ứng; các thay đổi riêng trong stages/' + stageId + '.json/.lua không ghi đè sân khấu mặc định và cần dựng lại thủ công nếu mod có chỉnh sửa.');
-      }
-      return false;
-    }
-    if (!fs.has(stageJsonPath) && !fs.has(stageLuaPath)) {
-      report.warnings.push('Không có stages/' + stageId + '.json hoặc .lua; bài hát vẫn trỏ tới stage này nhưng stage sẽ không được dựng.');
+    const mapped = PSYCH_VSLICE_STAGE_MAP[stageId.toLowerCase()];
+    const hasSource = fs.has(stageJsonPath) || fs.has(stageLuaPath);
+    if (!hasSource) {
+      if (!mapped) report.warnings.push('Không có stages/' + stageId + '.json hoặc .lua; không thể dựng nền tùy chỉnh.');
       return false;
     }
     let legacy = {};
@@ -1010,151 +1395,403 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     const lua = fs.has(stageLuaPath) ? await fs.text(stageLuaPath) : '';
     const sprites = parseLuaStage(lua);
+    if (!mapped && !sprites.length) {
+      report.warnings.push('Stage ' + stageId + ': không tìm được khai báo makeLuaSprite/makeAnimatedLuaSprite tĩnh. Để tránh tạo stage trống, stage sẽ không được tạo; mod dùng Haxe, callback hoặc lệnh động cần dựng lại nền thủ công.');
+      return false;
+    }
+
     const props = [];
     let order = 0;
     for (const sprite of sprites) {
-      const imageRelative = cleanPath(String(sprite.image || '').replace(/\.(png|xml|txt)$/i, ''));
-      if (!isSafeRelativePath(imageRelative)) {
-        report.warnings.push('Stage prop ' + sprite.name + ': đường dẫn ảnh không an toàn; đã bỏ prop này.');
-        continue;
+      const isColorGraphic = !!sprite.graphic;
+      const bundle = isColorGraphic ? null : resolvePsychImageBundle(fs, root, sprite.image);
+      let assetBase = '';
+      let written = { ok: false, width: 0, height: 0 };
+      if (isColorGraphic) {
+        const stageAssetPrefix = 'stages/' + slug(stageId) + '/';
+        assetBase = stageAssetPrefix + slug(sprite.name) + '-solid';
+        if (!isSafeRelativePath(assetBase)) {
+          report.warnings.push('Stage prop ' + sprite.name + ': đường dẫn hình màu không an toàn; prop bị bỏ qua.');
+          continue;
+        }
+        const solidPng = await canvasToPng(1, 1, (ctx) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.globalAlpha = sprite.graphic.alpha;
+          ctx.fillStyle = sprite.graphic.color;
+          ctx.fillRect(0, 0, 1, 1);
+        });
+        if (!solidPng) {
+          report.warnings.push('Stage prop ' + sprite.name + ': không thể tạo ảnh màu 1×1 tương thích; prop bị bỏ qua.');
+          continue;
+        }
+        out.set('shared/images/' + assetBase + '.png', { bin: solidPng });
+        written = { ok: true, width: 1, height: 1 };
+      } else {
+        if (!bundle.base || !bundle.image) {
+          report.warnings.push('Stage prop ' + sprite.name + ': không tìm thấy ảnh nền ' + sprite.image + ' trong images/; prop bị bỏ qua.');
+          continue;
+        }
+        const stageAssetPrefix = 'stages/' + slug(stageId) + '/';
+        const sourceAssetBase = bundle.base.replace(/^\/+/, '');
+        assetBase = sourceAssetBase.toLowerCase().startsWith(stageAssetPrefix.toLowerCase())
+          ? sourceAssetBase
+          : stageAssetPrefix + sourceAssetBase.split('/').map(slug).join('/');
+        if (!isSafeRelativePath(assetBase)) {
+          report.warnings.push('Stage prop ' + sprite.name + ': đường dẫn asset đích không an toàn; prop bị bỏ qua.');
+          continue;
+        }
+        written = await writePsychImageBundle(fs, root, bundle, assetBase, out, report, 'Stage ' + stageId + ' / ' + sprite.name);
+        if (!written.ok) continue;
+        if (/\.gif$/i.test(bundle.image)) report.warnings.push('Stage ' + stageId + ' prop ' + sprite.name + ': GIF chỉ chuyển frame đầu thành PNG; animation GIF cần tách thành atlas.');
       }
-      const extensionBase = 'images/' + imageRelative;
-      const targetAssetPath = 'stages/' + slug(stageId) + '/' + imageRelative.split('/').map(slug).filter(Boolean).join('/');
-      const copiedPng = await copyFile(fs, root, extensionBase + '.png', out, 'shared/images/' + targetAssetPath + '.png');
-      const copiedXml = await copyFile(fs, root, extensionBase + '.xml', out, 'shared/images/' + targetAssetPath + '.xml');
-      const copiedTxt = await copyFile(fs, root, extensionBase + '.txt', out, 'shared/images/' + targetAssetPath + '.txt');
-      if (!copiedPng) {
-        report.warnings.push('Stage prop ' + sprite.name + ': thiếu ảnh ' + extensionBase + '.png; đã bỏ prop này.');
-        continue;
+      let animations = [];
+      let frameCount = 0;
+      if (bundle && bundle.atlas && sprite.animations.length) {
+        const atlasText = await fs.text(bundle.atlas);
+        const frames = atlasFrames(bundle, atlasText);
+        for (const a of sprite.animations) {
+          const matched = findFramesForPrefix(frames, a.prefix);
+          if (!matched.length) { report.warnings.push('Stage ' + stageId + ' prop ' + sprite.name + ': prefix animation "' + a.prefix + '" không tồn tại trong atlas.'); continue; }
+          const next = { name: a.name, prefix: a.prefix, frameRate: a.frameRate || 24, looped: !!a.looped, offsets: [0, 0] };
+          if (Array.isArray(a.indices) && a.indices.length) {
+            const valid = a.indices.filter(i => Number.isInteger(i) && i >= 0 && i < matched.length);
+            if (valid.length) next.frameIndices = valid;
+            if (valid.length !== a.indices.length) report.warnings.push('Stage ' + stageId + ' prop ' + sprite.name + ': đã lọc frameIndices không tồn tại trong atlas.');
+          }
+          animations.push(next); frameCount += matched.length;
+        }
       }
       const prop = {
-        name: slug(sprite.name) + '-' + order,
-        assetPath: targetAssetPath,
+        name: (mapped ? slug(stageId) + '-' : '') + slug(sprite.name) + '-' + order,
+        assetPath: assetBase,
         position: [sprite.x, sprite.y],
-        scale: sprite.scale,
+        scale: isColorGraphic ? [sprite.graphic.width, sprite.graphic.height] : sprite.scale,
         scroll: sprite.scroll,
-        zIndex: sprite.front ? 500 + order : 10 + order,
+        zIndex: Number.isFinite(sprite.zIndex) ? sprite.zIndex : (sprite.front ? 500 + order : (mapped ? 80 + order : 10 + order)),
         alpha: sprite.alpha,
-        isPixel: false,
-        animations: []
+        isPixel: !!(legacy.isPixelStage || legacy.isPixel),
+        animations
       };
-      if (sprite.animated && sprite.animations.length && copiedXml) {
-        prop.animType = 'sparrow';
-        prop.animations = sprite.animations.map((a) => ({ name: a.name, prefix: a.prefix, frameRate: a.frameRate, looped: a.looped, offsets: [0, 0] }));
-        prop.startingAnimation = sprite.animations[0].name;
-      } else if (sprite.animated && !copiedXml && !copiedTxt) {
-        report.warnings.push('Stage prop ' + sprite.name + ' có hoạt ảnh nhưng thiếu XML/TXT atlas; xuất dưới dạng ảnh tĩnh.');
+      if (sprite.angle || sprite.flipX || sprite.flipY) report.warnings.push('Stage prop ' + sprite.name + ': góc xoay/lật ảnh chưa được xuất để giữ tương thích schema V-Slice 0.8.8; cần chỉnh thủ công.');
+      if (sprite.graphicSize && written.width > 0 && written.height > 0 && !isColorGraphic) {
+        const sx = sprite.graphicSize[0] > 0 ? sprite.graphicSize[0] / written.width : sprite.scale[0];
+        const sy = sprite.graphicSize[1] > 0 ? sprite.graphicSize[1] / written.height : sprite.scale[1];
+        prop.scale = [sx, sy];
       }
-      if (copiedTxt && !copiedXml) prop.animType = 'packer';
+      if (animations.length) {
+        prop.animType = bundle.atlasType;
+        prop.startingAnimation = sprite.startingAnimation && animations.some(a => a.name === sprite.startingAnimation) ? sprite.startingAnimation : animations[0].name;
+      } else if (sprite.animated) {
+        report.warnings.push('Stage ' + stageId + ' prop ' + sprite.name + ': không xác minh được atlas/prefix; đã giữ ảnh đầu tiên ở dạng tĩnh.');
+      }
       props.push(prop);
+      report.visualStageProps.push({ stage: stageId, targetStage: mapped || slug(stageId), name: sprite.name, assetPath: assetBase, image: bundle?.image || '', atlas: isColorGraphic ? 'color' : (bundle.atlasType || 'static'), animations: animations.length, frames: frameCount });
       order++;
     }
 
+    const cast = stageCast[stageId] || {};
+    const toVSlice = (pos, charId, role) => {
+      const g = charId && charGeom[charId];
+      if (!g) {
+        report.warnings.push('Stage ' + stageId + ': không đọc được kích thước sprite của ' + role + (charId ? ' (' + charId + ')' : '') + '; tọa độ Psych không được đổi sang anchor giữa-đáy.');
+        return null;
+      }
+      return [Math.round(pos[0] + g.w / 2), Math.round(pos[1] + g.h)];
+    };
+
+    if (mapped) {
+      // Use Polymod JSON Patch to extend the built-in stage instead of replacing it.
+      // This retains every original V-Slice background prop and appends converted Psych overlays.
+      const patches = props.map(prop => ({ op: 'add', path: '/props/-', value: prop }));
+      if (Number(legacy.defaultZoom) > 0) patches.push({ op: 'add', path: '/cameraZoom', value: Number(legacy.defaultZoom) });
+      const positionSpecs = [
+        { source: 'boyfriend', target: 'bf', character: cast.player, role: 'player' },
+        { source: 'opponent', target: 'dad', character: cast.opponent, role: 'opponent' },
+        { source: 'girlfriend', target: 'gf', character: cast.gf, role: 'girlfriend' }
+      ];
+      for (const spec of positionSpecs) {
+        if (!Array.isArray(legacy[spec.source]) || legacy[spec.source].length < 2) continue;
+        const convertedPos = toVSlice(legacy[spec.source], spec.character, spec.role);
+        if (convertedPos) patches.push({ op: 'add', path: '/characters/' + spec.target + '/position', value: convertedPos });
+      }
+      if (patches.length) {
+        const mergePath = '_merge/data/stages/' + mapped + '.json';
+        let combinedPatches = [];
+        if (out.has(mergePath)) {
+          try {
+            const existing = out.get(mergePath);
+            const parsed = existing && typeof existing.text === 'string' ? JSON.parse(existing.text) : [];
+            if (Array.isArray(parsed)) combinedPatches = parsed;
+          } catch (_) { report.warnings.push('Không ghép được JSON Patch stage đã tồn tại cho ' + mapped + '; giữ gói stage trước và bỏ patch trùng.'); }
+        }
+        out.set(mergePath, { text: JSON.stringify([...combinedPatches, ...patches], null, 2) });
+        report.convertedStages.push({ id: stageId, target: mapped, props: props.length, merged: true, dynamicLua: !!lua });
+        report.visualNotes.push('Stage ' + stageId + ': đã ghép ' + props.length + ' lớp hình vào stage V-Slice có sẵn ' + mapped + ' bằng JSON Patch; giữ nguyên nền gốc thay vì thay thế toàn bộ stage.');
+        if (!props.length) report.warnings.push('Stage ' + stageId + ': không có lớp nền Lua hợp lệ; chỉ áp dụng được các chỉnh sửa camera/vị trí nhân vật có thể xác minh.');
+      } else {
+        report.warnings.push('Stage ' + stageId + ': không tìm thấy sprite nền hoặc vị trí/camera có thể chuyển; giữ nguyên stage V-Slice ' + mapped + '.');
+      }
+      if (lua) report.warnings.push('Stage ' + stageId + ': sprite tĩnh/animation prefix đã được ghép vào stage gốc; tween thời gian thực, shader, blend mode, callback, video và logic Lua không được thực thi/chuyển tự động.');
+      return patches.length > 0;
+    }
+
+    if (!props.length) {
+      report.warnings.push('Stage ' + stageId + ': không có sprite nền nào hợp lệ sau khi kiểm tra ảnh. Không tạo stage JSON trống.');
+      return false;
+    }
     const positions = {
       bf: Array.isArray(legacy.boyfriend) ? legacy.boyfriend : [770, 100],
       dad: Array.isArray(legacy.opponent) ? legacy.opponent : [100, 100],
       gf: Array.isArray(legacy.girlfriend) ? legacy.girlfriend : [400, 130]
     };
-    const cast = stageCast[stageId] || {};
-    const toVSlice = (pos, charId, role) => {
-      const g = charId && charGeom[charId];
-      if (!g) {
-        report.warnings.push('Stage ' + stageId + ': không đọc được kích thước sprite của ' + role + (charId ? ' (' + charId + ')' : '') + '; giữ nguyên tọa độ Psych, vị trí có thể lệch.');
-        return pos;
-      }
-      return [Math.round(pos[0] + g.w / 2), Math.round(pos[1] + g.h)];
-    };
     const characters = {
-      bf: { zIndex: 300, position: toVSlice(positions.bf, cast.player, 'player'), cameraOffsets: [0, 0] },
-      dad: { zIndex: 200, position: toVSlice(positions.dad, cast.opponent, 'opponent'), cameraOffsets: [0, 0] }
+      bf: { zIndex: 300, position: toVSlice(positions.bf, cast.player, 'player') || positions.bf, cameraOffsets: [0, 0] },
+      dad: { zIndex: 200, position: toVSlice(positions.dad, cast.opponent, 'opponent') || positions.dad, cameraOffsets: [0, 0] },
+      gf: { zIndex: 100, position: toVSlice(positions.gf, cast.gf, 'girlfriend') || positions.gf, cameraOffsets: [0, 0] }
     };
-    characters.gf = { zIndex: 100, position: toVSlice(positions.gf, cast.gf, 'girlfriend'), cameraOffsets: [0, 0] };
     const stageData = {
-      version: '1.0.0',
-      directory: 'shared',
-      name: String(stageId).replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+      version: '1.0.0', directory: 'shared',
+      name: String(stageId).replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
       cameraZoom: Number(legacy.defaultZoom) > 0 ? Number(legacy.defaultZoom) : 1,
-      props,
-      characters
+      props, characters
     };
     out.set('data/stages/' + slug(stageId) + '.json', { text: JSON.stringify(stageData, null, 2) });
-    report.convertedStages.push({ id: stageId, props: props.length, dynamicLua: !!lua });
-    if (lua) report.warnings.push('Stage ' + stageId + ': chỉ chuyển phần sprite/position/scale/scroll/animation tĩnh. Timer, tween, blend mode, callback và logic Lua không được thực thi/chuyển tự động.');
+    report.convertedStages.push({ id: stageId, target: slug(stageId), props: props.length, merged: false, dynamicLua: !!lua });
+    if (lua) report.warnings.push('Stage ' + stageId + ': đã chuyển sprite, vị trí, scroll, scale, alpha, thứ tự hiển thị và animation prefix tĩnh. Tween theo thời gian, shader, blend mode, callback, video và logic Lua không được thực thi/chuyển tự động.');
     return true;
   }
 
   async function convertCharacters(fs, root, out, report) {
-    const charIds = fs.paths.map((p) => {
-      const match = p.slice(root.length).match(/^characters\/([^/]+)\.json$/i);
-      return match ? match[1] : null;
-    }).filter(Boolean);
-    for (const charId of charIds) {
+    const charIds = fs.paths.map(p => p.slice(root.length).match(/^characters\/([^/]+)\.json$/i)?.[1]).filter(Boolean);
+    for (const charId of [...new Set(charIds)]) {
       const sourceJson = root + 'characters/' + charId + '.json';
       let old;
       try { old = safeJSON(await fs.text(sourceJson), sourceJson); }
       catch (error) { report.warnings.push(error.message); continue; }
-      const imagePath = cleanPath(String(old.image || '').replace(/^\/+/, '').replace(/\.(png|xml|txt)$/i, ''));
-      if (!imagePath || !isSafeRelativePath(imagePath)) {
-        report.warnings.push('Character ' + charId + ': đường dẫn image trống hoặc không an toàn.');
+      const bundle = resolvePsychImageBundle(fs, root, old.image || old.assetPath || '');
+      if (!bundle.base) { report.warnings.push('Character ' + charId + ': đường dẫn image trống hoặc không an toàn.'); continue; }
+      let renderType = bundle.atlasType || '';
+      let targetAssetPath = bundle.base;
+      let imageInfo = null;
+      let frames = [];
+      let atlasText = '';
+      if (bundle.animateDir) {
+        renderType = 'animateatlas';
+        targetAssetPath = bundle.base;
+        const copied = await copyAnimateAtlasDirectory(fs, root, bundle, out, targetAssetPath, report, 'Character ' + charId);
+        if (!copied) { report.warnings.push('Character ' + charId + ': Animate Atlas chưa đầy đủ; bỏ qua để tránh nhân vật lỗi.'); continue; }
+        report.visualNotes.push('Character ' + charId + ': nhận diện Animate Atlas và giữ nguyên Animation.json/spritemap.');
+      } else {
+        if (!bundle.image) { report.warnings.push('Character ' + charId + ': không tìm thấy ảnh cho "' + old.image + '" (đã thử PNG/WebP/JPG/JPEG).'); continue; }
+        imageInfo = await writePsychImageBundle(fs, root, bundle, targetAssetPath, out, report, 'Character ' + charId);
+        if (!imageInfo.ok) continue;
+        if (/\.gif$/i.test(bundle.image)) report.warnings.push('Character ' + charId + ': ảnh GIF được chuyển thành PNG frame đầu; chuyển động GIF không được giữ, cần atlas riêng nếu muốn animation.');
+        if (bundle.atlas) {
+          atlasText = await fs.text(bundle.atlas);
+          frames = atlasFrames(bundle, atlasText);
+          if (!frames.length) { report.warnings.push('Character ' + charId + ': atlas ' + bundle.atlas + ' không có frame hợp lệ; xuất ảnh tĩnh để tránh crash.'); renderType = ''; }
+        }
+        if (!renderType || !bundle.atlas) {
+          // A single image can still be shown in V-Slice. Generate a one-frame Sparrow atlas instead of writing invalid character metadata.
+          const stillXml = '<?xml version="1.0" encoding="UTF-8"?>\n<TextureAtlas imagePath="' + targetAssetPath.split('/').pop() + '.png"><SubTexture name="fnf_static0000" x="0" y="0" width="' + imageInfo.width + '" height="' + imageInfo.height + '" frameX="0" frameY="0" frameWidth="' + imageInfo.width + '" frameHeight="' + imageInfo.height + '"/></TextureAtlas>';
+          out.set('shared/images/' + targetAssetPath + '.xml', { text: stillXml });
+          renderType = 'sparrow';
+          frames = [{ name: 'fnf_static0000', x: 0, y: 0, width: imageInfo.width, height: imageInfo.height, frameX: 0, frameY: 0, frameWidth: imageInfo.width, frameHeight: imageInfo.height, rotated: false }];
+          report.warnings.push('Character ' + charId + ': không có atlas; đã tạo atlas 1 frame từ ảnh tĩnh. Nhân vật sẽ hiện nhưng không có chuyển động gốc.');
+        }
+      }
+
+      const scale = Number(old.scale) > 0 ? Number(old.scale) : 1;
+      const staticFallback = renderType === 'sparrow' && !bundle.atlas;
+      let anims = staticFallback
+        ? (Array.isArray(old.animations) ? old.animations : []).filter(a => a && a.anim).map(a => ({
+            name: String(a.anim), prefix: 'fnf_static',
+            offsets: Array.isArray(a.offsets) ? a.offsets : [0, 0], looped: false,
+            frameRate: Number(a.fps) > 0 ? Number(a.fps) : 24,
+            flipX: !!a.flip_x, flipY: !!a.flip_y, frameIndices: [0]
+          }))
+        : characterAnimationData(old, { ...bundle, atlasType: renderType }, frames, charId, report);
+      if (staticFallback && !anims.some(a => a.name === 'idle')) anims.unshift({ name: 'idle', prefix: 'fnf_static', offsets: [0, 0], looped: false, frameRate: 24, frameIndices: [0] });
+      if (renderType === 'animateatlas') {
+        anims = (Array.isArray(old.animations) ? old.animations : []).filter(a => a && a.anim && a.name).map(a => ({
+          name: String(a.anim), prefix: String(a.name),
+          offsets: Array.isArray(a.offsets) ? a.offsets : [0, 0], looped: !!a.loop,
+          frameRate: Number(a.fps) > 0 ? Number(a.fps) : 24,
+          flipX: !!a.flip_x, flipY: !!a.flip_y
+        }));
+      }
+      if (renderType === 'sparrow' && frames.length && !anims.length) {
+        const prefix = firstFramePrefix(frames);
+        anims = [{ name: 'idle', prefix, offsets: [0, 0], looped: false, frameRate: 24, frameIndices: [0] }];
+        report.warnings.push('Character ' + charId + ': không có animation prefix khớp atlas; đã tạo idle tĩnh từ frame đầu tiên.');
+      }
+      if (renderType === 'packer' && frames.length && !anims.length) {
+        const prefix = firstFramePrefix(frames);
+        anims = [{ name: 'idle', prefix, offsets: [0, 0], looped: false, frameRate: 24, frameIndices: [0] }];
+        report.warnings.push('Character ' + charId + ': không có animation prefix khớp Packer atlas; đã tạo idle tĩnh từ frame đầu tiên.');
+      }
+      const multiSparrow = await attachMultiSparrowAssets(fs, root, old, charId, bundle, anims, out, report);
+      if (multiSparrow.count && renderType === 'sparrow') renderType = 'multisparrow';
+      if (!anims.length) {
+        report.warnings.push('Character ' + charId + ': không có animation hợp lệ; không tạo metadata nhân vật.');
         continue;
       }
-      const anims = [];
-      for (const anim of (Array.isArray(old.animations) ? old.animations : [])) {
-        if (!anim || !anim.anim || !anim.name) continue;
-        const newAnim = {
-          name: String(anim.anim), prefix: String(anim.name),
-          offsets: Array.isArray(anim.offsets) ? anim.offsets : [0, 0],
-          looped: !!anim.loop, frameRate: Number(anim.fps) > 0 ? Number(anim.fps) : 24,
-          flipX: false, flipY: false
-        };
-        if (Array.isArray(anim.indices) && anim.indices.length) newAnim.frameIndices = anim.indices;
-        anims.push(newAnim);
-      }
-      const healthIconId = String(old.healthicon || charId);
+      const idleAnim = anims.find(a => a.name === 'idle' || a.name === 'danceLeft' || a.name === 'danceRight') || anims[0];
+      const geometryFrame = multiSparrow.idleFrame || ((renderType === 'sparrow' || renderType === 'multisparrow') ? (findFramesForPrefix(frames, idleAnim.prefix)[0] || frames[0] || null) : (frames[0] || null));
+      if (geometryFrame) {
+        const w = (geometryFrame.frameWidth > 0 ? geometryFrame.frameWidth : geometryFrame.width) * scale;
+        const h = (geometryFrame.frameHeight > 0 ? geometryFrame.frameHeight : geometryFrame.height) * scale;
+        if (w > 0 && h > 0) charGeom[charId] = { w, h };
+      } else if (imageInfo) charGeom[charId] = { w: imageInfo.width * scale, h: imageInfo.height * scale };
+
+      const requestedIconId = slug(String(old.healthicon || charId).replace(/\.(png|webp|jpe?g|gif|bmp)$/i, ''));
+      const healthIconId = requestedIconId;
       const converted = {
-        version: '1.0.0', name: String(charId), renderType: 'sparrow', assetPath: imagePath,
-        startingAnimation: anims.some((a) => a.name === 'idle') ? 'idle' : (anims[0]?.name || 'idle'),
-        scale: Number(old.scale) > 0 ? Number(old.scale) : 1,
+        version: '1.0.0', name: String(charId), renderType, assetPath: targetAssetPath,
+        startingAnimation: anims.some(a => a.name === 'idle') ? 'idle' : idleAnim.name,
+        scale,
         healthIcon: { id: healthIconId, scale: 1, flipX: false, isPixel: !!old.no_antialiasing, offsets: [0, 0] },
         offsets: Array.isArray(old.position) ? old.position : [0, 0],
         cameraOffsets: Array.isArray(old.camera_position) ? old.camera_position : [0, 0],
         isPixel: !!old.no_antialiasing,
-        danceEvery: 2,
+        danceEvery: Number(old.danceEveryNumBeats || old.danceEvery) > 0 ? Number(old.danceEveryNumBeats || old.danceEvery) : 1,
         singTime: Number(old.sing_duration) > 0 ? Number(old.sing_duration) : 4,
         animations: anims,
-        flipX: !!old.flip_x
+        flipX: !!(old.flip_x || old.flipX)
       };
       out.set('data/characters/' + charId + '.json', { text: JSON.stringify(converted, null, 2) });
-      const png = await copyFile(fs, root, 'images/' + imagePath + '.png', out, 'shared/images/' + imagePath + '.png');
-      const xml = await copyFile(fs, root, 'images/' + imagePath + '.xml', out, 'shared/images/' + imagePath + '.xml');
-      const txt = await copyFile(fs, root, 'images/' + imagePath + '.txt', out, 'shared/images/' + imagePath + '.txt');
-      if (xml) {
-        try {
-          const idleAnim = anims.find((a) => a.name === 'idle') || anims[0];
-          const xmlText = await fs.text(fs.real(root + 'images/' + imagePath + '.xml'));
-          const size = idleFrameSize(xmlText, idleAnim ? idleAnim.prefix : '', converted.scale);
-          if (size) charGeom[charId] = size;
-        } catch (error) { report.warnings.push('Character ' + charId + ': không đọc được XML để tính kích thước (' + error.message + ').'); }
-      }
-      if (!png || (!xml && !txt)) report.warnings.push('Character ' + charId + ': thiếu ảnh PNG hoặc atlas XML/TXT.');
-      const iconCandidates = [
-        'images/icons/icon-' + healthIconId + '.png',
-        'images/icons/' + healthIconId + '.png',
-        'images/icons/icon-' + charId + '.png'
-      ];
-      const iconSource = firstExisting(fs, iconCandidates.map((p) => root + p));
+
+      const iconBases = [...new Set(['icon-' + healthIconId, healthIconId, 'icon-' + slug(charId)])];
+      const iconCandidates = iconBases.flatMap(base => ['png', 'webp', 'jpg', 'jpeg', 'gif', 'bmp'].map(ext => root + 'images/icons/' + base + '.' + ext));
+      const iconSource = firstExisting(fs, iconCandidates);
       if (iconSource) {
-        const iconBin = await fs.bin(iconSource);
-        // FIX5: đúng bố cục mod mẫu Stargazer: images/icons/icon-<id>.png + images/freeplay/icons/<id>pixel.png
-        out.set('images/icons/icon-' + healthIconId + '.png', { bin: iconBin });
-        const fpIcon = await makeFreeplayIcon(iconBin);
-        if (fpIcon) out.set('images/freeplay/icons/' + charId + 'pixel.png', { bin: fpIcon });
-        else report.warnings.push('Character ' + charId + ': không tạo được icon Freeplay (50x50).');
-      } else {
-        report.warnings.push('Character ' + charId + ': không tìm thấy health icon nguồn.');
-      }
+        try {
+          const icon = await imageAssetToPng(fs, iconSource);
+          out.set('images/icons/icon-' + healthIconId + '.png', { bin: icon.bin });
+          const fpIcon = await makeFreeplayIcon(icon.bin);
+          if (fpIcon) out.set('images/freeplay/icons/' + charId + 'pixel.png', { bin: fpIcon });
+          else report.warnings.push('Character ' + charId + ': không tạo được icon Freeplay.');
+        } catch (error) { report.warnings.push('Character ' + charId + ': lỗi icon: ' + error.message); }
+      } else report.warnings.push('Character ' + charId + ': không tìm thấy health icon nguồn.');
+
+      const previewFrame = bundle.atlasType === 'sparrow' ? (findFramesForPrefix(frames, idleAnim.prefix)[0] || frames[0]) : frames[0];
+      report.visualCharacters.push({
+        id: charId, assetPath: targetAssetPath, renderType,
+        image: bundle.image || (bundle.animateDir ? bundle.animateMeta : ''),
+        width: imageInfo?.width || 0, height: imageInfo?.height || 0,
+        frameCount: frames.length, animationCount: anims.length,
+        secondaryAtlasCount: multiSparrow.count,
+        warnings: []
+      });
       report.convertedCharacters.push(charId);
     }
+  }
+
+  async function inspectPsychVisualAssets(fs, root, scan) {
+    const audit = { characters: [], stages: [], imageCount: 0, atlasCount: 0, warnings: [] };
+    // The audit creates data-URL thumbnails. Keep a strict shared budget for phones.
+    let previewBudget = 120;
+    const charPaths = fs.paths.filter(p => p.toLowerCase().startsWith((root + 'characters/').toLowerCase()) && /^characters\/[^/]+\.json$/i.test(p.slice(root.length)));
+    for (const path of charPaths.slice(0, 60)) {
+      const id = path.slice(root.length).match(/^characters\/([^/]+)\.json$/i)?.[1] || path;
+      try {
+        const data = safeJSON(await fs.text(path), path);
+        const bundle = resolvePsychImageBundle(fs, root, data.image || data.assetPath || '');
+        if (bundle.image) audit.imageCount++;
+        if (bundle.atlas || bundle.animateDir) audit.atlasCount++;
+        const atlasText = bundle.atlas ? await fs.text(bundle.atlas) : '';
+        const frames = bundle.atlas ? atlasFrames(bundle, atlasText) : [];
+        const animations = Array.isArray(data.animations) ? data.animations : [];
+        const missing = bundle.atlasType ? animations.filter(a => a && a.name && !(a.assetPath || a.image || a.atlas || a.file) && !findFramesForPrefix(frames, a.name).length).map(a => a.anim || a.name) : [];
+        const frame = bundle.atlasType === 'sparrow' ? frames.find(f => f.name.startsWith(String(animations.find(a => a && (a.anim === 'idle' || a.anim === 'danceLeft'))?.name || ''))) || frames[0] : frames[0];
+        const previewImagePath = bundle.image || findAnimateAtlasPreviewImage(fs, bundle);
+        let imageInfo = null;
+        if (previewImagePath) {
+          try { const b = await fs.bin(previewImagePath); const ext = (previewImagePath.split('.').pop() || '').toLowerCase(); imageInfo = await decodeImageBytes(b, ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : (ext === 'webp' ? 'image/webp' : (ext === 'gif' ? 'image/gif' : (ext === 'bmp' ? 'image/bmp' : 'image/png')))); if (imageInfo.bitmap.close) imageInfo.bitmap.close(); } catch (_) {}
+        }
+        const secondaryAtlases = [];
+        const atlasIssues = [];
+        for (const anim of animations) {
+          if (!anim || !(anim.assetPath || anim.image || anim.atlas || anim.file)) continue;
+          const animName = String(anim.anim || anim.name || 'animation');
+          const alt = resolvePsychImageBundle(fs, root, anim.assetPath || anim.image || anim.atlas || anim.file);
+          if (!alt.image || !alt.atlas || alt.atlasType !== 'sparrow') {
+            atlasIssues.push(animName + ': atlas phụ thiếu ảnh PNG/sprite XML hoặc không phải Sparrow');
+            secondaryAtlases.push({ name: animName, preview: '', frames: 0, status: 'bad' });
+            continue;
+          }
+          try {
+            const altFrames = parseSparrowAtlas(await fs.text(alt.atlas));
+            const prefix = String(anim.name || anim.prefix || '');
+            const matched = findFramesForPrefix(altFrames, prefix);
+            if (!matched.length) atlasIssues.push(animName + ': không tìm thấy prefix ' + prefix);
+            if (alt.image) audit.imageCount++;
+            audit.atlasCount++;
+            secondaryAtlases.push({ name: animName, prefix, frames: matched.length, preview: previewBudget > 0 ? await makeVisualThumbnail(fs, alt.image, matched[0] || altFrames[0]) : '', status: matched.length ? 'good' : 'bad' });
+            if (previewBudget > 0) previewBudget--;
+          } catch (error) {
+            atlasIssues.push(animName + ': lỗi đọc atlas phụ (' + error.message + ')');
+            secondaryAtlases.push({ name: animName, preview: '', frames: 0, status: 'bad' });
+          }
+        }
+        const preview = previewImagePath && previewBudget > 0 ? await makeVisualThumbnail(fs, previewImagePath, frame) : '';
+        if (previewImagePath && previewBudget > 0) previewBudget--;
+        const hasVisualSource = !!(bundle.image || (bundle.animateDir && previewImagePath));
+        const status = !hasVisualSource ? 'bad' : ((!bundle.atlas && !bundle.animateDir) || missing.length || atlasIssues.length ? 'warn' : 'good');
+        audit.characters.push({ id, image: previewImagePath, atlasType: secondaryAtlases.length ? 'multisparrow / ' + (bundle.atlasType || 'main') : (bundle.atlasType || (bundle.animateDir ? 'animateatlas' : 'static')), width: imageInfo?.width || 0, height: imageInfo?.height || 0, frames: frames.length, animations: animations.length, missing, atlasIssues, secondaryAtlases, preview, status });
+      } catch (error) { audit.warnings.push('Không đọc được nhân vật ' + id + ': ' + error.message); }
+    }
+    if (charPaths.length > 60) audit.warnings.push('Có ' + charPaths.length + ' nhân vật; chỉ kiểm tra 60 nhân vật đầu để tránh vượt RAM trình duyệt.');
+
+    const stageIds = [...new Set([...(scan.stageIds || []), ...fs.paths.filter(p => p.toLowerCase().startsWith((root + 'stages/').toLowerCase()) && /\.(json|lua)$/i.test(p)).map(p => p.slice(root.length).match(/^stages\/([^/]+)\.(?:json|lua)$/i)?.[1]).filter(Boolean)])];
+    let stagesChecked = 0;
+    for (const stageId of stageIds.slice(0, 40)) {
+      if (previewBudget <= 0) break;
+      const luaPath = root + 'stages/' + stageId + '.lua';
+      if (!fs.has(luaPath)) continue;
+      try {
+        const sprites = parseLuaStage(await fs.text(luaPath));
+        for (const sprite of sprites.slice(0, 10)) {
+          if (previewBudget <= 0) break;
+          const bundle = sprite.graphic ? null : resolvePsychImageBundle(fs, root, sprite.image);
+          if (bundle?.image) audit.imageCount++;
+          if (bundle?.atlas) audit.atlasCount++;
+          const atlasText = bundle?.atlas ? await fs.text(bundle.atlas) : '';
+          const frames = bundle?.atlas ? atlasFrames(bundle, atlasText) : [];
+          const first = bundle?.atlasType === 'sparrow' ? frames[0] : null;
+          const image = bundle?.image || '';
+          audit.stages.push({ stage: stageId, name: sprite.name, image, atlasType: sprite.graphic ? 'color' : (bundle?.atlasType || 'static'), frames: frames.length, animations: sprite.animations.length, preview: image && previewBudget > 0 ? await makeVisualThumbnail(fs, image, first) : '', status: sprite.graphic ? 'good' : (image ? (sprite.animated && !bundle.atlas ? 'warn' : 'good') : 'bad') });
+          previewBudget--;
+        }
+        stagesChecked++;
+      } catch (error) { audit.warnings.push('Không đọc được stage ' + stageId + ': ' + error.message); }
+    }
+    if (stageIds.length > stagesChecked) audit.warnings.push('Phần xem trước hình nền được giới hạn để ưu tiên ảnh nhân vật và tránh dùng quá nhiều RAM; bộ chuyển đổi vẫn xử lý stage theo các stage bài hát sử dụng.');
+    return audit;
+  }
+
+  function renderVisualAudit(audit) {
+    const root = $('visualAudit');
+    if (!root) return;
+    if (!audit) { root.hidden = true; return; }
+    root.hidden = false;
+    const chars = audit.characters || [], stages = audit.stages || [];
+    const good = [...chars, ...stages].filter(x => x.status === 'good').length;
+    const warn = [...chars, ...stages].filter(x => x.status === 'warn').length;
+    const bad = [...chars, ...stages].filter(x => x.status === 'bad').length;
+    $('visualSummary').textContent = chars.length + ' nhân vật · ' + stages.length + ' lớp nền · ' + good + ' ổn · ' + warn + ' cần xem · ' + bad + ' thiếu ảnh';
+    const card = (item, stage) => {
+      const meta = stage
+        ? (item.stage + ' · ' + (item.atlasType || 'ảnh tĩnh') + ' · ' + item.frames + ' frame · ' + item.animations + ' anim')
+        : ((item.width && item.height ? item.width + '×' + item.height + ' · ' : '') + (item.atlasType || 'ảnh tĩnh') + ' · ' + item.frames + ' frame · ' + item.animations + ' anim');
+      const status = item.status === 'good' ? 'Đủ ảnh/atlas' : (item.status === 'warn' ? 'Cần kiểm tra' : 'Thiếu ảnh');
+      const issueList = [...(item.missing || []).map(x => 'Thiếu prefix: ' + x), ...(item.atlasIssues || [])];
+      const issues = issueList.length ? '<div class="visual-issues">' + issueList.slice(0, 4).map(escapeHtml).join('<br>') + (issueList.length > 4 ? '<br>…' : '') + '</div>' : '';
+      const secondary = !stage && item.secondaryAtlases && item.secondaryAtlases.length ? '<div class="visual-alt-atlases">' + item.secondaryAtlases.slice(0, 6).map(a => '<div class="visual-alt"><div class="visual-alt-preview">' + (a.preview ? '<img loading="lazy" src="' + a.preview + '" alt="' + escapeHtml(a.name) + '">' : '<span>—</span>') + '</div><div class="visual-alt-label">' + escapeHtml(a.name) + ' · ' + a.frames + ' frame</div></div>').join('') + '</div>' : '';
+      return '<article class="visual-card"><div class="visual-preview">' + (item.preview ? '<img loading="lazy" src="' + item.preview + '" alt="Xem trước ' + escapeHtml(item.name || item.id) + '">' : '<span class="no-preview">Không xem trước được</span>') + '</div><div class="visual-name">' + escapeHtml(stage ? item.name : item.id) + '</div><div class="visual-meta">' + escapeHtml(meta) + '</div><span class="visual-status ' + item.status + '">' + status + '</span>' + secondary + issues + '</article>';
+    };
+    $('visualCharacterSection').innerHTML = '<h3>Nhân vật / sprite sheet</h3>' + (chars.length ? '<div class="visual-grid">' + chars.map(x => card(x, false)).join('') + '</div>' : '<div class="visual-empty">Không tìm thấy character JSON trong ZIP.</div>');
+    $('visualStageSection').innerHTML = '<h3>Các lớp hình nền được đọc từ stage Lua</h3>' + (stages.length ? '<div class="visual-grid">' + stages.map(x => card(x, true)).join('') + '</div>' : '<div class="visual-empty">Không tìm thấy lớp nền Lua có thể xem trước. Stage JSON riêng thường chỉ lưu vị trí/camera, không chứa ảnh nền.</div>');
   }
 
   async function convertOneMod(fs, out, modName, report) {
@@ -1315,7 +1952,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         scrollSpeed: {},
         events: firstConverted.events,
         notes: {},
-        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.0'
+        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.1 Visual Engine'
       };
       const diffIds = Object.keys(chartDiffs);
       for (const diff of diffIds) {
@@ -1341,14 +1978,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const stageKey = rawStage.toLowerCase();
       const hasCustomStageData = fs.has(stageJsonSrc) || fs.has(stageLuaSrc);
       const mappedStage = PSYCH_VSLICE_STAGE_MAP[stageKey];
+      const luaStageSprites = fs.has(stageLuaSrc) ? parseLuaStage(await fs.text(stageLuaSrc)) : [];
       let stageOutId;
       if (mappedStage) {
+        // Keep the target game's native stage if the source only has legacy stage metadata.
+        // A partial generated stage would hide the built-in background entirely.
         stageOutId = mappedStage;
-      } else if (hasCustomStageData) {
+      } else if (luaStageSprites.length) {
         stageOutId = slug(rawStage);
       } else {
         stageOutId = 'mainStage';
-        report.warnings.push(songId + ': stage "' + rawStage + '" không có stages/' + rawStage + '.json/.lua và không nằm trong danh sách stage tích hợp đã biết; tạm dùng mainStage để tránh trỏ tới stage không tồn tại.');
+        if (hasCustomStageData) report.warnings.push(songId + ': stage tùy chỉnh "' + rawStage + '" không có sprite nền Lua tĩnh để dựng; ánh xạ về mainStage thay vì tạo sân khấu trống.');
+        else report.warnings.push(songId + ': stage "' + rawStage + '" không có stages/' + rawStage + '.json/.lua và không nằm trong danh sách stage tích hợp; tạm dùng mainStage.');
       }
       const stageIsPixel = !!(stageLegacyData.isPixelStage || stageLegacyData.isPixel || PSYCH_PIXEL_STAGE_IDS.has(stageKey));
       const metadata = {
@@ -1371,7 +2012,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           album: 'volume1', stickerPack: 'default',
           previewStart: 0, previewEnd: 15000
         },
-        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.0',
+        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.1 Visual Engine',
         timeFormat: 'ms',
         timeChanges: firstConverted.timeChanges
       };
@@ -1471,7 +2112,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     summaries.push('Thư mục nguồn: ' + report.sourceRoot);
     summaries.push('Bài hát được tạo: ' + report.songs.length);
     summaries.push('Nhân vật được tạo: ' + report.convertedCharacters.length + (report.convertedCharacters.length ? ' (' + report.convertedCharacters.join(', ') + ')' : ''));
-    summaries.push('Sân khấu được tạo: ' + report.convertedStages.length);
+    summaries.push('Sân khấu được tạo/ghép: ' + report.convertedStages.length);
+    for (const stage of report.convertedStages || []) if (stage.merged) summaries.push('- Stage ' + stage.id + ' được ghép vào stage gốc ' + stage.target + ' qua _merge JSON Patch, không thay nền gốc.');
     summaries.push('Level được tạo: ' + report.levels.length);
     summaries.push('');
     summaries.push('BÀI HÁT / CHART');
@@ -1485,6 +2127,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (Object.keys(report.unsupportedNoteKinds).length) {
       summaries.push(''); summaries.push('LOẠI NỐT TÙY CHỈNH ĐÃ HẠ VỀ NỐT THƯỜNG');
       for (const [name, count] of Object.entries(report.unsupportedNoteKinds)) summaries.push('- ' + name + ': ' + count);
+    }
+    if (report.visualCharacters && report.visualCharacters.length || report.visualStageProps && report.visualStageProps.length) {
+      summaries.push(''); summaries.push('HÌNH ẢNH / NHÂN VẬT');
+      summaries.push('Nhân vật xuất ra: ' + (report.visualCharacters || []).length + ' · lớp nền xuất ra: ' + (report.visualStageProps || []).length);
+      for (const item of report.visualCharacters || []) summaries.push('- Nhân vật ' + item.id + ': ' + item.renderType + ', ' + item.animationCount + ' animation, atlas ' + item.frameCount + ' frame, ' + (item.width && item.height ? item.width + 'x' + item.height : 'kích thước chưa đọc được'));
+      for (const item of report.visualStageProps || []) summaries.push('- Stage ' + item.stage + (item.targetStage && item.targetStage !== item.stage ? ' → ' + item.targetStage : '') + ' / ' + item.name + ': ' + item.atlas + ', ' + item.animations + ' animation, ' + item.frames + ' frame, asset ' + item.assetPath);
+    }
+    if (report.visualNotes && report.visualNotes.length) {
+      summaries.push(''); summaries.push('GHI CHÚ XỬ LÝ HÌNH');
+      for (const note of report.visualNotes) summaries.push('- ' + note);
     }
     if (report.luaAnalysis && report.luaAnalysis.length) {
       summaries.push(''); summaries.push('PHÂN TÍCH LUA (CHỈ ĐỌC TĨNH — KHÔNG THỰC THI)');
@@ -1532,6 +2184,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function emptyReport() {
     return {
       sourceRoot: '', songs: [], levels: [], convertedCharacters: [], convertedStages: [],
+      visualCharacters: [], visualStageProps: [], visualNotes: [],
       unsupportedEvents: {}, unsupportedEventSamples: [], unsupportedNoteKinds: {},
       noteKinds: {}, invalidNotes: 0, warnings: [], errors: [], unsupportedScripts: [], luaAnalysis: [],
       sourceEngine: '', targetEngine: '', conversionMode: '', filesPreserved: 0, filesSkipped: 0, originalFilesArchived: 0, originalFilesSkipped: 0
@@ -1650,7 +2303,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (target === 'vslice' && !out.has('_polymod_meta.json')) {
         const manifest = {
           title: file.name.replace(/\.zip$/i, ''),
-          description: 'Converted with FNF Universal Mod Converter Web 3.0. See _conversion_report.txt for known limitations.',
+          description: 'Converted with FNF Universal Mod Converter Web 3.1 Visual Engine. See _conversion_report.txt for known limitations.',
           contributors: [{ name: 'Original mod authors; see source mod credits' }],
           api_version: VERSION,
           mod_version: '1.0.0',
@@ -1710,6 +2363,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     outputEl.innerHTML = '';
     if (scanPanel) scanPanel.hidden = true;
     if (resultPanel) resultPanel.hidden = true;
+    renderVisualAudit(null);
     resetProgress();
     if (file) {
       fileNameEl.textContent = file.name;
@@ -1750,7 +2404,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     updateSelectedFile();
   });
   // Expose pure helpers for local diagnostics and regression tests.
-  window.FNFConverter = { createFS, findModRoot, detectSourceProfile, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, mapPsychEvents, convertOneMod, repackModArchive, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, canConvertProfile, analyzeSelectedFile, runConversion, PSYCH_VSLICE_STAGE_MAP };
+  window.FNFConverter = { createFS, findModRoot, detectSourceProfile, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, parseSparrowAtlas, parsePackerAtlas, normalizePsychAssetBase, resolvePsychImageBundle, imageAssetToPng, inspectPsychVisualAssets, convertCharacters, convertStage, attachMultiSparrowAssets, mapPsychEvents, convertOneMod, repackModArchive, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, canConvertProfile, analyzeSelectedFile, runConversion, PSYCH_VSLICE_STAGE_MAP };
 
 })();
 
