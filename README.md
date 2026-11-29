@@ -1,6 +1,6 @@
-# FNF Universal Mod Converter Web 3.2.2 — Position Engine
+# FNF Universal Mod Converter Web 3.2.5 — Position Engine
 
-Bản 3.2.2 tiếp tục tối ưu chuyển Psych Engine sang FNF V-Slice, có đối chiếu asset index từ APK Android FNF 0.8.8(104) do người dùng cung cấp. File được xử lý cục bộ trong trình duyệt; không tải mod lên máy chủ.
+Bản 3.2.3 tiếp tục tối ưu chuyển Psych Engine sang FNF V-Slice, có đối chiếu asset index từ APK Android FNF 0.8.8(104) do người dùng cung cấp. File được xử lý cục bộ trong trình duyệt; không tải mod lên máy chủ.
 
 ## Cách dùng
 
@@ -9,7 +9,7 @@ Bản 3.2.2 tiếp tục tối ưu chuyển Psych Engine sang FNF V-Slice, có �
 3. Phân tích ZIP, đọc cảnh báo/Visual Audit rồi chuyển và tải ZIP đầu ra.
 4. Chép mod đã chuyển vào thư mục `mods` của FNF V-Slice 0.8.8 để thử.
 
-## Thay đổi quan trọng ở 3.2.2
+## Thay đổi quan trọng ở 3.2.3
 
 - Nhận diện 46 ID nhân vật mặc định được liệt kê trong manifest của APK FNF 0.8.8(104), thay vì chỉ coi `bf`, `dad`, `gf` là nhân vật tích hợp.
 - Ghi nhận 21 stage và 10 level có trong manifest asset index để đối chiếu ID đích.
@@ -17,7 +17,7 @@ Bản 3.2.2 tiếp tục tối ưu chuyển Psych Engine sang FNF V-Slice, có �
 - Khi các độ khó của cùng bài dùng stage/cast khác nhau, báo cảnh báo và ghi đầy đủ biến thể chart trong report thay vì âm thầm đếm lặp.
 - `position-map.json` ghi bộ nhân vật được chọn, mọi biến thể, số bài và việc có/không có geometry nhân vật.
 - Stage custom không còn fallback tọa độ Psych thô thành feet-anchor V-Slice. Nếu thiếu geometry, Converter bỏ trường position và ghi cảnh báo; game sẽ dùng mặc định `[0,0]`, cần căn tay.
-- Đồng bộ `index.html` và `FNF-Converter.html`; phiên bản đầu ra 3.2.2.
+- Đồng bộ `index.html` và `FNF-Converter.html`; phiên bản đầu ra 3.2.3.
 
 ## Cách chuyển tọa độ
 
@@ -40,3 +40,17 @@ Psych stage group position và `characters/<id>.json` position là hai khái ni�
 - `TEST_REPORT.md`: kiểm tra cú pháp, profile và regression tests.
 
 Tài liệu chính thức định dạng V-Slice: https://funkincrew.github.io/funkin-modding-docs/
+
+
+## 3.2.4 Preview Placement
+- Added a canvas-based placement preview with manually selected stage/character images.
+- Drag BF/Dad/GF preview images to adjust position; drag-derived offsets populate existing calibration fields.
+- Preview is an approximation and does not reproduce runtime camera, animation, atlas, or exact game rendering.
+
+
+## 3.2.5 Scale Calibration
+- Added Scale × calibration for BF / Dad / GF. It multiplies the `scale` field in the converted character JSON (written into the exported mod) and rescales the idle-frame geometry, so the V-Slice feet anchor stays correct.
+- Preview Scale slider and the Scale × inputs are linked both ways.
+- Scale applies per character, once per run; a character shared by several stages/roles is scaled only once (a warning is logged if values conflict). Stock characters without an emitted JSON are skipped with a warning.
+- Y convention clarified: Y grows downward (Flixel/V-Slice). Preview drag deltas map 1:1 to calibration X/Y; no sign inversion exists. The old "Y up" comment was wrong and has been fixed.
+- Added a regression test for scale calibration. Not live-tested in FNF V-Slice 0.8.8(104).

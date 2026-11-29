@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="description" content="Công cụ phân tích và chuyển mod Friday Night Funkin, tập trung kiểm tra sprite nhân vật, atlas, ảnh nền và stage khi chuyển Psych Engine sang V-Slice.">
-<title>FNF Universal Mod Converter · Position Engine 3.2.2</title>
+<title>FNF Universal Mod Converter · Position Engine 3.2.5</title>
 <style>
 :root{color-scheme:dark;--bg:#090a13;--surface:#111422;--surface2:#171b2d;--line:#292e48;--muted:#a5abc3;--text:#f6f6ff;--purple:#8667ff;--purple2:#b18cff;--cyan:#54d8ed;--green:#60d6a5;--yellow:#ffd27c;--red:#ff788c;--radius:22px;--shadow:0 20px 70px #0007}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% -5%,#3d267a66,transparent 35%),radial-gradient(ellipse at 100% 12%,#15465b55,transparent 31%),linear-gradient(180deg,#0b0c18,#090a13 55%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer}a{color:#c6b7ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{width:min(1120px,100% - 32px);margin:0 auto;padding:18px 0 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #705be2;border-radius:15px;background:linear-gradient(145deg,#35226e,#141a34);box-shadow:0 0 28px #805eff39;flex:0 0 auto}.brand-mark svg{width:25px;height:25px}.brand-name{font-weight:850;letter-spacing:.015em;font-size:1rem}.brand-sub{color:var(--muted);font-size:.78rem}.version{border:1px solid #5743a5;background:#241d42;color:#d7cbff;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:750;white-space:nowrap}.hero{position:relative;overflow:hidden;border:1px solid #51437d;border-radius:28px;padding:clamp(22px,5vw,42px);background:linear-gradient(120deg,#1c1636ed,#131c34e8 70%,#122f42e8);box-shadow:var(--shadow);margin-bottom:20px}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}.hero:before{width:260px;height:260px;right:-40px;top:-90px;background:radial-gradient(circle,#805eff66,transparent 68%)}.hero:after{width:220px;height:220px;right:120px;bottom:-170px;background:radial-gradient(circle,#23cce344,transparent 68%)}.hero-content{position:relative;z-index:1;max-width:750px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d3c9ff;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:15px 0 12px}.gradient{background:linear-gradient(90deg,#c5b2ff,#65dff0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;color:#b6bbd2;margin:0;font-size:clamp(.92rem,2vw,1.04rem)}.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #444365;background:#171d32bd;border-radius:999px;color:#d6d9ee;font-size:.76rem}.pill svg{width:14px;height:14px;color:#a893ff}.arrows{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;gap:8px;opacity:.6}.arrow{font-size:clamp(2rem,7vw,4rem);font-weight:900;color:#9a7aff;text-shadow:0 0 25px #815cff}.arrow:nth-child(2){color:#57d7ef}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:start}.main-col,.side-col{min-width:0}.panel{background:linear-gradient(180deg,#15192aee,#101321f5);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,22px);box-shadow:0 10px 32px #0003;margin-bottom:17px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title{font-size:1rem;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}.step{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#30245b;border:1px solid #6956b8;color:#d9ceff;font-size:.8rem}.panel-note{color:var(--muted);font-size:.78rem;margin:5px 0 0}.dropzone{position:relative;border:1.5px dashed #6c5caf;border-radius:19px;min-height:178px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#2b2055a8,transparent 70%),#0d1020;transition:.2s;cursor:pointer}.dropzone.dragging{border-color:var(--cyan);background:#12283a}.drop-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#5d48bf,#2e72a1);box-shadow:0 12px 26px #7653ff40;margin-bottom:12px}.drop-icon svg{width:29px;height:29px}.drop-title{font-weight:800;font-size:1rem}.drop-sub{color:var(--muted);font-size:.82rem;margin-top:4px}.drop-hint{color:#8d93ae;font-size:.72rem;margin-top:10px}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.file-card{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #315e57;background:#12251f;border-radius:14px}.file-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#1c4938;color:var(--green);flex:0 0 auto}.file-info{min-width:0;flex:1}.file-name{font-weight:750;overflow-wrap:anywhere;font-size:.84rem}.file-meta{font-size:.73rem;color:#a2cbbb}.file-change{border:1px solid #42685a;color:#d3f5e4;background:#183429;padding:7px 10px;border-radius:10px;font-size:.72rem}.action-row{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:.88rem;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}.btn svg{width:18px;height:18px}.btn-secondary{color:#e8e3ff;background:#25213e;border:1px solid #554c82}.btn-primary{color:#fff;background:linear-gradient(105deg,#7052f6,#9649e9);box-shadow:0 9px 24px #7749ef45}.progress-wrap{margin-top:15px}.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.73rem;margin-bottom:7px}.progress-track{height:8px;border-radius:99px;background:#252940;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#765aff,#56d5e9);border-radius:inherit;transition:width .22s}.status-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.status-label{color:var(--muted);font-size:.75rem}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid #3f455f;background:#1b2032;color:#c5cbe0}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.good{color:var(--green);background:#153127;border-color:#2b6652}.status-pill.bad{color:var(--red);background:#3b1b28;border-color:#71394b}.status-pill.busy{color:#bbaaff;background:#2a2150;border-color:#6150a4}.options{display:grid;gap:10px;margin-top:16px}.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #292f49;border-radius:13px;background:#121728}.option input{accent-color:#9b7cff;margin-top:3px;width:17px;height:17px;flex:0 0 auto}.option strong{display:block;font-size:.79rem}.option small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat-card{border:1px solid #303650;background:#12182a;border-radius:14px;padding:12px}.stat-card span,.result-metric span{display:block;color:var(--muted);font-size:.7rem}.stat-card strong,.result-metric strong{display:block;font-size:1.25rem;margin-top:4px;letter-spacing:-.02em}.song-list{border:1px solid #2a3048;border-radius:14px;overflow:hidden}.song-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#121728;border-bottom:1px solid #272d43}.song-row:last-child{border-bottom:0}.song-row strong{font-size:.82rem;display:block;overflow-wrap:anywhere}.song-row small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.song-count{text-align:right;font-weight:800;color:#d6ceff;font-size:.82rem;white-space:nowrap}.song-count small{color:var(--muted);font-weight:500}.scan-meta,.scan-resources{font-size:.72rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.scan-warning{border-left:3px solid var(--yellow);padding:8px 11px;background:#2d2616;border-radius:0 10px 10px 0;color:#f5d99e;font-size:.75rem;margin-top:12px}.result-panel{border-color:#356b59;background:linear-gradient(145deg,#122a22,#111b24)}.result-panel h2{margin:0 0 5px;font-size:1.05rem}.result-panel p{color:#a6cabb;font-size:.78rem;margin:0}.result-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.result-metric{border:1px solid #2d5448;background:#163328;border-radius:12px;padding:10px}.result-metric strong{color:#bcf4d8}.download-links{display:grid;gap:9px}.download-link{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;font-size:.83rem;font-weight:850;min-height:46px}.primary-download{background:linear-gradient(100deg,#19a46f,#27c78b);color:#061b13;box-shadow:0 8px 22px #14a36c33}.secondary-download{background:#222c37;border:1px solid #3e5960;color:#d4edf0}.log{font: .75rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c6cce2;background:#090e19;border:1px solid #252c43;border-radius:14px;padding:13px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px}.side-card{background:linear-gradient(145deg,#171b2c,#111625);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}.side-title{font-size:.9rem;font-weight:850;margin:0 0 12px;display:flex;align-items:center;gap:9px}.feature{display:flex;gap:10px;margin:11px 0;color:#d6daec;font-size:.78rem}.feature-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;background:#2a2450;color:#beaaff}.feature-icon svg{width:14px;height:14px}.feature strong{display:block;font-size:.78rem}.feature small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.notice{border:1px solid #604e30;background:#2b2418;border-radius:16px;padding:14px;color:#ead6aa;font-size:.75rem}.notice strong{display:block;color:#ffe1a3;margin-bottom:5px}.docs-list{display:grid;gap:8px}.docs-list a{font-size:.76rem;text-decoration:none;color:#c4b6ff;padding:8px 10px;border:1px solid #30294b;border-radius:10px;background:#19162c}.docs-list a:hover{border-color:#7862c3}.footer{color:#777f9e;text-align:center;font-size:.7rem;padding:20px 8px}.footer strong{color:#ac9bff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden,[hidden]{display:none!important}
@@ -15,7 +15,7 @@
 @media(max-width:520px){.shell{width:calc(100% - 20px);padding-top:10px}.topbar{margin-bottom:13px}.brand-mark{width:39px;height:39px}.brand-name{font-size:.88rem}.brand-sub{font-size:.69rem}.hero{border-radius:22px;padding:22px 18px;margin-bottom:13px}h1{font-size:1.8rem}.arrows{right:8px;top:auto;bottom:12px;transform:none}.arrow{font-size:2rem}.hero-pills{gap:6px;margin-top:16px}.pill{font-size:.68rem;padding:6px 8px}.layout{gap:12px}.panel{border-radius:18px;margin-bottom:12px;padding:15px}.side-col{grid-template-columns:1fr}.action-row{grid-template-columns:1fr}.btn{min-height:46px}.dropzone{min-height:158px}.stats-grid{grid-template-columns:repeat(2,1fr)}.result-metrics{grid-template-columns:repeat(2,1fr)}.status-line{align-items:flex-start;flex-direction:column}.panel-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-.visual-audit{margin-top:15px;border:1px solid #343b58;border-radius:16px;background:#0e1424;padding:13px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.visual-head strong{font-size:.86rem}.visual-summary{color:#aab2d0;font-size:.72rem}.visual-section{margin-top:13px}.visual-section h3{font-size:.78rem;margin:0 0 8px;color:#d9d4ff}.visual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.visual-card{min-width:0;border:1px solid #303751;border-radius:12px;background:#151b2d;padding:9px}.visual-preview{height:108px;display:grid;place-items:center;border-radius:9px;background:repeating-conic-gradient(#222a3d 0 25%,#151c2d 0 50%) 0/16px 16px;overflow:hidden;margin-bottom:8px}.visual-preview img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}.visual-preview .no-preview{font-size:.68rem;color:#858da9}.visual-name{font-size:.75rem;font-weight:800;overflow-wrap:anywhere}.visual-meta{font-size:.67rem;color:#aab2c8;overflow-wrap:anywhere;margin-top:3px}.visual-status{display:inline-block;border-radius:99px;padding:3px 7px;font-size:.62rem;font-weight:800;margin-top:6px;background:#26334b;color:#c8d9ff}.visual-status.good{background:#143b30;color:#8ce0ba}.visual-status.warn{background:#493719;color:#ffdc9b}.visual-status.bad{background:#4a202b;color:#ffabb8}.visual-issues{font-size:.66rem;color:#f2c78a;margin-top:5px;line-height:1.4}.visual-alt-atlases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}.visual-alt{min-width:0;border:1px solid #343d57;border-radius:8px;padding:4px;background:#101728}.visual-alt-preview{height:45px;display:grid;place-items:center;overflow:hidden;background:#0b1020;border-radius:5px}.visual-alt-preview img{max-width:100%;max-height:100%;object-fit:contain}.visual-alt-preview span{color:#7f8aa6;font-size:.65rem}.visual-alt-label{font-size:.58rem;color:#c0c7dc;overflow-wrap:anywhere;margin-top:3px}.visual-empty{color:#9da5be;font-size:.73rem;padding:8px}
+.calibration{margin-top:16px;padding:14px;border:1px solid #48537a;border-radius:14px;background:#10182b}.calibration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.calibration-grid label{font-size:.75rem;color:var(--muted)}.calibration-grid input{width:100%;padding:8px;border:1px solid #37415e;background:#0c1120;color:#fff;border-radius:9px}.calibration-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.calibration-actions button{border:1px solid #48537a;background:#1c2340;color:#e5e5ff;border-radius:9px;padding:7px 10px}.calibration-preview{font-size:.74rem;color:#aab6d8;margin-top:9px}.visual-audit{margin-top:15px;border:1px solid #343b58;border-radius:16px;background:#0e1424;padding:13px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.visual-head strong{font-size:.86rem}.visual-summary{color:#aab2d0;font-size:.72rem}.visual-section{margin-top:13px}.visual-section h3{font-size:.78rem;margin:0 0 8px;color:#d9d4ff}.visual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.visual-card{min-width:0;border:1px solid #303751;border-radius:12px;background:#151b2d;padding:9px}.visual-preview{height:108px;display:grid;place-items:center;border-radius:9px;background:repeating-conic-gradient(#222a3d 0 25%,#151c2d 0 50%) 0/16px 16px;overflow:hidden;margin-bottom:8px}.visual-preview img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}.visual-preview .no-preview{font-size:.68rem;color:#858da9}.visual-name{font-size:.75rem;font-weight:800;overflow-wrap:anywhere}.visual-meta{font-size:.67rem;color:#aab2c8;overflow-wrap:anywhere;margin-top:3px}.visual-status{display:inline-block;border-radius:99px;padding:3px 7px;font-size:.62rem;font-weight:800;margin-top:6px;background:#26334b;color:#c8d9ff}.visual-status.good{background:#143b30;color:#8ce0ba}.visual-status.warn{background:#493719;color:#ffdc9b}.visual-status.bad{background:#4a202b;color:#ffabb8}.visual-issues{font-size:.66rem;color:#f2c78a;margin-top:5px;line-height:1.4}.visual-alt-atlases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}.visual-alt{min-width:0;border:1px solid #343d57;border-radius:8px;padding:4px;background:#101728}.visual-alt-preview{height:45px;display:grid;place-items:center;overflow:hidden;background:#0b1020;border-radius:5px}.visual-alt-preview img{max-width:100%;max-height:100%;object-fit:contain}.visual-alt-preview span{color:#7f8aa6;font-size:.65rem}.visual-alt-label{font-size:.58rem;color:#c0c7dc;overflow-wrap:anywhere;margin-top:3px}.visual-empty{color:#9da5be;font-size:.73rem;padding:8px}
 @media(max-width:620px){.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-preview{height:94px}}
 </style>
 <style>
@@ -32,7 +32,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Universal · Engine-aware</div></div>
     </div>
-    <span class="version">WEB 3.2.2 · POSITION ENGINE</span>
+    <span class="version">WEB 3.2.5 · SCALE CALIBRATION</span>
   </nav>
 
   <header class="hero">
@@ -93,7 +93,50 @@
           <div id="visualCharacterSection" class="visual-section"></div>
           <div id="visualStageSection" class="visual-section"></div>
         </div>
+        
+<style>
+.placement-preview{margin:14px 0;border:1px solid #59618a;border-radius:15px;background:#0d1323;padding:12px}
+.preview-head{display:grid;gap:4px;margin-bottom:10px}.preview-head small,.preview-tip{color:#aab6d8;font-size:.72rem;line-height:1.5}
+.preview-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.preview-upload-grid label,.preview-tools label{display:grid;gap:5px;font-size:.72rem;color:#cbd3ed}
+.preview-upload-grid input{width:100%;font-size:.72rem;min-width:0}
+#pvCanvas{width:100%;height:auto;aspect-ratio:9/5;background:#151c2d;border:1px solid #37415e;border-radius:10px;touch-action:none}
+.preview-tools{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:10px 0}
+.preview-tools select,.preview-tools input{accent-color:#9c83ff}
+.preview-tools button{background:#292344;color:#eee;border:1px solid #63568d;border-radius:8px;padding:8px}
+@media(max-width:600px){.preview-upload-grid{grid-template-columns:1fr}}
+</style>
+
+<div class="placement-preview" id="placementPreview">
+ <div class="preview-head"><b>Preview sân khấu (thử vị trí)</b><small>Canvas xem bố trí ước lượng; chưa mô phỏng camera/animation của game.</small></div>
+ <div class="preview-upload-grid">
+  <label>Nền stage<input type="file" id="pvStage" accept="image/*"></label>
+  <label>BF / người chơi<input type="file" id="pvPlayer" accept="image/*"></label>
+  <label>Dad / địch<input type="file" id="pvOpponent" accept="image/*"></label>
+  <label>GF<input type="file" id="pvGf" accept="image/*"></label>
+ </div>
+ <canvas id="pvCanvas" width="900" height="500" aria-label="Preview stage"></canvas>
+ <div class="preview-tools">
+  <label>Đang chỉnh<select id="pvRole"><option value="player">BF</option><option value="opponent">Dad</option><option value="gf">GF</option></select></label>
+  <label>Scale<input id="pvScale" type="range" min="0.2" max="2" step="0.05" value="1"></label>
+  <button type="button" id="pvReset">Đặt lại vị trí preview</button>
+ </div>
+ <small class="preview-tip">Chọn ảnh nền và ảnh nhân vật (PNG nền trong suốt tốt nhất), rồi kéo nhân vật trên canvas. Vị trí kéo và thanh Scale sẽ cập nhật ô hiệu chỉnh X/Y và Scale × của Converter (ghi vào mod xuất ra).</small>
+</div>
+
+<div class="calibration" id="positionCalibration">
+          <strong>Hiệu chỉnh vị trí thủ công (áp dụng toàn bộ stage)</strong>
+          <p class="panel-note">Nếu nhân vật bị lệch trong game, chỉnh X/Y rồi chuyển lại. Đây là dịch chuyển bổ sung, không phải xem trước render hoàn chỉnh.</p>
+          <div class="calibration-grid">
+            <label>BF / người chơi — X<input type="number" id="calPlayerX" value="0" step="10"></label><label>BF / người chơi — Y<input type="number" id="calPlayerY" value="0" step="10"></label>
+            <label>Địch / Dad — X<input type="number" id="calOpponentX" value="0" step="10"></label><label>Địch / Dad — Y<input type="number" id="calOpponentY" value="0" step="10"></label>
+            <label>GF — X<input type="number" id="calGfX" value="0" step="10"></label><label>GF — Y<input type="number" id="calGfY" value="0" step="10"></label>
+            <label>BF — Scale ×<input type="number" id="calPlayerScale" value="1" step="0.05" min="0.1" max="5"></label><label>Dad — Scale ×<input type="number" id="calOpponentScale" value="1" step="0.05" min="0.1" max="5"></label>
+            <label>GF — Scale ×<input type="number" id="calGfScale" value="1" step="0.05" min="0.1" max="5"></label>
+          </div><p class="panel-note">Scale × là hệ số nhân vào <code>scale</code> trong JSON nhân vật (ghi thật vào mod xuất ra) và tự cập nhật điểm chân (feet anchor). Ảnh hưởng mọi stage dùng nhân vật đó.</p><div class="calibration-actions"><button type="button" id="calReset">Đặt lại 0</button><button type="button" id="calStepUp">↑ Y −10</button><button type="button" id="calStepDown">↓ Y +10</button><button type="button" id="calStepLeft">← X −10</button><button type="button" id="calStepRight">→ X +10</button></div><div class="calibration-preview" id="calPreview">Offset: 0,0 cho BF/Dad/GF</div>
+        </div>
         <div class="options">
+          <label class="option"><input type="checkbox" id="optOptimize"><span><strong>Tối ưu gói đầu ra</strong><small>Không lưu tài nguyên tham khảo/Lua gốc, nén ZIP mức cao và giữ các tài nguyên đã chuyển. Tùy chọn này giảm dung lượng gói; không cam kết giảm FPS lag do đồ họa trong game.</small></span></label>
           <label class="option"><input type="checkbox" id="optLuaReference" checked><span><strong>Lưu Lua gốc trong thư mục tham khảo</strong><small>Chỉ áp dụng khi chuyển Psych sang V-Slice; lưu script gốc để viết lại, không tự chạy Lua.</small></span></label>
           <label class="option"><input type="checkbox" id="optPreserveExtras"><span><strong>Lưu toàn bộ tài nguyên nguồn chưa ánh xạ</strong><small>Đưa file ảnh/âm thanh/script gốc vào _conversion_reference/psych-original/ để không thất lạc; ZIP đầu ra có thể lớn hơn nhiều.</small></span></label>
           <label class="option"><input type="checkbox" id="optStoryVisible" checked><span><strong>Hiện level trong Story Mode</strong><small>Mặc định bật (giống mod mẫu Stargazer) để bài hiện ở cả Story lẫn Freeplay. Tắt nếu chỉ muốn Freeplay.</small></span></label>
@@ -1515,6 +1558,41 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return copied;
   }
 
+  function readCalibration(role) {
+    const prefix = role === 'player' ? 'calPlayer' : role === 'opponent' ? 'calOpponent' : 'calGf';
+    return [finiteNumber(document.getElementById(prefix+'X')?.value,0), finiteNumber(document.getElementById(prefix+'Y')?.value,0)];
+  }
+  function readScaleCalibration(role) {
+    const id = role === 'player' ? 'calPlayerScale' : role === 'opponent' ? 'calOpponentScale' : 'calGfScale';
+    const v = Number(document.getElementById(id)?.value);
+    return Number.isFinite(v) && v > 0 ? Math.min(5, Math.max(0.1, v)) : 1;
+  }
+  const scaledCalibrationChars = new Map();
+  function applyScaleCalibration(out, cast, report, stageId) {
+    const roles = [['player', cast.player], ['opponent', cast.opponent], ['girlfriend', cast.gf]];
+    for (const [role, charId] of roles) {
+      const mult = readScaleCalibration(role);
+      if (!charId || mult === 1) continue;
+      if (scaledCalibrationChars.has(charId)) {
+        if (scaledCalibrationChars.get(charId) !== mult) report.warnings.push('Stage ' + stageId + ': nhân vật ' + charId + ' dùng ở nhiều vai trò với scale hiệu chỉnh khác nhau; chỉ áp dụng ×' + scaledCalibrationChars.get(charId) + '.');
+        continue;
+      }
+      const path = 'data/characters/' + charId + '.json';
+      const entry = out.get(path);
+      if (!entry || typeof entry.text !== 'string') { report.warnings.push('Stage ' + stageId + ': không tìm thấy JSON nhân vật ' + charId + ' để áp dụng scale ×' + mult + ' (có thể là nhân vật stock).'); continue; }
+      try {
+        const data = JSON.parse(entry.text);
+        const base = Number(data.scale) > 0 ? Number(data.scale) : 1;
+        data.scale = Math.round(base * mult * 10000) / 10000;
+        out.set(path, { text: JSON.stringify(data, null, 2) });
+        if (charGeom[charId]) charGeom[charId] = { w: charGeom[charId].w * mult, h: charGeom[charId].h * mult };
+        scaledCalibrationChars.set(charId, mult);
+        report.warnings.push('Hiệu chỉnh scale: ' + charId + ' scale ' + base + ' → ' + data.scale + ' (×' + mult + ', vai trò ' + role + ').');
+      } catch (error) { report.warnings.push('Stage ' + stageId + ': lỗi áp dụng scale cho ' + charId + ': ' + error.message); }
+    }
+  }
+  function calibratedPosition(pos, role) { const base=vec2(pos); const d=readCalibration(role); return [base[0]+d[0],base[1]+d[1]]; }
+
   async function convertStage(fs, root, stageId, out, report) {
     if (!stageId) return false;
     const stageJsonPath = root + 'stages/' + stageId + '.json';
@@ -1647,6 +1725,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     const cast = stageCast[stageId] || {};
+    applyScaleCalibration(out, cast, report, stageId);
     if (!positionAudit[stageId]) positionAudit[stageId] = { stage: stageId, uses: [], conflicts: [] };
     positionAudit[stageId].castSelection = {
       selected: cast.selectedCast || { player: cast.player || 'bf', opponent: cast.opponent || 'dad', gf: cast.gf || 'gf' },
@@ -1683,7 +1762,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       for (const spec of positionSpecs) {
         if (!Array.isArray(legacy[spec.source]) || legacy[spec.source].length < 2) continue;
         const convertedPos = toVSlice(legacy[spec.source], spec.character, spec.role);
-        if (convertedPos) patches.push({ op: 'add', path: '/characters/' + spec.target + '/position', value: convertedPos });
+        if (convertedPos) { const d=readCalibration(spec.role); patches.push({ op: 'add', path: '/characters/' + spec.target + '/position', value: [convertedPos[0]+d[0], convertedPos[1]+d[1]] }); }
       }
       if (patches.length) {
         const mergePath = '_merge/data/stages/' + mapped + '.json';
@@ -1723,7 +1802,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     for (const spec of customPositionSpecs) {
       if (!Array.isArray(legacy[spec.source]) || legacy[spec.source].length < 2) continue;
       const convertedPos = toVSlice(legacy[spec.source], spec.character, spec.role);
-      if (convertedPos) characters[spec.target].position = convertedPos;
+      if (convertedPos) { const d=readCalibration(spec.role); characters[spec.target].position = [convertedPos[0]+d[0], convertedPos[1]+d[1]]; }
       else report.warnings.push('Stage ' + stageId + ': không ghi position cho ' + spec.role + ' vì thiếu geometry; V-Slice sẽ dùng mặc định [0,0]. Không dùng tọa độ Psych thô làm feet anchor.');
     }
     const stageData = {
@@ -1992,6 +2071,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const usedOutputSongIds = new Set();
     Object.keys(stageCast).forEach((k) => delete stageCast[k]);
     Object.keys(charGeom).forEach((k) => delete charGeom[k]);
+    scaledCalibrationChars.clear();
     Object.keys(charSourceData).forEach((k) => delete charSourceData[k]);
     Object.keys(positionAudit).forEach((k) => delete positionAudit[k]);
 
@@ -2271,7 +2351,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     // Position audit is intentionally kept inside the converted mod. It makes
     // difficult multi-song stages debuggable without bloating runtime assets.
     out.set('_conversion_report/position-map.json', { text: JSON.stringify({
-      version: '1.0.0', engine: 'Psych->V-Slice', coordinateSystems: {
+      version: '1.0.1', engine: 'Psych->V-Slice', manualCalibration: { player: readCalibration('player'), opponent: readCalibration('opponent'), girlfriend: readCalibration('girlfriend') }, manualScaleCalibration: { player: readScaleCalibration('player'), opponent: readScaleCalibration('opponent'), girlfriend: readScaleCalibration('girlfriend') }, coordinateSystems: {
         psych: 'stage group top-left + characters/<id>.json position',
         vslice: 'stage character feet anchor + characters/<id>.json offsets'
       }, stages: positionAudit
@@ -2501,7 +2581,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         conversionMode = 'Psych Engine → V-Slice 0.8.8 (chuyển chart / nhạc / nhân vật / stage hỗ trợ)';
         log('✓ Đã tạo cấu trúc V-Slice từ dữ liệu Psych có thể nhận diện.');
 
-        if ($('optLuaReference') && $('optLuaReference').checked) {
+        if (!($('optOptimize') && $('optOptimize').checked) && $('optLuaReference') && $('optLuaReference').checked) {
           let copied = 0;
           for (const path of fs.paths.filter(p => p.toLowerCase().startsWith(cachedArchive.root.toLowerCase()) && /\.lua$/i.test(p))) {
             const relative = path.slice(cachedArchive.root.length);
@@ -2512,7 +2592,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           report.luaReferenceIncluded = copied;
           log('Đã lưu ' + copied + ' tệp Lua gốc vào _conversion_reference/psych-lua/ để tham khảo, không kích hoạt.');
         } else report.luaReferenceIncluded = 0;
-        if ($('optPreserveExtras') && $('optPreserveExtras').checked) {
+        if (!($('optOptimize') && $('optOptimize').checked) && $('optPreserveExtras') && $('optPreserveExtras').checked) {
           await preservePsychSourceFiles(fs, cachedArchive.root, out, report);
           log('Đã lưu thêm tài nguyên gốc chưa ánh xạ trong thư mục tham khảo.');
         } else report.originalFilesArchived = 0;
@@ -2577,7 +2657,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
       setProgress(72, 'Đang nén ZIP đầu ra…');
       const blob = await outputZip.generateAsync({
-        type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 1 }, streamFiles: true
+        type: 'blob', compression: 'DEFLATE', compressionOptions: { level: ($('optOptimize') && $('optOptimize').checked ? 9 : 1) }, streamFiles: true
       }, meta => {
         if (meta && Number.isFinite(meta.percent)) setProgress(72 + meta.percent * 0.28, 'Đang nén ZIP: ' + Math.round(meta.percent) + '%');
       });
@@ -2659,6 +2739,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     updateSelectedFile();
   });
   // Expose pure helpers for local diagnostics and regression tests.
+  (function initPositionCalibration(){
+    const ids=['calPlayerX','calPlayerY','calOpponentX','calOpponentY','calGfX','calGfY'];
+    const update=()=>{ const v=ids.map(id=>document.getElementById(id)?.value||0); const el=document.getElementById('calPreview'); if(el) el.textContent='BF '+v[0]+','+v[1]+' · Dad '+v[2]+','+v[3]+' · GF '+v[4]+','+v[5]; };
+    ids.forEach(id=>document.getElementById(id)?.addEventListener('input',update));
+    document.getElementById('calReset')?.addEventListener('click',()=>{ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=0;});['calPlayerScale','calOpponentScale','calGfScale'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=1;});update();});
+    const adjust=(id,delta)=>{const el=document.getElementById(id);if(el)el.value=finiteNumber(el.value,0)+delta;update();};
+    document.getElementById('calStepUp')?.addEventListener('click',()=>['calPlayerY','calOpponentY','calGfY'].forEach(id=>adjust(id,-10)));
+    document.getElementById('calStepDown')?.addEventListener('click',()=>['calPlayerY','calOpponentY','calGfY'].forEach(id=>adjust(id,10)));
+    document.getElementById('calStepLeft')?.addEventListener('click',()=>['calPlayerX','calOpponentX','calGfX'].forEach(id=>adjust(id,-10)));
+    document.getElementById('calStepRight')?.addEventListener('click',()=>['calPlayerX','calOpponentX','calGfX'].forEach(id=>adjust(id,10))); update();
+  })();
+
   window.FNFConverter = { createFS, findModRoot, detectSourceProfile, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, parsePsychStageObjects, parseSparrowAtlas, parsePackerAtlas, normalizePsychAssetBase, resolvePsychImageBundle, imageAssetToPng, inspectPsychVisualAssets, convertCharacters, convertStage, attachMultiSparrowAssets, mapPsychEvents, convertOneMod, repackModArchive, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, canConvertProfile, analyzeSelectedFile, runConversion, PSYCH_VSLICE_STAGE_MAP, VSLICE_088_STOCK_CHARACTERS, VSLICE_088_STOCK_STAGES, VSLICE_088_STOCK_LEVELS, resolveVSliceStockStageId, psychToVSliceFeet, positionAudit };
 
 })();
@@ -2680,4 +2772,39 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<script>
+(function(){
+ const canvas=document.getElementById('pvCanvas'); if(!canvas)return;
+ const ctx=canvas.getContext('2d'), roleSel=document.getElementById('pvRole'), scaleCtl=document.getElementById('pvScale');
+ const roles=['player','opponent','gf'], imgs={stage:null,player:null,opponent:null,gf:null}, pos={player:[210,360],opponent:[650,360],gf:[450,350]}, scale={player:1,opponent:1,gf:1};
+ const controls={player:['calPlayerX','calPlayerY'],opponent:['calOpponentX','calOpponentY'],gf:['calGfX','calGfY']};
+ const scaleInputs={player:'calPlayerScale',opponent:'calOpponentScale',gf:'calGfScale'};
+ let dragging=null, dragOff=[0,0], stageOffset={x:0,y:0};
+ function center(role){return pos[role]}
+ function fileImage(input,key){input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{imgs[key]=im;draw();};im.src=url;});}
+ fileImage(document.getElementById('pvStage'),'stage');roles.forEach(r=>fileImage(document.getElementById(r==='player'?'pvPlayer':r==='opponent'?'pvOpponent':'pvGf'),r));
+ function fit(im,role){const maxH=180*scale[role];const ratio=im.width/im.height;const h=Math.min(maxH,im.height);return [h*ratio,h];}
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#161d2f';ctx.fillRect(0,0,900,500);
+  if(imgs.stage){ctx.drawImage(imgs.stage,0,0,900,500);}else{ctx.fillStyle='#7f8ba8';ctx.font='20px sans-serif';ctx.fillText('Chọn ảnh nền stage để xem preview',260,35);ctx.strokeStyle='#38445f';ctx.beginPath();ctx.moveTo(0,390);ctx.lineTo(900,390);ctx.stroke();}
+  ctx.strokeStyle='rgba(255,255,255,.15)';ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(0,390);ctx.lineTo(900,390);ctx.stroke();ctx.setLineDash([]);
+  roles.forEach(r=>{const im=imgs[r];if(!im)return;const [w,h]=fit(im,r),x=pos[r][0]-w/2,y=pos[r][1]-h;if(r===roleSel.value){ctx.strokeStyle='#b8a1ff';ctx.lineWidth=2;ctx.strokeRect(x-5,y-5,w+10,h+10);}ctx.drawImage(im,x,y,w,h);ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(r==='player'?'BF':r==='opponent'?'Dad':'GF',x,y-8);});
+ }
+ function sync(role){const [xi,yi]=controls[role];document.getElementById(xi).value=Math.round(pos[role][0]- (role==='player'?210:role==='opponent'?650:450));document.getElementById(yi).value=Math.round(pos[role][1]- (role==='player'?360:role==='opponent'?360:350));}
+ // Preview deltas map 1:1 to calibration X/Y. Y grows downward, same as Flixel/V-Slice, so dragging down raises Y.
+ roleSel.addEventListener('change',()=>{scaleCtl.value=scale[roleSel.value];draw();});
+ scaleCtl.addEventListener('input',()=>{scale[roleSel.value]=Number(scaleCtl.value);const el=document.getElementById(scaleInputs[roleSel.value]);if(el)el.value=scale[roleSel.value];draw();});
+ roles.forEach(r=>document.getElementById(scaleInputs[r])?.addEventListener('input',e=>{const v=Number(e.target.value);if(v>0){scale[r]=v;if(roleSel.value===r)scaleCtl.value=Math.min(2,Math.max(0.2,v));draw();}}));
+ function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height];}
+ canvas.addEventListener('pointerdown',e=>{const p=point(e);const r=roleSel.value;const im=imgs[r];if(!im)return;const [w,h]=fit(im,r);if(p[0]>=pos[r][0]-w/2-10&&p[0]<=pos[r][0]+w/2+10&&p[1]>=pos[r][1]-h-10&&p[1]<=pos[r][1]+10){dragging=r;dragOff=[pos[r][0]-p[0],pos[r][1]-p[1]];canvas.setPointerCapture(e.pointerId);}});
+ canvas.addEventListener('pointermove',e=>{if(!dragging)return;const p=point(e);pos[dragging]=[Math.max(0,Math.min(900,p[0]+dragOff[0])),Math.max(0,Math.min(500,p[1]+dragOff[1]))];sync(dragging);draw();});
+ canvas.addEventListener('pointerup',()=>dragging=null);canvas.addEventListener('pointercancel',()=>dragging=null);
+ document.getElementById('pvReset').addEventListener('click',()=>{pos.player=[210,360];pos.opponent=[650,360];pos.gf=[450,350];scale.player=scale.opponent=scale.gf=1;scaleCtl.value=1;roles.forEach(r=>{sync(r);const el=document.getElementById(scaleInputs[r]);if(el)el.value=1;});draw();});
+ // redraw when the existing calibration controls are edited, retaining the preview's independent mock geometry
+ roles.forEach(r=>controls[r].forEach(id=>document.getElementById(id).addEventListener('input',draw)));
+ draw();
+})();
+</script>
+
 </body></html>
