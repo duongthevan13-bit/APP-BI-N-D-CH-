@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="description" content="Công cụ phân tích và chuyển mod Friday Night Funkin, tập trung kiểm tra sprite nhân vật, atlas, ảnh nền và stage khi chuyển Psych Engine sang V-Slice.">
-<title>FNF Universal Mod Converter · Visual Conversion 3.1.1</title>
+<title>FNF Universal Mod Converter · Position Engine 3.2.2</title>
 <style>
 :root{color-scheme:dark;--bg:#090a13;--surface:#111422;--surface2:#171b2d;--line:#292e48;--muted:#a5abc3;--text:#f6f6ff;--purple:#8667ff;--purple2:#b18cff;--cyan:#54d8ed;--green:#60d6a5;--yellow:#ffd27c;--red:#ff788c;--radius:22px;--shadow:0 20px 70px #0007}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% -5%,#3d267a66,transparent 35%),radial-gradient(ellipse at 100% 12%,#15465b55,transparent 31%),linear-gradient(180deg,#0b0c18,#090a13 55%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer}a{color:#c6b7ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{width:min(1120px,100% - 32px);margin:0 auto;padding:18px 0 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #705be2;border-radius:15px;background:linear-gradient(145deg,#35226e,#141a34);box-shadow:0 0 28px #805eff39;flex:0 0 auto}.brand-mark svg{width:25px;height:25px}.brand-name{font-weight:850;letter-spacing:.015em;font-size:1rem}.brand-sub{color:var(--muted);font-size:.78rem}.version{border:1px solid #5743a5;background:#241d42;color:#d7cbff;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:750;white-space:nowrap}.hero{position:relative;overflow:hidden;border:1px solid #51437d;border-radius:28px;padding:clamp(22px,5vw,42px);background:linear-gradient(120deg,#1c1636ed,#131c34e8 70%,#122f42e8);box-shadow:var(--shadow);margin-bottom:20px}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}.hero:before{width:260px;height:260px;right:-40px;top:-90px;background:radial-gradient(circle,#805eff66,transparent 68%)}.hero:after{width:220px;height:220px;right:120px;bottom:-170px;background:radial-gradient(circle,#23cce344,transparent 68%)}.hero-content{position:relative;z-index:1;max-width:750px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d3c9ff;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:15px 0 12px}.gradient{background:linear-gradient(90deg,#c5b2ff,#65dff0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;color:#b6bbd2;margin:0;font-size:clamp(.92rem,2vw,1.04rem)}.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #444365;background:#171d32bd;border-radius:999px;color:#d6d9ee;font-size:.76rem}.pill svg{width:14px;height:14px;color:#a893ff}.arrows{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;gap:8px;opacity:.6}.arrow{font-size:clamp(2rem,7vw,4rem);font-weight:900;color:#9a7aff;text-shadow:0 0 25px #815cff}.arrow:nth-child(2){color:#57d7ef}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:start}.main-col,.side-col{min-width:0}.panel{background:linear-gradient(180deg,#15192aee,#101321f5);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,22px);box-shadow:0 10px 32px #0003;margin-bottom:17px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title{font-size:1rem;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}.step{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#30245b;border:1px solid #6956b8;color:#d9ceff;font-size:.8rem}.panel-note{color:var(--muted);font-size:.78rem;margin:5px 0 0}.dropzone{position:relative;border:1.5px dashed #6c5caf;border-radius:19px;min-height:178px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#2b2055a8,transparent 70%),#0d1020;transition:.2s;cursor:pointer}.dropzone.dragging{border-color:var(--cyan);background:#12283a}.drop-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#5d48bf,#2e72a1);box-shadow:0 12px 26px #7653ff40;margin-bottom:12px}.drop-icon svg{width:29px;height:29px}.drop-title{font-weight:800;font-size:1rem}.drop-sub{color:var(--muted);font-size:.82rem;margin-top:4px}.drop-hint{color:#8d93ae;font-size:.72rem;margin-top:10px}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.file-card{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #315e57;background:#12251f;border-radius:14px}.file-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#1c4938;color:var(--green);flex:0 0 auto}.file-info{min-width:0;flex:1}.file-name{font-weight:750;overflow-wrap:anywhere;font-size:.84rem}.file-meta{font-size:.73rem;color:#a2cbbb}.file-change{border:1px solid #42685a;color:#d3f5e4;background:#183429;padding:7px 10px;border-radius:10px;font-size:.72rem}.action-row{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:.88rem;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}.btn svg{width:18px;height:18px}.btn-secondary{color:#e8e3ff;background:#25213e;border:1px solid #554c82}.btn-primary{color:#fff;background:linear-gradient(105deg,#7052f6,#9649e9);box-shadow:0 9px 24px #7749ef45}.progress-wrap{margin-top:15px}.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.73rem;margin-bottom:7px}.progress-track{height:8px;border-radius:99px;background:#252940;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#765aff,#56d5e9);border-radius:inherit;transition:width .22s}.status-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.status-label{color:var(--muted);font-size:.75rem}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid #3f455f;background:#1b2032;color:#c5cbe0}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.good{color:var(--green);background:#153127;border-color:#2b6652}.status-pill.bad{color:var(--red);background:#3b1b28;border-color:#71394b}.status-pill.busy{color:#bbaaff;background:#2a2150;border-color:#6150a4}.options{display:grid;gap:10px;margin-top:16px}.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #292f49;border-radius:13px;background:#121728}.option input{accent-color:#9b7cff;margin-top:3px;width:17px;height:17px;flex:0 0 auto}.option strong{display:block;font-size:.79rem}.option small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat-card{border:1px solid #303650;background:#12182a;border-radius:14px;padding:12px}.stat-card span,.result-metric span{display:block;color:var(--muted);font-size:.7rem}.stat-card strong,.result-metric strong{display:block;font-size:1.25rem;margin-top:4px;letter-spacing:-.02em}.song-list{border:1px solid #2a3048;border-radius:14px;overflow:hidden}.song-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#121728;border-bottom:1px solid #272d43}.song-row:last-child{border-bottom:0}.song-row strong{font-size:.82rem;display:block;overflow-wrap:anywhere}.song-row small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.song-count{text-align:right;font-weight:800;color:#d6ceff;font-size:.82rem;white-space:nowrap}.song-count small{color:var(--muted);font-weight:500}.scan-meta,.scan-resources{font-size:.72rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.scan-warning{border-left:3px solid var(--yellow);padding:8px 11px;background:#2d2616;border-radius:0 10px 10px 0;color:#f5d99e;font-size:.75rem;margin-top:12px}.result-panel{border-color:#356b59;background:linear-gradient(145deg,#122a22,#111b24)}.result-panel h2{margin:0 0 5px;font-size:1.05rem}.result-panel p{color:#a6cabb;font-size:.78rem;margin:0}.result-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.result-metric{border:1px solid #2d5448;background:#163328;border-radius:12px;padding:10px}.result-metric strong{color:#bcf4d8}.download-links{display:grid;gap:9px}.download-link{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;font-size:.83rem;font-weight:850;min-height:46px}.primary-download{background:linear-gradient(100deg,#19a46f,#27c78b);color:#061b13;box-shadow:0 8px 22px #14a36c33}.secondary-download{background:#222c37;border:1px solid #3e5960;color:#d4edf0}.log{font: .75rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c6cce2;background:#090e19;border:1px solid #252c43;border-radius:14px;padding:13px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px}.side-card{background:linear-gradient(145deg,#171b2c,#111625);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}.side-title{font-size:.9rem;font-weight:850;margin:0 0 12px;display:flex;align-items:center;gap:9px}.feature{display:flex;gap:10px;margin:11px 0;color:#d6daec;font-size:.78rem}.feature-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;background:#2a2450;color:#beaaff}.feature-icon svg{width:14px;height:14px}.feature strong{display:block;font-size:.78rem}.feature small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.notice{border:1px solid #604e30;background:#2b2418;border-radius:16px;padding:14px;color:#ead6aa;font-size:.75rem}.notice strong{display:block;color:#ffe1a3;margin-bottom:5px}.docs-list{display:grid;gap:8px}.docs-list a{font-size:.76rem;text-decoration:none;color:#c4b6ff;padding:8px 10px;border:1px solid #30294b;border-radius:10px;background:#19162c}.docs-list a:hover{border-color:#7862c3}.footer{color:#777f9e;text-align:center;font-size:.7rem;padding:20px 8px}.footer strong{color:#ac9bff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden,[hidden]{display:none!important}
@@ -32,7 +32,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERTER</div><div class="brand-sub">Universal · Engine-aware</div></div>
     </div>
-    <span class="version">WEB 3.1.1 · VISUAL FOCUS</span>
+    <span class="version">WEB 3.2.2 · POSITION ENGINE</span>
   </nav>
 
   <header class="hero">
@@ -133,7 +133,7 @@
       <section class="side-card"><h2 class="side-title">Quy trình</h2><div class="feature"><span class="feature-icon">1</span><div><strong>Chọn engine đích</strong><small>Chọn đúng loại engine của bản game đang chơi.</small></div></div><div class="feature"><span class="feature-icon">2</span><div><strong>Tự nhận diện ZIP nguồn</strong><small>Đọc cấu trúc, chart, âm thanh, nhân vật, stage và script.</small></div></div><div class="feature"><span class="feature-icon">3</span><div><strong>Chuyển / giữ cấu trúc</strong><small>Chỉ xuất ZIP khi có đường xử lý hợp lệ và kèm báo cáo.</small></div></div></section>
     </aside>
   </div>
-  <footer class="footer">FNF Universal Mod Converter 3.1.1 · Xử lý ZIP cục bộ trong trình duyệt · <strong>Không tải tệp lên máy chủ</strong><br>Hãy kiểm tra ZIP trong game trước khi chia sẻ bản mod đã chuyển đổi.</footer>
+  <footer class="footer">FNF Universal Mod Converter 3.2.2 · Xử lý ZIP cục bộ trong trình duyệt · <strong>Không tải tệp lên máy chủ</strong><br>Hãy kiểm tra ZIP trong game trước khi chia sẻ bản mod đã chuyển đổi.</footer>
 </div>
 <script>
 
@@ -1030,7 +1030,121 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // Psych dùng tọa độ góc trên-trái của sprite; V-Slice dùng điểm giữa-đáy (chân nhân vật).
   // charGeom lưu kích thước khung idle (đã nhân scale) để đổi hệ tọa độ trong stage.
   const charGeom = {};
+  const charSourceData = {};
   const stageCast = {};
+  const positionAudit = {};
+
+  // Position bridge: Psych places the character group at the stage JSON's
+  // boyfriend/opponent/girlfriend coordinate, then adds characters/<id>.json
+  // `position` as a per-character offset. V-Slice stage data stores a FEET
+  // anchor instead; Stage.hx subtracts characterOrigin before drawing.
+  // Keep these two concepts separate so character JSON offsets are not double
+  // applied when converting a stage.
+  function finiteNumber(value, fallback = 0) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function vec2(value, fallback = [0, 0]) {
+    return Array.isArray(value) && value.length >= 2
+      ? [finiteNumber(value[0], fallback[0]), finiteNumber(value[1], fallback[1])]
+      : [...fallback];
+  }
+
+  function characterOriginFromGeometry(geometry) {
+    if (!geometry) return null;
+    const w = finiteNumber(geometry.w, 0), h = finiteNumber(geometry.h, 0);
+    if (!(w > 0) || !(h > 0)) return null;
+    // V-Slice's character origin is centered horizontally at the feet of the
+    // idle character. Use the same scaled idle-frame dimensions.
+    return [w / 2, h];
+  }
+
+  function sourcePsychFinalTopLeft(stagePos, characterData) {
+    const base = vec2(stagePos);
+    const offset = vec2(characterData?.position);
+    return [base[0] + offset[0], base[1] + offset[1]];
+  }
+
+  function psychToVSliceFeet(stagePos, characterData, geometry) {
+    const origin = characterOriginFromGeometry(geometry);
+    if (!origin) return null;
+    const topLeft = sourcePsychFinalTopLeft(stagePos, characterData);
+    // V-Slice wants the point at the character's feet. The per-character
+    // global offset remains in CharacterData.offsets, so subtracting it here
+    // would apply it twice.
+    const charOffset = vec2(characterData?.position);
+    return [
+      Math.round((topLeft[0] - charOffset[0] + origin[0]) * 100) / 100,
+      Math.round((topLeft[1] - charOffset[1] + origin[1]) * 100) / 100
+    ];
+  }
+
+  function psychCameraFocus(stagePos, characterData, geometry) {
+    const origin = characterOriginFromGeometry(geometry);
+    if (!origin) return null;
+    const base = vec2(stagePos);
+    const charOffset = vec2(characterData?.position);
+    const cameraOffset = vec2(characterData?.camera_position);
+    // Psych camera focus = group position + character position offset +
+    // graphic midpoint + camera_position. V-Slice computes its own character
+    // focus from the feet anchor, then adds cameraOffsets. Keeping the same
+    // cameraOffsets preserves the intended relative focus.
+    return [
+      Math.round((base[0] + charOffset[0] + origin[0] / 2 - charOffset[0] + cameraOffset[0]) * 100) / 100,
+      Math.round((base[1] + charOffset[1] + origin[1] / 2 - charOffset[1] + cameraOffset[1]) * 100) / 100
+    ];
+  }
+
+  function recordPositionAudit(stageId, role, source, target, charId, geometry, note = '') {
+    if (!positionAudit[stageId]) positionAudit[stageId] = { stage: stageId, uses: [], conflicts: [] };
+    const charData = charId ? charSourceData[charId] : null;
+    const charOffset = vec2(charData?.position);
+    const cameraOffset = vec2(charData?.camera_position);
+    const origin = characterOriginFromGeometry(geometry);
+    const row = { role, charId: charId || '', source: vec2(source), target: target ? vec2(target) : null,
+      geometry: geometry ? { w: geometry.w, h: geometry.h } : null,
+      characterOffset: charOffset, cameraOffset,
+      origin: origin ? { x: origin[0], y: origin[1], anchor: 'center-bottom' } : null,
+      calculation: origin ? 'stage-group-position + scaled-idle-frame-center-bottom; character offset preserved in CharacterData.offsets' : 'not-calculated', note };
+    positionAudit[stageId].uses.push(row);
+    const sameRole = positionAudit[stageId].uses.filter(x => x.role === role);
+    const key = JSON.stringify([row.source, row.target, row.charId]);
+    if (sameRole.some(x => x !== row && JSON.stringify([x.source, x.target, x.charId]) !== key)) {
+      const conflictKey = JSON.stringify([role, 'multiple-cast-or-position']);
+      if (!positionAudit[stageId].conflicts.some(x => JSON.stringify([x.role, x.reason]) === conflictKey))
+        positionAudit[stageId].conflicts.push({ role, reason: 'Cùng stage nhưng nhiều bài dùng tọa độ/nhân vật khác nhau.' });
+    }
+  }
+
+  function parsePsychStageObjects(stageData) {
+    const objects = Array.isArray(stageData?.objects) ? stageData.objects : [];
+    const props = [];
+    for (let i = 0; i < objects.length; i++) {
+      const o = objects[i];
+      if (!o || typeof o !== 'object') continue;
+      const type = String(o.type || '').toLowerCase();
+      if (!['sprite', 'animatedsprite', 'square'].includes(type)) continue;
+      if (['bf', 'dad', 'gf', 'boyfriend', 'opponent', 'girlfriend', 'bfgroup', 'dadgroup', 'gfgroup'].includes(type)) continue;
+      const pos = vec2([o.x, o.y]);
+      const scale = vec2(o.scale, [1, 1]);
+      const scroll = vec2(o.scroll, [1, 1]);
+      const p = {
+        name: String(o.name || ('object-' + i)),
+        type, image: type === 'square' ? '' : String(o.image || ''),
+        x: pos[0], y: pos[1], scale, scroll, alpha: finiteNumber(o.alpha, 1),
+        angle: finiteNumber(o.angle, 0), flipX: !!o.flipX, flipY: !!o.flipY,
+        zIndex: Number.isFinite(Number(o.zIndex)) ? Number(o.zIndex) : (i + 1),
+        animated: type === 'animatedsprite', animations: Array.isArray(o.animations) ? o.animations : [],
+        startingAnimation: o.firstAnimation || o.startingAnimation || ''
+      };
+      if (o.color != null) p.color = String(o.color);
+      if (o.blend != null) p.blend = String(o.blend);
+      if (o.filters != null) p.filters = o.filters;
+      props.push(p);
+    }
+    return props;
+  }
   // Official Psych Engine -> V-Slice names for the six shared base-game stages.
   // Several later/base stages keep the same ID in both engines.
   const PSYCH_VSLICE_STAGE_MAP = Object.freeze({
@@ -1041,6 +1155,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     phillystreets: 'phillyStreets', phillyblazin: 'phillyBlazin'
   });
   const PSYCH_PIXEL_STAGE_IDS = new Set(['school', 'schoolevil']);
+  // Target profile indexed from the user's decoded FNF 0.8.8(104) APK manifests.
+  // The APK manifests expose asset paths, not the JSON bodies or atlas geometry.
+  const VSLICE_088_STOCK_CHARACTERS = new Set([
+    'bf','bf-car','bf-christmas','bf-dark','bf-holding-gf','bf-pixel','dad',
+    'darnell','darnell-blazin','gf','gf-car','gf-christmas','gf-dark','gf-pixel','gf-tankmen',
+    'mom-car','monster','monster-christmas','nene','nene-christmas','nene-dark','nene-pixel','nene-tankmen',
+    'otis-speaker','parents-christmas','pico','pico-blazin','pico-christmas','pico-dark','pico-holding-nene',
+    'pico-pixel','pico-playable','pico-speaker','senpai','senpai-angry','spirit','spooky','spooky-dark',
+    'sserafim-chaewon','sserafim-eunchae','sserafim-gf','sserafim-kazuha','sserafim-sakura','sserafim-yunjin',
+    'tankman','tankman-bloody'
+  ]);
+  const VSLICE_088_STOCK_STAGES = new Set([
+    'limoRide','limoRideErect','mainStage','mainStageErect','mallEvil','mallXmas','mallXmasErect',
+    'phillyBlazin','phillyStreets','phillyStreetsErect','phillyTrain','phillyTrainErect','school','schoolErect',
+    'schoolEvil','schoolEvilErect','spookyMansion','spookyMansionErect','sserafim','tankmanBattlefield','tankmanBattlefieldErect'
+  ]);
+  const VSLICE_088_STOCK_LEVELS = new Set([
+    'sserafim','tutorial','week1','week2','week3','week4','week5','week6','week7','weekend1'
+  ]);
+  function resolveVSliceStockStageId(sourceId) {
+    const key = String(sourceId || '').toLowerCase();
+    return [...VSLICE_088_STOCK_STAGES].find((id) => id.toLowerCase() === key) || null;
+  }
 
   function decodeXmlText(value) {
     return String(value || '').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -1394,7 +1531,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       catch (error) { report.warnings.push(error.message); }
     }
     const lua = fs.has(stageLuaPath) ? await fs.text(stageLuaPath) : '';
-    const sprites = parseLuaStage(lua);
+    const luaSprites = parseLuaStage(lua);
+    const jsonSprites = parsePsychStageObjects(legacy);
+    const spriteMap = new Map();
+    for (const sprite of jsonSprites) spriteMap.set(String(sprite.name), sprite);
+    for (const sprite of luaSprites) {
+      const key = String(sprite.name);
+      if (!spriteMap.has(key)) spriteMap.set(key, sprite);
+      else {
+        // Stage JSON and Lua often describe the same prop. Merge instead of
+        // emitting two copies that would double-render and bloat the ZIP.
+        const base = spriteMap.get(key);
+        spriteMap.set(key, { ...base, ...sprite, animations: sprite.animations?.length ? sprite.animations : base.animations });
+      }
+    }
+    const sprites = [...spriteMap.values()];
+    if (jsonSprites.length) report.visualNotes.push('Stage ' + stageId + ': đọc thêm ' + jsonSprites.length + ' object sprite/animatedSprite từ stages/' + stageId + '.json; object trùng Lua được gộp để không nhân đôi lớp hình.');
     if (!mapped && !sprites.length) {
       report.warnings.push('Stage ' + stageId + ': không tìm được khai báo makeLuaSprite/makeAnimatedLuaSprite tĩnh. Để tránh tạo stage trống, stage sẽ không được tạo; mod dùng Haxe, callback hoặc lệnh động cần dựng lại nền thủ công.');
       return false;
@@ -1403,7 +1555,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const props = [];
     let order = 0;
     for (const sprite of sprites) {
-      const isColorGraphic = !!sprite.graphic;
+      const isColorGraphic = !!sprite.graphic || sprite.type === 'square';
       const bundle = isColorGraphic ? null : resolvePsychImageBundle(fs, root, sprite.image);
       let assetBase = '';
       let written = { ok: false, width: 0, height: 0 };
@@ -1416,8 +1568,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         }
         const solidPng = await canvasToPng(1, 1, (ctx) => {
           ctx.clearRect(0, 0, 1, 1);
-          ctx.globalAlpha = sprite.graphic.alpha;
-          ctx.fillStyle = sprite.graphic.color;
+          ctx.globalAlpha = sprite.graphic ? finiteNumber(sprite.graphic.alpha, sprite.alpha) : finiteNumber(sprite.alpha, 1);
+          ctx.fillStyle = sprite.graphic ? sprite.graphic.color : (sprite.color || '#FFFFFF');
           ctx.fillRect(0, 0, 1, 1);
         });
         if (!solidPng) {
@@ -1465,14 +1617,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         name: (mapped ? slug(stageId) + '-' : '') + slug(sprite.name) + '-' + order,
         assetPath: assetBase,
         position: [sprite.x, sprite.y],
-        scale: isColorGraphic ? [sprite.graphic.width, sprite.graphic.height] : sprite.scale,
+        scale: isColorGraphic ? [finiteNumber(sprite.graphic?.width, 1), finiteNumber(sprite.graphic?.height, 1)] : sprite.scale,
         scroll: sprite.scroll,
         zIndex: Number.isFinite(sprite.zIndex) ? sprite.zIndex : (sprite.front ? 500 + order : (mapped ? 80 + order : 10 + order)),
         alpha: sprite.alpha,
+        angle: finiteNumber(sprite.angle, 0),
+        flipX: !!sprite.flipX,
+        flipY: !!sprite.flipY,
         isPixel: !!(legacy.isPixelStage || legacy.isPixel),
         animations
       };
-      if (sprite.angle || sprite.flipX || sprite.flipY) report.warnings.push('Stage prop ' + sprite.name + ': góc xoay/lật ảnh chưa được xuất để giữ tương thích schema V-Slice 0.8.8; cần chỉnh thủ công.');
+      if (sprite.color) prop.color = sprite.color.startsWith('#') ? sprite.color : ('#' + sprite.color);
+      if (sprite.blend) prop.blend = sprite.blend;
+      if (sprite.filters) report.warnings.push('Stage prop ' + sprite.name + ': JSON objects có filters/quality flags; V-Slice không tự áp dụng filter Psych, prop vẫn được chuyển phần hình/vị trí.');
       if (sprite.graphicSize && written.width > 0 && written.height > 0 && !isColorGraphic) {
         const sx = sprite.graphicSize[0] > 0 ? sprite.graphicSize[0] / written.width : sprite.scale[0];
         const sy = sprite.graphicSize[1] > 0 ? sprite.graphicSize[1] / written.height : sprite.scale[1];
@@ -1490,13 +1647,27 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     const cast = stageCast[stageId] || {};
+    if (!positionAudit[stageId]) positionAudit[stageId] = { stage: stageId, uses: [], conflicts: [] };
+    positionAudit[stageId].castSelection = {
+      selected: cast.selectedCast || { player: cast.player || 'bf', opponent: cast.opponent || 'dad', gf: cast.gf || 'gf' },
+      selectedSongCount: cast.selectedCount || 0,
+      variants: (cast.variants || []).map(v => ({
+        player: v.player, opponent: v.opponent, gf: v.gf, songCount: v.songCount,
+        songs: v.songIds, charts: v.chartPaths,
+        geometry: { player: !!charGeom[v.player], opponent: !!charGeom[v.opponent], girlfriend: !!charGeom[v.gf] }
+      }))
+    };
     const toVSlice = (pos, charId, role) => {
       const g = charId && charGeom[charId];
+      const charData = charId && charSourceData[charId];
       if (!g) {
-        report.warnings.push('Stage ' + stageId + ': không đọc được kích thước sprite của ' + role + (charId ? ' (' + charId + ')' : '') + '; tọa độ Psych không được đổi sang anchor giữa-đáy.');
+        report.warnings.push('Stage ' + stageId + ': không đọc được kích thước idle frame của ' + role + (charId ? ' (' + charId + ')' : '') + '; không đoán vị trí.');
+        recordPositionAudit(stageId, role, pos, null, charId, null, 'missing-geometry');
         return null;
       }
-      return [Math.round(pos[0] + g.w / 2), Math.round(pos[1] + g.h)];
+      const result = psychToVSliceFeet(pos, charData, g);
+      recordPositionAudit(stageId, role, pos, result, charId, g, 'Psych top-left/group -> V-Slice feet anchor');
+      return result;
     };
 
     if (mapped) {
@@ -1539,18 +1710,24 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       report.warnings.push('Stage ' + stageId + ': không có sprite nền nào hợp lệ sau khi kiểm tra ảnh. Không tạo stage JSON trống.');
       return false;
     }
-    const positions = {
-      bf: Array.isArray(legacy.boyfriend) ? legacy.boyfriend : [770, 100],
-      dad: Array.isArray(legacy.opponent) ? legacy.opponent : [100, 100],
-      gf: Array.isArray(legacy.girlfriend) ? legacy.girlfriend : [400, 130]
-    };
     const characters = {
-      bf: { zIndex: 300, position: toVSlice(positions.bf, cast.player, 'player') || positions.bf, cameraOffsets: [0, 0] },
-      dad: { zIndex: 200, position: toVSlice(positions.dad, cast.opponent, 'opponent') || positions.dad, cameraOffsets: [0, 0] },
-      gf: { zIndex: 100, position: toVSlice(positions.gf, cast.gf, 'girlfriend') || positions.gf, cameraOffsets: [0, 0] }
+      bf: { zIndex: 300, cameraOffsets: [0, 0] },
+      dad: { zIndex: 200, cameraOffsets: [0, 0] },
+      gf: { zIndex: 100, cameraOffsets: [0, 0] }
     };
+    const customPositionSpecs = [
+      { source: 'boyfriend', target: 'bf', character: cast.player, role: 'player' },
+      { source: 'opponent', target: 'dad', character: cast.opponent, role: 'opponent' },
+      { source: 'girlfriend', target: 'gf', character: cast.gf, role: 'girlfriend' }
+    ];
+    for (const spec of customPositionSpecs) {
+      if (!Array.isArray(legacy[spec.source]) || legacy[spec.source].length < 2) continue;
+      const convertedPos = toVSlice(legacy[spec.source], spec.character, spec.role);
+      if (convertedPos) characters[spec.target].position = convertedPos;
+      else report.warnings.push('Stage ' + stageId + ': không ghi position cho ' + spec.role + ' vì thiếu geometry; V-Slice sẽ dùng mặc định [0,0]. Không dùng tọa độ Psych thô làm feet anchor.');
+    }
     const stageData = {
-      version: '1.0.0', directory: 'shared',
+      version: '1.0.1', directory: 'shared',
       name: String(stageId).replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
       cameraZoom: Number(legacy.defaultZoom) > 0 ? Number(legacy.defaultZoom) : 1,
       props, characters
@@ -1568,6 +1745,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       let old;
       try { old = safeJSON(await fs.text(sourceJson), sourceJson); }
       catch (error) { report.warnings.push(error.message); continue; }
+      charSourceData[charId] = old;
       const bundle = resolvePsychImageBundle(fs, root, old.image || old.assetPath || '');
       if (!bundle.base) { report.warnings.push('Character ' + charId + ': đường dẫn image trống hoặc không an toàn.'); continue; }
       let renderType = bundle.atlasType || '';
@@ -1814,6 +1992,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const usedOutputSongIds = new Set();
     Object.keys(stageCast).forEach((k) => delete stageCast[k]);
     Object.keys(charGeom).forEach((k) => delete charGeom[k]);
+    Object.keys(charSourceData).forEach((k) => delete charSourceData[k]);
+    Object.keys(positionAudit).forEach((k) => delete positionAudit[k]);
+
+    // Convert source characters before song metadata so existence checks and
+    // stage geometry reflect the characters that were actually emitted.
+    await convertCharacters(fs, root, out, report);
 
     for (const songId of songIds) {
       const baseSid = slug(songId); // V-Slice song IDs are lowercase slugs.
@@ -1857,10 +2041,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         chartDiffs[diff] = converted;
         songReport.difficulties.push(diff);
         songReport.notes[diff] = converted.notes.length;
-        const stage = String(song.stage || 'mainStage');
-        stageIds.add(stage);
-        if (!stageCast[stage]) stageCast[stage] = { player: String(song.player1 || 'bf'), opponent: String(song.player2 || 'dad'), gf: String(song.gfVersion || song.player3 || 'gf') };
-        songReport.stages.push(stage);
       }
       if (!parsedCharts.length) {
         report.warnings.push(songId + ': không có chart nào chuyển được.');
@@ -1908,6 +2088,28 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const eventMaster = parsedCharts[0];
       const firstSong = eventMaster.song;
       const firstConverted = eventMaster.converted;
+      const selectedStage = String(firstSong.stage || 'stage');
+      const selectedPlayer = String(firstSong.player1 || 'bf');
+      const selectedOpponent = String(firstSong.player2 || 'dad');
+      const selectedGirlfriend = String(firstSong.gfVersion || firstSong.player3 || 'gf');
+      const selectedConfig = { stage: selectedStage, player: selectedPlayer, opponent: selectedOpponent, gf: selectedGirlfriend };
+      const chartConfigs = new Map();
+      for (const record of parsedCharts) {
+        const song = record.song;
+        const config = {
+          stage: String(song.stage || 'stage'), player: String(song.player1 || 'bf'),
+          opponent: String(song.player2 || 'dad'), gf: String(song.gfVersion || song.player3 || 'gf')
+        };
+        const key = JSON.stringify(config);
+        if (!chartConfigs.has(key)) chartConfigs.set(key, { ...config, charts: [] });
+        chartConfigs.get(key).charts.push(record.chartPath);
+      }
+      songReport.stages = [selectedStage];
+      songReport.stageChartVariants = [...chartConfigs.values()];
+      if (chartConfigs.size > 1) {
+        report.warnings.push(songId + ': các chart độ khó không thống nhất stage/bộ nhân vật. Metadata V-Slice dùng cấu hình của chart có nhiều event nhất (' + eventMaster.chartPath + '); các biến thể chart được ghi trong conversion report.');
+      }
+      stageIds.add(selectedStage);
       const eventDiagnostics = emptyReport();
       const eventOnlyConverted = convertChart(firstSong, externalEventRows, eventDiagnostics, true);
       firstConverted.events = eventOnlyConverted.events;
@@ -1952,7 +2154,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         scrollSpeed: {},
         events: firstConverted.events,
         notes: {},
-        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.1 Visual Engine'
+        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.2.2 Position Engine'
       };
       const diffIds = Object.keys(chartDiffs);
       for (const diff of diffIds) {
@@ -1974,10 +2176,24 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         }
       } catch (error) { report.warnings.push('Không đọc được stage JSON ' + stageJsonSrc + ': ' + error.message); }
       const girlfriendId = String(firstSong.gfVersion || firstSong.player3 || 'gf');
-      const charExists = (id) => fs.has(root + 'characters/' + id + '.json') || ['bf','dad','gf'].includes(id);
+      const charExists = (id) => out.has('data/characters/' + id + '.json') || VSLICE_088_STOCK_CHARACTERS.has(String(id || ''));
+      const resolveCharacterId = (id, fallback, role) => {
+        if (charExists(id)) return id;
+        report.warnings.push(songId + ': nhân vật ' + role + ' "' + id + '" không có JSON trong mod và không nằm trong manifest FNF 0.8.8(104); tạm thay bằng "' + fallback + '".');
+        return fallback;
+      };
+      const resolvedPlayerId = resolveCharacterId(playerId, 'bf', 'player');
+      const resolvedOpponentId = resolveCharacterId(opponentId, 'dad', 'opponent');
+      const resolvedGirlfriendId = resolveCharacterId(girlfriendId, 'gf', 'girlfriend');
+      if (!stageCast[rawStage]) stageCast[rawStage] = { uses: [] };
+      stageCast[rawStage].uses.push({
+        player: resolvedPlayerId, opponent: resolvedOpponentId,
+        gf: stageHidesGf ? '' : resolvedGirlfriendId,
+        songId, chartPath: eventMaster.chartPath
+      });
       const stageKey = rawStage.toLowerCase();
       const hasCustomStageData = fs.has(stageJsonSrc) || fs.has(stageLuaSrc);
-      const mappedStage = PSYCH_VSLICE_STAGE_MAP[stageKey];
+      const mappedStage = PSYCH_VSLICE_STAGE_MAP[stageKey] || resolveVSliceStockStageId(rawStage);
       const luaStageSprites = fs.has(stageLuaSrc) ? parseLuaStage(await fs.text(stageLuaSrc)) : [];
       let stageOutId;
       if (mappedStage) {
@@ -2000,9 +2216,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         playData: {
           songVariations: [], difficulties: diffIds,
           characters: {
-            player: charExists(playerId) ? playerId : 'bf',
-            girlfriend: stageHidesGf ? '' : (charExists(girlfriendId) ? girlfriendId : 'gf'),
-            opponent: charExists(opponentId) ? opponentId : 'dad',
+            player: resolvedPlayerId,
+            girlfriend: stageHidesGf ? '' : resolvedGirlfriendId,
+            opponent: resolvedOpponentId,
             instrumental: '', altInstrumentals: [],
             opponentVocals, playerVocals
           },
@@ -2012,7 +2228,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           album: 'volume1', stickerPack: 'default',
           previewStart: 0, previewEnd: 15000
         },
-        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.1 Visual Engine',
+        generatedBy: 'Psych Engine to FNF V-Slice Converter Web 3.2.2 Position Engine',
         timeFormat: 'ms',
         timeChanges: firstConverted.timeChanges
       };
@@ -2022,8 +2238,47 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (firstConverted.notes.length === 0) report.warnings.push(songId + ': chart có 0 nốt trong tệp gốc; converter không tự bịa nốt.');
     }
 
-    await convertCharacters(fs, root, out, report);
+    // A single V-Slice stage JSON is shared by every song that references it.
+    // Pick the most frequently used cast so one unusual song cannot silently
+    // decide the stage geometry for the whole mod, and record all variants.
+    for (const [stageId, entry] of Object.entries(stageCast)) {
+      const uses = Array.isArray(entry.uses) ? entry.uses : [];
+      const buckets = new Map();
+      for (const use of uses) {
+        const key = JSON.stringify([use.player, use.opponent, use.gf]);
+        if (!buckets.has(key)) buckets.set(key, { player: use.player, opponent: use.opponent, gf: use.gf, songIds: [], chartPaths: [] });
+        const bucket = buckets.get(key);
+        if (!bucket.songIds.includes(use.songId)) bucket.songIds.push(use.songId);
+        if (use.chartPath && !bucket.chartPaths.includes(use.chartPath)) bucket.chartPaths.push(use.chartPath);
+      }
+      const variants = [...buckets.values()].map(v => ({ ...v, songCount: v.songIds.length }))
+        .sort((a, b) => b.songCount - a.songCount || a.player.localeCompare(b.player) || a.opponent.localeCompare(b.opponent) || a.gf.localeCompare(b.gf));
+      entry.variants = variants;
+      const winner = variants[0];
+      if (winner) {
+        entry.player = winner.player; entry.opponent = winner.opponent; entry.gf = winner.gf;
+        entry.selectedCount = winner.songCount;
+        entry.selectedCast = { player: winner.player, opponent: winner.opponent, gf: winner.gf };
+      }
+      if (variants.length > 1) {
+        report.warnings.push('Stage ' + stageId + ': được dùng bởi ' + variants.length + ' bộ nhân vật khác nhau; converter chọn bộ dùng nhiều bài nhất (tính mỗi bài một lần). Mọi biến thể được ghi trong position-map.json.');
+      }
+    }
+
+
     for (const stageId of stageIds) await convertStage(fs, root, stageId, out, report);
+
+    // Position audit is intentionally kept inside the converted mod. It makes
+    // difficult multi-song stages debuggable without bloating runtime assets.
+    out.set('_conversion_report/position-map.json', { text: JSON.stringify({
+      version: '1.0.0', engine: 'Psych->V-Slice', coordinateSystems: {
+        psych: 'stage group top-left + characters/<id>.json position',
+        vslice: 'stage character feet anchor + characters/<id>.json offsets'
+      }, stages: positionAudit
+    }, null, 2) });
+    for (const [stageId, audit] of Object.entries(positionAudit)) {
+      if (audit.conflicts.length) report.warnings.push('Stage ' + stageId + ': có nhiều cách dùng nhân vật/tọa độ giữa các bài; position-map.json ghi toàn bộ để tránh silently dùng sai vị trí.');
+    }
 
     // FIX5: level LUÔN có titleAsset (thiếu sẽ làm Story Mode lỗi). Dùng pack.png nếu có, không thì tự vẽ từ tên mod.
     const levelName = String(modName || 'Converted Psych Mod').replace(/\.zip$/i, '');
@@ -2303,7 +2558,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (target === 'vslice' && !out.has('_polymod_meta.json')) {
         const manifest = {
           title: file.name.replace(/\.zip$/i, ''),
-          description: 'Converted with FNF Universal Mod Converter Web 3.1 Visual Engine. See _conversion_report.txt for known limitations.',
+          description: 'Converted with FNF Universal Mod Converter Web 3.2.2 Position Engine. See _conversion_report.txt for known limitations.',
           contributors: [{ name: 'Original mod authors; see source mod credits' }],
           api_version: VERSION,
           mod_version: '1.0.0',
@@ -2404,7 +2659,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     updateSelectedFile();
   });
   // Expose pure helpers for local diagnostics and regression tests.
-  window.FNFConverter = { createFS, findModRoot, detectSourceProfile, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, parseSparrowAtlas, parsePackerAtlas, normalizePsychAssetBase, resolvePsychImageBundle, imageAssetToPng, inspectPsychVisualAssets, convertCharacters, convertStage, attachMultiSparrowAssets, mapPsychEvents, convertOneMod, repackModArchive, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, canConvertProfile, analyzeSelectedFile, runConversion, PSYCH_VSLICE_STAGE_MAP };
+  window.FNFConverter = { createFS, findModRoot, detectSourceProfile, listSongIds, getChartFiles, difficultyFromPath, convertChart, parseLuaStage, parsePsychStageObjects, parseSparrowAtlas, parsePackerAtlas, normalizePsychAssetBase, resolvePsychImageBundle, imageAssetToPng, inspectPsychVisualAssets, convertCharacters, convertStage, attachMultiSparrowAssets, mapPsychEvents, convertOneMod, repackModArchive, emptyReport, buildReport, isSafeRelativePath, analyzeLuaText, canConvertProfile, analyzeSelectedFile, runConversion, PSYCH_VSLICE_STAGE_MAP, VSLICE_088_STOCK_CHARACTERS, VSLICE_088_STOCK_STAGES, VSLICE_088_STOCK_LEVELS, resolveVSliceStockStageId, psychToVSliceFeet, positionAudit };
 
 })();
 

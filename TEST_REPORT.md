@@ -1,42 +1,10 @@
-# Test report — FNF Universal Mod Converter Web 3.1.1 Visual Focus
+# Test report — FNF Universal Mod Converter 3.2.2
 
-Các fixture sau được chạy bằng Chromium/Playwright với ZIP tổng hợp tạo trực tiếp trong trình duyệt. Đây là kiểm thử logic chuyển đổi và cấu trúc ZIP, **không phải** kiểm thử runtime trong game FNF.
-
-## Nhân vật và atlas
-
-| Fixture | Kết quả |
-|---|---|
-| Character Sparrow PNG/XML | Parse được frame, prefix; xuất metadata nhân vật và atlas |
-| Sparrow XML chỉ tới ảnh WebP gốc | PNG được tạo; `imagePath` XML tự đổi sang tên PNG đầu ra |
-| Character Packer WebP/TXT | Đổi sheet sang PNG; dòng texture đầu TXT đổi sang PNG; giữ frame coordinates |
-| Character Animate Atlas | Giữ `Animation.json`, `spritemap1.json`; WebP spritemap đổi thành PNG và JSON tham chiếu đổi theo |
-| Character MultiSparrow | Atlas riêng của `singUP` được chép, prefix xác minh; fixture có 2 frame |
-| Character chỉ có ảnh tĩnh | Tạo Sparrow 1 frame; cảnh báo không thể khôi phục chuyển động gốc |
-| Health icon WebP | Được xuất thành PNG hợp lệ (kiểm tra PNG signature) |
-| Character Visual Audit | Phân loại trạng thái; liệt kê atlas phụ và cảnh báo prefix/asset |
-
-## Stage và background
-
-| Fixture | Kết quả |
-|---|---|
-| Lua `makeLuaSprite` + ảnh WebP | Ảnh nền xuất thành PNG; stage prop giữ vị trí/scale/scroll/alpha |
-| Lua `makeAnimatedLuaSprite` + Sparrow | Parse animation prefix/FPS/loop và xuất metadata prop |
-| `setObjectOrder` / `addLuaSprite` | Tính thứ tự lớp trước/sau |
-| `makeGraphic` | Xuất prop màu thành PNG 1×1, scale theo chiều rộng/cao nguồn và alpha |
-| Stage Psych `spooky` | JSON Patch ghép props lên `spookyMansion`, thêm camera zoom và đổi vị trí BF/Dad khi đủ geometry |
-| Stage tùy chỉnh `forest` | Sinh `data/stages/forest.json` với props và assets đúng đường dẫn, không nhân đôi thư mục |
-| Stage Visual Audit | Preview và phân loại nền tĩnh, prop animated, prop màu |
-
-## Kiểm tra chung
-
-- `window.FNFConverter` tải được; Chromium không ghi nhận lỗi JavaScript runtime khi nạp trang.
-- `node --check` trên script chuyển đổi chính không báo lỗi cú pháp.
-- Đường dẫn traversal như `../bad/path.png` bị từ chối.
-- JSON đầu ra trong fixture có thể parse được; ZIP đầu ra được giữ theo các đường dẫn đã kiểm tra.
-- Preview có giới hạn để kiểm soát RAM trên thiết bị di động.
-
-## Chưa xác minh
-
-- Chưa chạy trong FNF V-Slice 0.8.8 thật; chưa thể khẳng định mọi mod sẽ chạy hoàn chỉnh.
-- Không tự dịch toàn bộ Lua/HScript/Haxe, shader, tween, callback, blend mode, animation runtime tùy biến, video hoặc code gameplay.
-- Không tự tái tạo frame bị thiếu hay sửa tay atlas hỏng/prefix tùy biến mà nguồn không khai báo.
+- JavaScript syntax: checked for all embedded non-empty scripts in both HTML entry points.
+- HTML synchronization: `index.html` and `FNF-Converter.html` are byte-identical.
+- Target APK manifest profile: 889 asset paths indexed from `default.json`; 46 stock character JSON IDs, 21 stock stage JSON IDs and 10 stock level JSON IDs extracted.
+- Regression assertions: stock character allowlist, per-song stage-cast selection, complete cast variant audit and no raw-coordinate fallback are checked.
+- Coordinate fixture: Psych group top-left plus scaled idle-frame center-bottom produces a feet anchor; character JSON offset is not double-applied.
+- Packaging: ZIP entries, JSON reference data, and standalone project files verified.
+- Not tested in the live FNF V-Slice 0.8.8(104) runtime because no sample Psych mod was included for end-to-end playtest.
+- Geometry based on the mod's idle atlas may not perfectly describe characters with unusual trim/offset or varying frame dimensions.

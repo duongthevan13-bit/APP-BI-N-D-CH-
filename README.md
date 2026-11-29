@@ -1,68 +1,42 @@
-# FNF Universal Mod Converter Web 3.1.1 — Visual Focus
+# FNF Universal Mod Converter Web 3.2.2 — Position Engine
 
-Bản này ưu tiên phần hình ảnh khi chuyển mod Friday Night Funkin: **nhân vật, sprite sheet/atlas, animation, health icon, hình nền, props của stage, scale, offsets, scroll và thứ tự lớp**. Tệp ZIP được đọc và xử lý cục bộ trong trình duyệt; không tải nội dung mod lên máy chủ.
+Bản 3.2.2 tiếp tục tối ưu chuyển Psych Engine sang FNF V-Slice, có đối chiếu asset index từ APK Android FNF 0.8.8(104) do người dùng cung cấp. File được xử lý cục bộ trong trình duyệt; không tải mod lên máy chủ.
 
 ## Cách dùng
 
-1. Mở `index.html` bằng Chrome/Edge/Firefox hiện đại. `FNF-Converter.html` là trang đơn lẻ đồng bộ để chạy nhanh.
-2. Chọn bản FNF đích. Chọn ZIP mod nguồn rồi nhấn **Phân tích ZIP**.
-3. Xem khu vực kiểm tra trực quan. Ảnh/atlas được chia theo nhân vật và các lớp sân khấu; đọc cảnh báo nếu prefix/frame/atlas phụ bị thiếu.
-4. Nhấn **Chuyển theo bản đích** và tải ZIP đầu ra.
-5. Giải nén ZIP, chép thư mục mod được xuất vào thư mục `mods` của game V-Slice 0.8.8 rồi thử trong game.
+1. Mở `index.html` bằng Chrome/Edge/Firefox hiện đại; `FNF-Converter.html` là bản HTML chạy độc lập đồng bộ.
+2. Chọn engine đích và ZIP mod Psych Engine.
+3. Phân tích ZIP, đọc cảnh báo/Visual Audit rồi chuyển và tải ZIP đầu ra.
+4. Chép mod đã chuyển vào thư mục `mods` của FNF V-Slice 0.8.8 để thử.
 
-## Phần hình ảnh được xử lý
+## Thay đổi quan trọng ở 3.2.2
 
-### Nhân vật
+- Nhận diện 46 ID nhân vật mặc định được liệt kê trong manifest của APK FNF 0.8.8(104), thay vì chỉ coi `bf`, `dad`, `gf` là nhân vật tích hợp.
+- Ghi nhận 21 stage và 10 level có trong manifest asset index để đối chiếu ID đích.
+- Mỗi bài hát chỉ đóng góp một lượt vào thống kê bộ nhân vật của stage; lượt đó dùng đúng chart master được chọn làm nguồn metadata/event.
+- Khi các độ khó của cùng bài dùng stage/cast khác nhau, báo cảnh báo và ghi đầy đủ biến thể chart trong report thay vì âm thầm đếm lặp.
+- `position-map.json` ghi bộ nhân vật được chọn, mọi biến thể, số bài và việc có/không có geometry nhân vật.
+- Stage custom không còn fallback tọa độ Psych thô thành feet-anchor V-Slice. Nếu thiếu geometry, Converter bỏ trường position và ghi cảnh báo; game sẽ dùng mặc định `[0,0]`, cần căn tay.
+- Đồng bộ `index.html` và `FNF-Converter.html`; phiên bản đầu ra 3.2.2.
 
-- **Sparrow**: đọc XML/SubTexture, frame rectangle, trim offsets, frame size và rotation; xác minh prefix theo từng animation.
-- **Packer**: đọc TXT atlas, frame coordinates, kích thước gốc và offset; sửa dòng tên texture trong TXT để khớp PNG đích.
-- **Animate Atlas**: giữ thư mục `Animation.json`, `spritemap*.json` và spritemap; nếu page ảnh là WebP/JPG/GIF/BMP thì xuất PNG, đồng thời sửa tham chiếu spritemap trong JSON. Bộ giải mã chỉ lấy frame đầu của GIF tĩnh.
-- **MultiSparrow**: hỗ trợ atlas Sparrow riêng khai báo ở từng animation `assetPath`/`image`/`atlas`/`file`, kiểm tra prefix và frame, rồi xuất từng atlas riêng.
-- Ảnh tĩnh không có atlas: tạo Sparrow một frame để nhân vật vẫn có thể hiện; cảnh báo rõ rằng hoạt ảnh gốc không được khôi phục.
-- Chuẩn hóa ảnh PNG, WebP, JPG/JPEG, GIF và BMP về PNG. GIF chỉ lấy frame đầu, không giữ chuyển động GIF.
-- Chuyển metadata animation gồm tên, prefix, FPS, loop, offsets, frame indices, flipX/flipY; metadata nhân vật gồm scale, position/camera offsets, pixel flag, dance interval, sing duration và health icon.
-- Tìm health icon với PNG/WebP/JPG/JPEG/GIF/BMP và xuất PNG.
-- Nếu có nhiều sprite sheet phụ, kiểm tra riêng từng atlas; kết quả hiển thị số frame và ảnh xem trước.
+## Cách chuyển tọa độ
 
-### Hình nền và stage
+Psych stage group position và `characters/<id>.json` position là hai khái niệm riêng. V-Slice StageData character position là điểm đặt chân; engine trừ `characterOrigin` để vẽ sprite. Converter dùng center-bottom của idle frame đã nhân scale khi có geometry, đồng thời giữ offset nhân vật trong CharacterData để không cộng hai lần.
 
-- Đọc Psych stage JSON cho default zoom, vị trí boyfriend/opponent/girlfriend và pixel-stage metadata.
-- Phân tích tĩnh các lệnh Lua trực quan phổ biến: `makeLuaSprite`, `makeAnimatedLuaSprite`, `makeGraphic`, `setScrollFactor`, `scaleObject`, `setGraphicSize`, `setProperty` cho x/y/alpha/scale/visibility, `addLuaSprite`, `setObjectOrder`, `addAnimationByPrefix`, `addAnimationByIndices`, `objectPlayAnimation`/`playAnim`.
-- Chuyển prop ảnh tĩnh, Sparrow/Packer animation đã xác minh, scroll factor, scale, alpha, z-order/front-back và kích thước đồ họa màu đơn giản.
-- Ảnh background WebP/JPG/GIF/BMP được chuẩn hóa sang PNG. Atlas XML/TXT được cập nhật đường dẫn ảnh theo PNG mới.
-- Nếu stage Psych tương ứng stage có sẵn trong V-Slice (ví dụ `spooky` → `spookyMansion`), dùng Polymod JSON Patch để **ghép prop lên stage gốc**, không ghi đè mất hình nền mặc định.
-- Với stage tùy chỉnh, tạo `data/stages/<id>.json` và đặt ảnh dưới `shared/images/stages/<id>/...`.
-- Nếu có kích thước frame nhân vật, thử quy đổi điểm đặt Psych sang anchor giữa-đáy của V-Slice. Không tự đoán vị trí khi thiếu atlas/geometry; sẽ ghi cảnh báo.
+## Giới hạn đã biết
 
-## Xem trước và kiểm tra
-
-- Khu vực Visual Audit hiển thị nhân vật, loại atlas, kích thước ảnh, số frame, số animation, atlas phụ và prefix thiếu.
-- Preview giới hạn 120 ảnh nhỏ, tối đa 60 nhân vật được kiểm tra và giới hạn số prop xem trước để tránh điện thoại hết RAM. Việc giới hạn preview không đồng nghĩa với bỏ qua tài nguyên cần chuyển trong stage của bài hát.
-- PNG/JPG/WebP được giải mã trước khi xuất; ảnh không phải PNG được chuyển thành PNG. Atlas Sparrow/Packer được sửa đường dẫn ảnh sau chuyển đổi.
-- ZIP đầu ra được xác minh cú pháp JSON trước khi nén.
-
-## Giới hạn cần biết
-
-- Chuyển hình ảnh không thể khôi phục hoạt ảnh nếu mod chỉ có một ảnh tĩnh; atlas 1 frame chỉ giúp nhân vật hiện ra.
-- Nếu XML/TXT sai, thiếu frame, tên prefix không khớp hoặc sprite sheet gốc hỏng, công cụ không thể tự suy ra chính xác hoạt ảnh bị thiếu.
-- Lua không được chạy. Tween, callback, shader, blend mode, video, transform động, Haxe/HScript, modchart và logic stage theo thời gian cần viết lại bằng API engine đích.
-- Stage JSON/Lua có cấu trúc riêng hoặc gọi hàm tùy biến có thể cần chuyển tay. Xoay/lật prop stage (`angle`, `flipX`, `flipY`) được cảnh báo thay vì giả vờ đã chuyển khi schema V-Slice 0.8.8 không được xác nhận.
-- Các mod V-Slice, Codename, Kade/Legacy cùng engine đích có thể được đóng gói giữ nguyên cấu trúc; đó không phải nâng cấp tài nguyên giữa các engine.
-- Test ZIP/logic trong trình duyệt không đảm bảo game chạy 100%. Cần kiểm tra ZIP đầu ra trong đúng bản FNF đích.
+- APK giải mã chỉ cung cấp manifest asset index trong gói tham chiếu; nó không cung cấp nội dung JSON nhân vật/stage hoặc pixel geometry của atlas. Do đó không thể lấy kích thước idle frame của nhân vật stock chỉ từ APK này.
+- Geometry frame lấy từ atlas của mod; trường hợp trim/offset phức tạp, animation idle nhiều kích thước hoặc asset không đọc được vẫn cần thử trong game.
+- Khi thiếu geometry, vị trí stage custom được bỏ qua thay vì chuyển sai một cách im lặng; stage đó có thể cần căn tay trong Stage Editor.
+- Lua không được thực thi. Tween, callback, shader, video, modchart và logic HScript/Haxe cần chuyển thủ công.
+- Chưa có live runtime test với một mod Psych cụ thể trong FNF 0.8.8(104); kiểm tra mã/fixture không chứng minh mọi mod chạy hoàn hảo.
 
 ## Tệp trong gói
 
-- `index.html`: trang chính với JSZip và logic chuyển đổi được nhúng.
-- `FNF-Converter.html`: bản HTML đơn lẻ đồng bộ với trang chính.
-- `icon-192.png`, `icon-512.png`: biểu tượng trang.
-- `manifest.webmanifest`: thông tin hiển thị/biểu tượng trang.
-- `TEST_REPORT.md`: các fixture regression cho atlas/nhân vật/stage và giới hạn kiểm thử.
+- `index.html`: ứng dụng chính.
+- `FNF-Converter.html`: bản HTML đơn lẻ đồng bộ.
+- `REFERENCE/FNF_VSLICE_0.8.8_104_MANIFEST_INDEX.json`: index ID tài nguyên stock rút từ manifest APK do người dùng cung cấp (không chứa JSON/atlas gốc).
+- `POSITION_ENGINE.md`: mô tả công thức tọa độ và giới hạn.
+- `TEST_REPORT.md`: kiểm tra cú pháp, profile và regression tests.
 
-## Tài liệu định dạng tham khảo
-
-- Character sprite-sheet formats: https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-01-character-assets.html
-- Character JSON/animation data: https://funkincrew.github.io/funkin-modding-docs/03-custom-characters/03-02-creating-a-character.html
-- Stage JSON/props: https://funkincrew.github.io/funkin-modding-docs/04-custom-stages/04-01-creating-a-stage.html
-- Polymod JSON merge patches: https://github.com/larsiusprime/polymod/wiki/Modding-Guide#merge-files
-
-JSZip 3.10.1 được đóng gói trong HTML (xem thông tin giấy phép ở đầu mã nguồn JSZip).
+Tài liệu chính thức định dạng V-Slice: https://funkincrew.github.io/funkin-modding-docs/
