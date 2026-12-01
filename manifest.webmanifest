@@ -1,7 +1,7 @@
 {
-  "name": "FNF Universal Mod Converter",
-  "short_name": "FNF Converter",
-  "description": "Công cụ kiểm tra và chuyển tài nguyên hình ảnh, nhân vật, sprite sheet và stage của mod Friday Night Funkin.",
+  "name": "FNF Conversion AI V5.2.0",
+  "short_name": "FNF AI V5.2",
+  "description": "Công cụ web chuyên FNF, Psych Engine sang V-Slice 0.8.8, có DeepSeek API Online và quy tắc Offline.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
@@ -9,7 +9,15 @@
   "background_color": "#090a13",
   "theme_color": "#0a0b16",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }

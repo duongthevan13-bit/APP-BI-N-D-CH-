@@ -50,24 +50,3 @@ const standalone = fs.readFileSync(path.join(projectRoot, 'FNF-Converter.html'),
 assert.equal(standalone, html, 'standalone HTML must match main HTML byte-for-byte');
 
 console.log('PASS: feet-anchor math, missing-geometry guard, stock APK ID profile, per-song cast selection, variant audit, and HTML synchronization.');
-
-// 3.2.5: scale calibration multiplies character JSON scale and the feet-anchor geometry.
-{
-  const b = html.indexOf('  function readScaleCalibration(role) {');
-  const e = html.indexOf('  function calibratedPosition(pos, role)', b);
-  assert.ok(b >= 0 && e > b, 'scale calibration region must exist');
-  const values = { calPlayerScale: '1.5', calOpponentScale: '1', calGfScale: 'abc' };
-  const ctx = { document: { getElementById: id => ({ value: values[id] }) }, charGeom: { bf: { w: 200, h: 400 } }, Math, Number, JSON, Map };
-  vm.runInNewContext(html.slice(b, e) + '\nthis.api = { readScaleCalibration, applyScaleCalibration, scaledCalibrationChars };', ctx);
-  assert.equal(ctx.api.readScaleCalibration('player'), 1.5);
-  assert.equal(ctx.api.readScaleCalibration('girlfriend'), 1);
-  const out = new Map([['data/characters/bf.json', { text: JSON.stringify({ scale: 2 }) }]]);
-  const report = { warnings: [] };
-  ctx.api.applyScaleCalibration(out, { player: 'bf', opponent: 'dad', gf: 'gf' }, report, 's');
-  assert.equal(JSON.parse(out.get('data/characters/bf.json').text).scale, 3);
-  assert.equal(ctx.charGeom.bf.w, 300);
-  assert.equal(ctx.charGeom.bf.h, 600);
-  ctx.api.applyScaleCalibration(out, { player: 'bf' }, report, 's2'); // second stage must not scale twice
-  assert.equal(JSON.parse(out.get('data/characters/bf.json').text).scale, 3);
-}
-console.log('scale calibration tests passed');

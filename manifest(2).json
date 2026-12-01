@@ -1,0 +1,73 @@
+{
+  "name": "FNF Conversion AI modular packs",
+  "version": "5.2.0",
+  "target": "FNF V-Slice 0.8.8",
+  "target_budget_bytes": 500000000,
+  "max_pack_bytes": 25000000,
+  "policy": "Mỗi gói tải rời không vượt quá 25,000,000 byte (25 MB). 500,000,000 byte là ngân sách mở rộng, chỉ tăng khi có dữ liệu/tool hợp lệ.",
+  "packs": [
+    {
+      "id": "song-foundation",
+      "name": "Cấu trúc bài hát",
+      "description": "FNFC, song metadata, chart và đường dẫn audio.",
+      "file": "./packs/song-foundation.json?v=5.2.0",
+      "size_bytes": 779,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    },
+    {
+      "id": "song-variations",
+      "name": "Variations & độ khó",
+      "description": "Nhóm độ khó, remix, metadata và chart riêng.",
+      "file": "./packs/song-variations.json?v=5.2.0",
+      "size_bytes": 910,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    },
+    {
+      "id": "characters-stages",
+      "name": "Nhân vật & Stage",
+      "description": "Liên kết player/girlfriend/opponent và stage ID.",
+      "file": "./packs/characters-stages.json?v=5.2.0",
+      "size_bytes": 855,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    },
+    {
+      "id": "scripts-events",
+      "name": "Script & sự kiện",
+      "description": "Đánh giá tương thích an toàn, không chạy script mod.",
+      "file": "./packs/scripts-events.json?v=5.2.0",
+      "size_bytes": 841,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    },
+    {
+      "id": "asset-validation",
+      "name": "Ảnh, atlas & an toàn",
+      "description": "Kiểm tra atlas, tài nguyên và đường dẫn ZIP.",
+      "file": "./packs/asset-validation.json?v=5.2.0",
+      "size_bytes": 924,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    },
+    {
+      "id": "event-matrix",
+      "name": "Ánh xạ event",
+      "description": "Event Psych → V-Slice: đã chuyển / xấp xỉ / thủ công / không có tương đương.",
+      "file": "./packs/event-matrix.json?v=5.2.0",
+      "size_bytes": 4244,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    },
+    {
+      "id": "script-migration",
+      "name": "Chuyển script Lua",
+      "description": "Phân loại script, ước lượng độ khó và gợi ý API V-Slice.",
+      "file": "./packs/script-migration.json?v=5.2.0",
+      "size_bytes": 2057,
+      "max_bytes": 25000000,
+      "version": "5.2.0"
+    }
+  ]
+}
