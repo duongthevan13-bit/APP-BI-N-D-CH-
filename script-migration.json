@@ -2,7 +2,7 @@
   "schema": "fnf-ai-knowledge-pack/1.0",
   "id": "script-migration",
   "name": "Chuyển script Lua → V-Slice",
-  "version": "5.2.0",
+  "version": "5.4.0",
   "target": "FNF V-Slice 0.8.8",
   "rules": [
     {

@@ -1,30 +1,27 @@
-# Test report — FNF Universal Mod Converter 3.2.3
+# Test report — FNF Conversion AI V5.4.0
 
-- JavaScript syntax: checked for all embedded non-empty scripts in both HTML entry points.
-- HTML synchronization: `index.html` and `FNF-Converter.html` are byte-identical.
-- Target APK manifest profile: 889 asset paths indexed from `default.json`; 46 stock character JSON IDs, 21 stock stage JSON IDs and 10 stock level JSON IDs extracted.
-- Regression assertions: stock character allowlist, per-song stage-cast selection, complete cast variant audit and no raw-coordinate fallback are checked.
-- Coordinate fixture: Psych group top-left plus scaled idle-frame center-bottom produces a feet anchor; character JSON offset is not double-applied.
-- Packaging: ZIP entries, JSON reference data, and standalone project files verified.
-- Not tested in the live FNF V-Slice 0.8.8(104) runtime because no sample Psych mod was included for end-to-end playtest.
-- Geometry based on the mod's idle atlas may not perfectly describe characters with unusual trim/offset or varying frame dimensions.
+## Automated tests
+- [x] `node tests/run-all.cjs` passes all registered tests.
+- [x] Position/feet-anchor math and missing-geometry guard.
+- [x] Calibration UI and optimize/preserve selection checks.
+- [x] AI auto workflow pins target to V-Slice 0.8.8.
+- [x] Output report version and FNF diagnosis hooks.
+- [x] HTML entry points are byte-identical.
+- [x] Gemini connector has `x-goog-api-key`, `generateContent`, consent gate and session-only key handling.
+- [x] 16 knowledge packs parse, with 214 total rules.
+- [x] Every pack is under 25,000,000 bytes; declared aggregate is 148,223 bytes and <=500,000,000 bytes.
+- [x] Pack manager validates declared total, per-pack size and installed cumulative budget before caching.
+- [x] JS syntax checks passed for inline scripts and service worker.
+- [x] SHA256 manifest generated for project files.
 
-3.2.3 additional static checks:
-- Calibration controls exist and apply independent role X/Y offsets to generated stage positions.
-- ZIP optimization toggle disables optional reference-file preservation and selects compression level 9; default unchecked retains level 1.
-- Calibration values are written into the position-map audit.
-- Full stage runtime preview is not implemented; visual audit is still asset-thumbnail based.
+## Not verified
+- No live Gemini API call was made because no API key was supplied in this build environment. Browser CORS/network and user project quota still depend on the user's setup.
+- The output was not loaded into the user's FNF V-Slice 0.8.8 Android build. Unit/static tests do not prove runtime compatibility.
+- Custom Lua/HScript/Haxe, video, shader, modchart, custom note gameplay and every event still need manual implementation and target-game playtesting.
+- Current official `main` branch docs may describe newer schemas than 0.8.8; version-sensitive rules are marked as references and require exact-build confirmation.
 
-
-## 3.2.4 Preview Placement
-- Added a canvas-based placement preview with manually selected stage/character images.
-- Drag BF/Dad/GF preview images to adjust position; drag-derived offsets populate existing calibration fields.
-- Preview is an approximation and does not reproduce runtime camera, animation, atlas, or exact game rendering.
-
-
-## 3.2.5 Scale Calibration
-- Added Scale × calibration for BF / Dad / GF. It multiplies the `scale` field in the converted character JSON (written into the exported mod) and rescales the idle-frame geometry, so the V-Slice feet anchor stays correct.
-- Preview Scale slider and the Scale × inputs are linked both ways.
-- Scale applies per character, once per run; a character shared by several stages/roles is scaled only once (a warning is logged if values conflict). Stock characters without an emitted JSON are skipped with a warning.
-- Y convention clarified: Y grows downward (Flixel/V-Slice). Preview drag deltas map 1:1 to calibration X/Y; no sign inversion exists. The old "Y up" comment was wrong and has been fixed.
-- Added a regression test for scale calibration. Not live-tested in FNF V-Slice 0.8.8(104).
+## Knowledge budget
+- Maximum aggregate: 500,000,000 bytes (500 MB).
+- Maximum per pack: 25,000,000 bytes (25 MB).
+- Current listed packs: 16; current pack data: 148,223 bytes (0.148 MB).
+- The unused budget is reserved for future legitimate datasets/tools. No filler files or synthetic binary padding were added.

@@ -1,7 +1,9 @@
-# Package layout — V5.2.0
+# Knowledge pack layout — V5.4.0
 
-`packs/manifest.json` declares a 500 MB expansion budget and a hard 25 MB maximum per independently downloaded package. Each listed package is a small, useful JSON knowledge module (7 packs in V5.2.0, including event-matrix and script-migration). The browser validates the declared and actual byte sizes before caching a package.
-
-The current package set is intentionally much smaller than 500 MB. The budget is capacity for future verified datasets and tools, not a request to pad the download with random bytes. A future large model must be split into independently verifiable shards (each <=25 MB), include its license and model card, and be optional so the converter remains usable without it.
-
-V5.2.0 adds an optional DeepSeek API connector. It does not bundle model weights; the AI inference runs on the provider service. See `DEEPSEEK_SETUP.md` for key security and current model support.
+- Aggregate downloaded pack budget: 500,000,000 bytes (500 MB).
+- Hard cap per independently downloaded pack: 25,000,000 bytes.
+- Current manifest: 16 packs, 148,223 bytes (0.148 MB), 214 rules.
+- Each rule can include `keywords`, `symptom`, `check`, `recommended_action`, `confidence`, and `sources`; the local retriever ranks those fields.
+- The pack manager checks declared total, declared per-pack size, actual downloaded Blob size and installed cumulative budget.
+- 500 MB is an upper budget, not a forced download target. Current knowledge does not fill the budget. No empty padding is included.
+- To reach a larger meaningful dataset, future packs must add licensed/source-traceable corpora, parser fixtures or model shards with checksums and tests.

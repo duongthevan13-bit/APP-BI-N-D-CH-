@@ -1,4 +1,4 @@
-# Position Engine 3.2.3
+# Position Engine · Maintained in FNF Conversion AI V3.4.0
 
 ## Hai hệ tọa độ
 
@@ -23,15 +23,7 @@ Psych character `position` được bảo toàn trong CharacterData offsets, kh�
 `REFERENCE/FNF_VSLICE_0.8.8_104_MANIFEST_INDEX.json` được sinh từ `assets/manifest/default.json` trong APK giải mã FNF 0.8.8(104) người dùng cung cấp. Index này xác nhận ID asset có trong manifest, nhưng không chứa JSON nhân vật/stage thực tế hay pixel geometry của atlas. Vì vậy ID stock có thể được nhận diện đúng, nhưng kích thước frame stock không thể suy ra chỉ từ file APK này.
 
 
-## 3.2.4 Preview Placement
+## 3.3.4 Preview Placement
 - Added a canvas-based placement preview with manually selected stage/character images.
 - Drag BF/Dad/GF preview images to adjust position; drag-derived offsets populate existing calibration fields.
 - Preview is an approximation and does not reproduce runtime camera, animation, atlas, or exact game rendering.
-
-
-## 3.2.5 Scale Calibration
-- Added Scale × calibration for BF / Dad / GF. It multiplies the `scale` field in the converted character JSON (written into the exported mod) and rescales the idle-frame geometry, so the V-Slice feet anchor stays correct.
-- Preview Scale slider and the Scale × inputs are linked both ways.
-- Scale applies per character, once per run; a character shared by several stages/roles is scaled only once (a warning is logged if values conflict). Stock characters without an emitted JSON are skipped with a warning.
-- Y convention clarified: Y grows downward (Flixel/V-Slice). Preview drag deltas map 1:1 to calibration X/Y; no sign inversion exists. The old "Y up" comment was wrong and has been fixed.
-- Added a regression test for scale calibration. Not live-tested in FNF V-Slice 0.8.8(104).

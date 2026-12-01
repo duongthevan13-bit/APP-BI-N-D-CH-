@@ -1,7 +1,7 @@
 {
-  "name": "FNF Conversion AI V5.2.0",
-  "short_name": "FNF AI V5.2",
-  "description": "Công cụ web chuyên FNF, Psych Engine sang V-Slice 0.8.8, có DeepSeek API Online và quy tắc Offline.",
+  "name": "FNF Conversion AI V5.4.0",
+  "short_name": "FNF AI V5.4",
+  "description": "Công cụ web chuyên FNF, Psych Engine sang V-Slice 0.8.8, Gemini API và kho kiến thức mở rộng.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
