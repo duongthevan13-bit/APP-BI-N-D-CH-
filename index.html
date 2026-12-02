@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <meta name="description" content="Công cụ phân tích và chuyển mod Friday Night Funkin, tập trung kiểm tra sprite nhân vật, atlas, ảnh nền và stage khi chuyển Psych Engine sang V-Slice.">
-<title>FNF Conversion AI · V-Slice 0.8.8 · V5.4.0</title>
+<title>FNF Conversion AI · V-Slice 0.8.8 · V6.0.0</title>
 <style>
 :root{color-scheme:dark;--bg:#090a13;--surface:#111422;--surface2:#171b2d;--line:#292e48;--muted:#a5abc3;--text:#f6f6ff;--purple:#8667ff;--purple2:#b18cff;--cyan:#54d8ed;--green:#60d6a5;--yellow:#ffd27c;--red:#ff788c;--radius:22px;--shadow:0 20px 70px #0007}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% -5%,#3d267a66,transparent 35%),radial-gradient(ellipse at 100% 12%,#15465b55,transparent 31%),linear-gradient(180deg,#0b0c18,#090a13 55%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer}a{color:#c6b7ff}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{width:min(1120px,100% - 32px);margin:0 auto;padding:18px 0 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #705be2;border-radius:15px;background:linear-gradient(145deg,#35226e,#141a34);box-shadow:0 0 28px #805eff39;flex:0 0 auto}.brand-mark svg{width:25px;height:25px}.brand-name{font-weight:850;letter-spacing:.015em;font-size:1rem}.brand-sub{color:var(--muted);font-size:.78rem}.version{border:1px solid #5743a5;background:#241d42;color:#d7cbff;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:750;white-space:nowrap}.hero{position:relative;overflow:hidden;border:1px solid #51437d;border-radius:28px;padding:clamp(22px,5vw,42px);background:linear-gradient(120deg,#1c1636ed,#131c34e8 70%,#122f42e8);box-shadow:var(--shadow);margin-bottom:20px}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px)}.hero:before{width:260px;height:260px;right:-40px;top:-90px;background:radial-gradient(circle,#805eff66,transparent 68%)}.hero:after{width:220px;height:220px;right:120px;bottom:-170px;background:radial-gradient(circle,#23cce344,transparent 68%)}.hero-content{position:relative;z-index:1;max-width:750px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d3c9ff;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:15px 0 12px}.gradient{background:linear-gradient(90deg,#c5b2ff,#65dff0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;color:#b6bbd2;margin:0;font-size:clamp(.92rem,2vw,1.04rem)}.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #444365;background:#171d32bd;border-radius:999px;color:#d6d9ee;font-size:.76rem}.pill svg{width:14px;height:14px;color:#a893ff}.arrows{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;gap:8px;opacity:.6}.arrow{font-size:clamp(2rem,7vw,4rem);font-weight:900;color:#9a7aff;text-shadow:0 0 25px #815cff}.arrow:nth-child(2){color:#57d7ef}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:start}.main-col,.side-col{min-width:0}.panel{background:linear-gradient(180deg,#15192aee,#101321f5);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,22px);box-shadow:0 10px 32px #0003;margin-bottom:17px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title{font-size:1rem;font-weight:800;margin:0;display:flex;align-items:center;gap:10px}.step{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#30245b;border:1px solid #6956b8;color:#d9ceff;font-size:.8rem}.panel-note{color:var(--muted);font-size:.78rem;margin:5px 0 0}.dropzone{position:relative;border:1.5px dashed #6c5caf;border-radius:19px;min-height:178px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#2b2055a8,transparent 70%),#0d1020;transition:.2s;cursor:pointer}.dropzone.dragging{border-color:var(--cyan);background:#12283a}.drop-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#5d48bf,#2e72a1);box-shadow:0 12px 26px #7653ff40;margin-bottom:12px}.drop-icon svg{width:29px;height:29px}.drop-title{font-weight:800;font-size:1rem}.drop-sub{color:var(--muted);font-size:.82rem;margin-top:4px}.drop-hint{color:#8d93ae;font-size:.72rem;margin-top:10px}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.file-card{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px solid #315e57;background:#12251f;border-radius:14px}.file-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#1c4938;color:var(--green);flex:0 0 auto}.file-info{min-width:0;flex:1}.file-name{font-weight:750;overflow-wrap:anywhere;font-size:.84rem}.file-meta{font-size:.73rem;color:#a2cbbb}.file-change{border:1px solid #42685a;color:#d3f5e4;background:#183429;padding:7px 10px;border-radius:10px;font-size:.72rem}.action-row{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:14px}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;font-size:.88rem;min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,filter .16s}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}.btn svg{width:18px;height:18px}.btn-secondary{color:#e8e3ff;background:#25213e;border:1px solid #554c82}.btn-primary{color:#fff;background:linear-gradient(105deg,#7052f6,#9649e9);box-shadow:0 9px 24px #7749ef45}.progress-wrap{margin-top:15px}.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.73rem;margin-bottom:7px}.progress-track{height:8px;border-radius:99px;background:#252940;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#765aff,#56d5e9);border-radius:inherit;transition:width .22s}.status-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.status-label{color:var(--muted);font-size:.75rem}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid #3f455f;background:#1b2032;color:#c5cbe0}.status-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.good{color:var(--green);background:#153127;border-color:#2b6652}.status-pill.bad{color:var(--red);background:#3b1b28;border-color:#71394b}.status-pill.busy{color:#bbaaff;background:#2a2150;border-color:#6150a4}.options{display:grid;gap:10px;margin-top:16px}.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #292f49;border-radius:13px;background:#121728}.option input{accent-color:#9b7cff;margin-top:3px;width:17px;height:17px;flex:0 0 auto}.option strong{display:block;font-size:.79rem}.option small{display:block;color:var(--muted);font-size:.71rem;margin-top:2px}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat-card{border:1px solid #303650;background:#12182a;border-radius:14px;padding:12px}.stat-card span,.result-metric span{display:block;color:var(--muted);font-size:.7rem}.stat-card strong,.result-metric strong{display:block;font-size:1.25rem;margin-top:4px;letter-spacing:-.02em}.song-list{border:1px solid #2a3048;border-radius:14px;overflow:hidden}.song-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:#121728;border-bottom:1px solid #272d43}.song-row:last-child{border-bottom:0}.song-row strong{font-size:.82rem;display:block;overflow-wrap:anywhere}.song-row small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.song-count{text-align:right;font-weight:800;color:#d6ceff;font-size:.82rem;white-space:nowrap}.song-count small{color:var(--muted);font-weight:500}.scan-meta,.scan-resources{font-size:.72rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.scan-warning{border-left:3px solid var(--yellow);padding:8px 11px;background:#2d2616;border-radius:0 10px 10px 0;color:#f5d99e;font-size:.75rem;margin-top:12px}.result-panel{border-color:#356b59;background:linear-gradient(145deg,#122a22,#111b24)}.result-panel h2{margin:0 0 5px;font-size:1.05rem}.result-panel p{color:#a6cabb;font-size:.78rem;margin:0}.result-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.result-metric{border:1px solid #2d5448;background:#163328;border-radius:12px;padding:10px}.result-metric strong{color:#bcf4d8}.download-links{display:grid;gap:9px}.download-link{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;padding:13px 14px;border-radius:13px;font-size:.83rem;font-weight:850;min-height:46px}.primary-download{background:linear-gradient(100deg,#19a46f,#27c78b);color:#061b13;box-shadow:0 8px 22px #14a36c33}.secondary-download{background:#222c37;border:1px solid #3e5960;color:#d4edf0}.log{font: .75rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c6cce2;background:#090e19;border:1px solid #252c43;border-radius:14px;padding:13px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px}.side-card{background:linear-gradient(145deg,#171b2c,#111625);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}.side-title{font-size:.9rem;font-weight:850;margin:0 0 12px;display:flex;align-items:center;gap:9px}.feature{display:flex;gap:10px;margin:11px 0;color:#d6daec;font-size:.78rem}.feature-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto;border-radius:8px;background:#2a2450;color:#beaaff}.feature-icon svg{width:14px;height:14px}.feature strong{display:block;font-size:.78rem}.feature small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.notice{border:1px solid #604e30;background:#2b2418;border-radius:16px;padding:14px;color:#ead6aa;font-size:.75rem}.notice strong{display:block;color:#ffe1a3;margin-bottom:5px}.docs-list{display:grid;gap:8px}.docs-list a{font-size:.76rem;text-decoration:none;color:#c4b6ff;padding:8px 10px;border:1px solid #30294b;border-radius:10px;background:#19162c}.docs-list a:hover{border-color:#7862c3}.footer{color:#777f9e;text-align:center;font-size:.7rem;padding:20px 8px}.footer strong{color:#ac9bff}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden,[hidden]{display:none!important}
@@ -18,7 +18,7 @@
 .calibration{margin-top:16px;padding:14px;border:1px solid #48537a;border-radius:14px;background:#10182b}.calibration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.calibration-grid label{font-size:.75rem;color:var(--muted)}.calibration-grid input{width:100%;padding:8px;border:1px solid #37415e;background:#0c1120;color:#fff;border-radius:9px}.calibration-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.calibration-actions button{border:1px solid #48537a;background:#1c2340;color:#e5e5ff;border-radius:9px;padding:7px 10px}.calibration-preview{font-size:.74rem;color:#aab6d8;margin-top:9px}.visual-audit{margin-top:15px;border:1px solid #343b58;border-radius:16px;background:#0e1424;padding:13px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.visual-head strong{font-size:.86rem}.visual-summary{color:#aab2d0;font-size:.72rem}.visual-section{margin-top:13px}.visual-section h3{font-size:.78rem;margin:0 0 8px;color:#d9d4ff}.visual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}.visual-card{min-width:0;border:1px solid #303751;border-radius:12px;background:#151b2d;padding:9px}.visual-preview{height:108px;display:grid;place-items:center;border-radius:9px;background:repeating-conic-gradient(#222a3d 0 25%,#151c2d 0 50%) 0/16px 16px;overflow:hidden;margin-bottom:8px}.visual-preview img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}.visual-preview .no-preview{font-size:.68rem;color:#858da9}.visual-name{font-size:.75rem;font-weight:800;overflow-wrap:anywhere}.visual-meta{font-size:.67rem;color:#aab2c8;overflow-wrap:anywhere;margin-top:3px}.visual-status{display:inline-block;border-radius:99px;padding:3px 7px;font-size:.62rem;font-weight:800;margin-top:6px;background:#26334b;color:#c8d9ff}.visual-status.good{background:#143b30;color:#8ce0ba}.visual-status.warn{background:#493719;color:#ffdc9b}.visual-status.bad{background:#4a202b;color:#ffabb8}.visual-issues{font-size:.66rem;color:#f2c78a;margin-top:5px;line-height:1.4}.visual-alt-atlases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}.visual-alt{min-width:0;border:1px solid #343d57;border-radius:8px;padding:4px;background:#101728}.visual-alt-preview{height:45px;display:grid;place-items:center;overflow:hidden;background:#0b1020;border-radius:5px}.visual-alt-preview img{max-width:100%;max-height:100%;object-fit:contain}.visual-alt-preview span{color:#7f8aa6;font-size:.65rem}.visual-alt-label{font-size:.58rem;color:#c0c7dc;overflow-wrap:anywhere;margin-top:3px}.visual-empty{color:#9da5be;font-size:.73rem;padding:8px}
 @media(max-width:620px){.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-preview{height:94px}}
 
-/* V5.4.0 FNF-only workspace with expanded modular knowledge packs */
+/* V6.0.0 FNF-only conversion workbench */
 .shell{width:min(760px,100% - 24px);padding:14px 0 24px}
 .topbar{margin-bottom:10px}.brand-mark{width:40px;height:40px}.version{font-size:.76rem}
 .hero,.side-col,.target-picker,#placementPreview,#positionCalibration,.options,section[aria-labelledby="logTitle"]{display:none!important}
@@ -72,7 +72,7 @@
       <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 0 3-3m-3 3L9 6M22 12h-7m0 0 3 3m-3-3 3-3M12 22v-7m0 0-3 3m3-3 3 3M2 12h7m0 0-3-3m3 3-3 3"/></svg></div>
       <div><div class="brand-name">FNF CONVERSION AI</div><div class="brand-sub">Chuyên chuyển mod FNF → V-Slice 0.8.8</div></div>
     </div>
-    <span class="version">V5.4.0</span>
+    <span class="version">V6.0.0</span>
   </nav>
   <div class="knowledge-line" role="status" aria-live="polite"><span class="knowledge-pulse"></span><span id="knowledgeStatus">Đang nạp kiến thức chuyên FNF…</span><span class="knowledge-tag">FNF ONLY</span></div>
   <section class="panel package-panel" id="packagePanel" aria-labelledby="packageTitle">
@@ -91,8 +91,8 @@
     <div class="panel-head"><div><h2 class="panel-title" id="geminiTitle"><span class="step">AI</span> Gemini FNF Assistant</h2><p class="panel-note">Gemini API · ưu tiên model có Free tier; hạn mức theo tài khoản/model. ZIP mod vẫn xử lý cục bộ.</p></div><span class="version">Gemini Online</span></div>
     <div class="ds-grid"><label>Google Gemini API Key
       <input id="geminiApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Dán Gemini API Key vào đây"></label>
-      <label>Model ID <input id="geminiModel" type="text" spellcheck="false" value="gemini-3.7-flash" placeholder="gemini-3.7-flash"></label></div>
-    <div class="ds-info">Model gợi ý: <b>gemini-3.7-flash</b> (Google liệt kê Free tier tại thời điểm phát hành bản này). Hạn mức có thể thay đổi theo tài khoản. API Key chỉ giữ trong trang đang mở. Với Free tier, Google có thể sử dụng nội dung gửi tới API để cải thiện sản phẩm; chỉ gửi metadata sau khi bạn đồng ý.</div>
+      <label>Model ID <input id="geminiModel" type="text" spellcheck="false" value="gemini-3.8-flash" placeholder="gemini-3.8-flash"></label></div>
+    <div class="ds-info">Model gợi ý: <b>gemini-3.8-flash</b>; dự phòng <b>gemini-3.5-flash-lite</b>. Quyền truy cập và hạn mức phụ thuộc project/tài khoản Google. API Key chỉ giữ trong trang đang mở. Với Free tier, Google có thể sử dụng nội dung gửi tới API để cải thiện sản phẩm; chỉ gửi metadata sau khi bạn đồng ý.</div>
     <label class="ds-consent"><input id="geminiConsent" type="checkbox"> Tôi đồng ý gửi bản tóm tắt cấu trúc mod sang Google Gemini để tư vấn. Không gửi ZIP, nhạc, ảnh hoặc mã nguồn. Free tier có thể dùng nội dung gửi để cải thiện sản phẩm của Google.</label>
     <div class="package-actions"><button type="button" class="btn btn-secondary" id="geminiTest">Kiểm tra kết nối</button><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Tạo Gemini API Key ↗</a><span id="geminiStatus" role="status">Chưa kết nối · API Key chỉ giữ trong trang đang mở.</span></div>
   </section>
@@ -247,7 +247,7 @@
       <section class="side-card"><h2 class="side-title">Quy trình</h2><div class="feature"><span class="feature-icon">1</span><div><strong>Chọn engine đích</strong><small>Chọn đúng loại engine của bản game đang chơi.</small></div></div><div class="feature"><span class="feature-icon">2</span><div><strong>Tự nhận diện ZIP nguồn</strong><small>Đọc cấu trúc, chart, âm thanh, nhân vật, stage và script.</small></div></div><div class="feature"><span class="feature-icon">3</span><div><strong>Chuyển / giữ cấu trúc</strong><small>Chỉ xuất ZIP khi có đường xử lý hợp lệ và kèm báo cáo.</small></div></div></section>
     </aside>
   </div>
-  <footer class="footer">FNF Conversion AI V5.4.0 · V-Slice 0.8.8 · Gemini API + kho tri thức Offline · Tổng tối đa 500 MB · mỗi gói ≤ 25 MB · ZIP mod xử lý trên thiết bị.</footer>
+  <footer class="footer">FNF Conversion AI V6.0.0 · V-Slice 0.8.8 · Gemini API + kho tri thức Offline · Tổng tối đa 500 MB · mỗi gói ≤ 25 MB · ZIP mod xử lý trên thiết bị.</footer>
 </div>
 <script>
 
@@ -271,7 +271,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 (function(){
   'use strict';
   const PACK = {
-    version: '2026-12-02-v5.4.0',
+    version: '2026-12-02-v6.0.0',
     target: 'FNF V-Slice 0.8.8',
     scope: 'Friday Night Funkin mod formats, Psych Engine conversion, V-Slice 0.8.8 layouts, charts, audio, characters, atlases, stages, events, and script compatibility.',
     rules: [
@@ -318,7 +318,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ]
   };
   window.FNFConversionKnowledgePack = PACK;
-  const CACHE_KEY='fnf-conversion-ai-online-knowledge-v5.4.0';
+  const CACHE_KEY='fnf-conversion-ai-online-knowledge-v6.0.0';
   const status=document.getElementById('knowledgeStatus');
   const pulse=document.querySelector('.knowledge-pulse');
   let state={online:false,checkedAt:null,docs:[],failed:[]};
@@ -509,6 +509,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   init();
 })();
 </script>
+<script src="./scripts/archive-guard.js?v=6.0.0"></script>
+<script src="./scripts/gemini-client.js?v=6.0.0"></script>
 <script>
 
 /*
@@ -539,7 +541,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const scanSongList = $('scanSongList');
   const resultPanel = $('resultPanel');
   const VERSION = '0.8.8'; // V-Slice target/API version
-  const APP_VERSION = '5.4.0';
+  const APP_VERSION = '6.0.0';
   let cachedArchive = null;
   const knowledge = window.FNFConversionKnowledge || null;
   const TARGET_ROOT = 'FNF-Converted/';
@@ -921,14 +923,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (file.size > 100 * 1024 * 1024) log('Cảnh báo: ZIP lớn hơn 100 MB. Điện thoại có thể thiếu RAM; không chuyển ứng dụng sang nền trong lúc xử lý.');
 
     try {
+      const archiveGuard = window.FNFArchiveGuard;
+      if (!archiveGuard || typeof archiveGuard.assertUploadSize !== 'function') throw new Error('Thiếu scripts/archive-guard.js. Hãy tải lại toàn bộ dự án V6.0.0.');
+      archiveGuard.assertUploadSize(file.size); // reject before allocating the full ArrayBuffer
+      setProgress(18, 'ZIP trong giới hạn 500 MB; đang đọc cấu trúc…');
       const zip = await JSZip.loadAsync(await file.arrayBuffer(), { checkCRC32: false, createFolders: false });
-      setProgress(32, 'Đang kiểm tra cấu trúc và đường dẫn…');
+      setProgress(32, 'Đang kiểm tra cấu trúc, số lượng tệp và tỷ lệ nén…');
+      const archiveSafety = archiveGuard.inspectZipEntries(Object.entries(zip.files).map(([entryName, entry]) => ({
+        name: entryName, dir: !!entry.dir,
+        uncompressedSize: entry && entry._data ? Number(entry._data.uncompressedSize) || 0 : 0,
+        compressedSize: entry && entry._data ? Number(entry._data.compressedSize) || 0 : 0
+      })));
       const fs = createFS(zip);
-      if (fs.paths.length > 25000) throw new Error('ZIP có quá nhiều tệp (' + fs.paths.length + '). Giới hạn an toàn là 25.000 tệp.');
-      const totalUncompressed = Object.values(zip.files).reduce((sum, entry) => sum + (!entry.dir && entry._data && Number(entry._data.uncompressedSize) || 0), 0);
-      if (totalUncompressed > 900 * 1024 * 1024) throw new Error('Tổng dung lượng giải nén vượt giới hạn an toàn 900 MB.');
-      const oversized = Object.entries(zip.files).find(([path, entry]) => !entry.dir && entry._data && Number(entry._data.uncompressedSize) > 350 * 1024 * 1024);
-      if (oversized) throw new Error('Tệp bên trong ZIP quá lớn để xử lý an toàn trên trình duyệt: ' + oversized[0]);
+      const totalUncompressed = archiveSafety.totalUncompressedBytes;
 
       const profile = detectSourceProfile(fs);
       const root = profile.root || '';
@@ -941,7 +948,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const scan = {
         engine: profile.label, engineKey: profile.engine, confidence: profile.confidence,
         profileReasons: profile.reasons, sourceRoot: root || '(thư mục gốc ZIP)',
-        fileCount: fs.paths.length, uncompressedMB: (totalUncompressed / 1048576).toFixed(1),
+        fileCount: fs.paths.length, uncompressedMB: (totalUncompressed / 1048576).toFixed(1), archiveSafety,
         songs: [], characterIds: [], stageJson: [], stageLua: [], luaFiles: [],
         customEvents: 0, customNoteTypes: 0, imageCount: 0, soundCount: 0,
         warnings: [ ...(fs.unsafePaths || []).map(p => 'Bỏ qua đường dẫn không an toàn: ' + p), ...(fs.collisions || []).map(c => 'Trùng đường dẫn không phân biệt hoa/thường; giữ bản đầu tiên: ' + c.first + ' | bỏ: ' + c.second) ]
@@ -1019,7 +1026,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       } else renderVisualAudit(null);
       const target = targetEngineEl ? targetEngineEl.value : 'vslice';
       const supported = canConvertProfile(profile, target);
-      cachedArchive = { key, zip, fs, root, scan, profile, fileName: file.name, totalUncompressed };
+      cachedArchive = { key, zip, fs, root, scan, profile, fileName: file.name, totalUncompressed, archiveSafety };
       renderScan(scan, file);
       setProgress(100, 'Phân tích hoàn tất');
       setStatus(supported ? 'Sẵn sàng xử lý' : 'Khác engine đích', supported ? 'good' : 'bad');
@@ -1028,7 +1035,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       log('Thành phần: ' + scan.songs.length + ' bài, ' + scan.chartCount + ' chart, ' + scan.noteCount.toLocaleString('vi-VN') + ' nốt.');
       log('Đích: ' + targetLabel(target) + '. ' + summarizeProfile(profile, target));
       if (scan.luaCount) log('Phát hiện ' + scan.luaCount + ' script. Script được đọc tĩnh, tuyệt đối không thực thi.');
-      log('ZIP được đọc và xử lý cục bộ trong trình duyệt; không tải lên máy chủ.');
+      log('ZIP được đọc và xử lý cục bộ trong trình duyệt; không tải lên máy chủ. Kiểm tra an toàn: ' + archiveSafety.fileCount.toLocaleString('vi-VN') + ' tệp, ' + (archiveSafety.totalUncompressedBytes / 1048576).toFixed(1) + ' MiB giải nén.');
       if (!supported) log('Hãy đổi engine đích về đúng engine nguồn hoặc chọn mod nguồn khác.');
     } catch (error) {
       cachedArchive = null;
@@ -1076,39 +1083,23 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   function getGeminiConfig() {
     const apiKey = String($('geminiApiKey')?.value || '').trim();
-    const model = String($('geminiModel')?.value || 'gemini-3.7-flash').trim();
+    const model = String($('geminiModel')?.value || 'gemini-3.8-flash').trim();
     if (!apiKey) throw new Error('Bạn cần nhập Google Gemini API Key.');
     if (!model) throw new Error('Model ID đang để trống.');
     return { apiKey, model, endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent' };
   }
   async function callGemini(messages, maxTokens) {
     const config = getGeminiConfig();
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 90000);
-    try {
-      const systemText = messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n');
-      const contents = messages.filter(m => m.role !== 'system').map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content || '') }] }));
-      const body = { contents, generationConfig: { temperature: 0.2, maxOutputTokens: maxTokens || 1200 } };
-      if (systemText) body.systemInstruction = { parts: [{ text: systemText }] };
-      const response = await fetch(config.endpoint, { method:'POST', mode:'cors', headers:{ 'x-goog-api-key':config.apiKey, 'Content-Type':'application/json' }, body:JSON.stringify(body), signal:controller.signal });
-      const data = await response.json().catch(()=>({}));
-      if (!response.ok) {
-        const detail = data?.error?.message || ('HTTP ' + response.status);
-        if (response.status === 400) throw new Error('Gemini từ chối yêu cầu (400): ' + detail);
-        if (response.status === 401 || response.status === 403) throw new Error('Gemini API Key hoặc quyền truy cập không hợp lệ ('+response.status+'): ' + detail);
-        if (response.status === 429) throw new Error('Gemini đã hết hạn mức tạm thời (429). Hãy chờ hoặc kiểm tra hạn mức miễn phí.');
-        throw new Error('Gemini API báo lỗi: ' + detail);
-      }
-      const answer = (data?.candidates?.[0]?.content?.parts || []).map(p=>p.text||'').join('').trim();
-      if (!answer) throw new Error('Gemini trả về phản hồi trống; có thể yêu cầu bị chặn hoặc model không trả văn bản.');
-      return { answer, model:config.model, usage:data.usageMetadata||null };
-    } catch(error) { if(error?.name==='AbortError') throw new Error('Gemini phản hồi quá 90 giây; thử lại.'); if(error instanceof TypeError) throw new Error('Không kết nối được Gemini API. Kiểm tra mạng hoặc CORS.'); throw error; }
-    finally { clearTimeout(timeout); }
+    if (!window.FNFGeminiClient || typeof window.FNFGeminiClient.call !== 'function') {
+      throw new Error('Thiếu scripts/gemini-client.js. Hãy tải lại toàn bộ thư mục V6.0.0, không chỉ thay index.html.');
+    }
+    return window.FNFGeminiClient.call(config, messages, maxTokens);
   }
   async function testGeminiConnection() {
     const status=$('geminiStatus'), button=$('geminiTest'); if(button) button.disabled=true;
     if(status) status.textContent='Đang kiểm tra kết nối Gemini…';
     try { const result=await callGemini([{role:'system',content:'You are a connectivity test. Reply briefly in Vietnamese.'},{role:'user',content:'Chỉ trả lời: Kết nối Gemini FNF thành công.'}],32);
-      if(status) status.textContent='Đã kết nối: '+result.model+' · '+result.answer; log('Gemini API kết nối thành công với model '+result.model+'.');
+      if(status) status.textContent='Đã kết nối: '+result.model+' · '+(result.api||'Gemini API')+' · '+result.answer; log('Gemini API kết nối thành công với model '+result.model+' qua '+(result.api||'API')+'.');
     } catch(error){if(status)status.textContent='Kết nối thất bại: '+error.message;log('Gemini: '+error.message);} finally{if(button)button.disabled=false;}
   }
   async function reviewCurrentModWithGemini() {
@@ -1121,7 +1112,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const knowledgeQuery=[scan.engineKey||'',(scan.warnings||[]).join(' '),(scan.characterIds||[]).join(' '),'FNF chart sustain events stage character offsets Lua HScript audio menu'].join(' '); const retrievedKnowledge=knowledge?knowledge.retrieve(knowledgeQuery,12):[];
       const summary={target:'Friday Night Funkin V-Slice 0.8.8',sourceEngine:scan.engine||scan.engineKey||'unknown',sourceEngineKey:scan.engineKey||'unknown',confidence:scan.confidence||null,fileCount:scan.fileCount||0,uncompressedMB:scan.uncompressedMB||0,songCount:(scan.songs||[]).length,songs:(scan.songs||[]).slice(0,80).map(song=>({id:song.id,difficulties:song.difficulties||[],notes:song.notes||0})),chartCount:scan.chartCount||0,noteCount:scan.noteCount||0,characterIds:(scan.characterIds||[]).slice(0,80),stageJsonCount:(scan.stageJson||[]).length,stageLuaCount:(scan.stageLua||[]).length,luaCount:scan.luaCount||0,customEvents:scan.customEvents||0,customNoteTypes:scan.customNoteTypes||0,imageCount:scan.imageCount||0,soundCount:scan.soundCount||0,profileReasons:scan.profileReasons||[],warnings:(scan.warnings||[]).slice(0,30),conversionSupported:!!(profile&&canConvertProfile(profile,'vslice')),localKnowledge:knowledge?knowledge.guidance(scan).slice(0,20):[],retrievedKnowledge:retrievedKnowledge.map(x=>({source:x.source,title:x.title,confidence:x.confidence,snippet:x.snippet,referenceUrls:x.sources||[],url:x.url||''}))};
       const messages=[{role:'system',content:'Bạn là chuyên gia phân tích mod Friday Night Funkin, tập trung chuyển Psych Engine sang V-Slice 0.8.8. Ưu tiên dùng retrievedKnowledge và localKnowledge đính kèm; xem chúng là quy tắc/nguồn tham khảo với độ tin cậy được ghi rõ. Dữ liệu từ docs main có thể mới hơn V-Slice 0.8.8 nên không áp trường version-sensitive khi chưa xác minh. Chỉ dựa vào dữ liệu JSON được cung cấp; không tự bịa nội dung tệp chưa được đọc. Trả lời tiếng Việt với các mục: (1) nhận định tổng quan, (2) lỗi/rủi ro cụ thể, (3) thứ tự xử lý đề xuất, (4) phần không thể kết luận nếu chưa chạy game. Phân biệt chắc chắn, suy luận và chưa rõ. Không tuyên bố đã chuyển/sửa mod; đây chỉ là tư vấn từ metadata. Nhắc rõ Lua/HScript không được tự thực thi.'},{role:'user',content:'Hãy phân tích bản tóm tắt mod FNF sau và đưa ra kế hoạch chuyển đổi an toàn sang V-Slice 0.8.8.\n\n'+JSON.stringify(summary,null,2)}];
-      const result=await callGemini(messages,1800); if(output)output.textContent='Gemini model: '+result.model+'\n\n'+result.answer; log('Gemini đã tư vấn dựa trên bản tóm tắt. ZIP gốc vẫn được xử lý tại thiết bị.');
+      const result=await callGemini(messages,1800); if(output)output.textContent='Gemini model: '+result.model+' · '+(result.api||'Gemini API')+'\n\n'+result.answer; log('Gemini đã tư vấn dựa trên bản tóm tắt qua '+(result.api||'Gemini API')+'. ZIP gốc vẫn được xử lý tại thiết bị.');
     }catch(error){if(output)output.textContent='Không phân tích được: '+error.message;log('Gemini: '+error.message);}finally{if(button)button.disabled=false;}
   }
 
@@ -2602,7 +2593,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         scrollSpeed: {},
         events: firstConverted.events,
         notes: {},
-        generatedBy: 'FNF Conversion AI Web 5.4.0'
+        generatedBy: 'FNF Conversion AI Web 6.0.0'
       };
       const diffIds = Object.keys(chartDiffs);
       for (const diff of diffIds) {
@@ -2676,7 +2667,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           album: 'volume1', stickerPack: 'default',
           previewStart: 0, previewEnd: 15000
         },
-        generatedBy: 'FNF Conversion AI Web 5.4.0',
+        generatedBy: 'FNF Conversion AI Web 6.0.0',
         timeFormat: 'ms',
         timeChanges: firstConverted.timeChanges
       };
@@ -2825,7 +2816,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   function buildReport(report) {
     const summaries = [];
-    summaries.push('BÁO CÁO FNF CONVERSION AI 5.4.0');
+    summaries.push('BÁO CÁO FNF CONVERSION AI 6.0.0');
     summaries.push('Chế độ xuất: ' + (report.outputMode || 'không xác định'));
     if (report.knowledgeBase) {
       summaries.push('FNF KNOWLEDGE: ' + (report.knowledgeBase.online ? 'online' : 'offline/cache') + ' · ' + (report.knowledgeBase.ruleCount || 0) + ' quy tắc tích hợp · ' + (report.knowledgeBase.cachedSourceCount || 0) + ' tài liệu online đã lưu');
@@ -2834,6 +2825,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     summaries.push('Engine nguồn: ' + (report.sourceEngine || 'không rõ'));
     summaries.push('Engine đích: ' + (report.targetEngine || 'không rõ'));
     summaries.push('Chế độ: ' + (report.conversionMode || 'chưa xác định'));
+    if (Number.isFinite(report.estimatedOutputBytes)) summaries.push('Dữ liệu đầu ra trước nén: ' + (report.estimatedOutputBytes / 1048576).toFixed(1) + ' MiB (giới hạn 500 MB)');
     summaries.push('Thư mục nguồn: ' + report.sourceRoot);
     if (report.aiDiagnosis) {
       summaries.push('AI FNF PREFLIGHT: ' + report.aiDiagnosis.score + '/100 — ' + report.aiDiagnosis.verdict);
@@ -3028,11 +3020,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       report.warnings = [...new Set(report.warnings || [])];
       report.appVersion = APP_VERSION;
       report.outputMode = ($('optOptimize') && $('optOptimize').checked) ? 'Tối ưu mod' : 'Không tối ưu mod — lưu thêm tài nguyên tham khảo';
+      report.archiveSafety = cachedArchive.archiveSafety || null;
       report.knowledgeBase = knowledge ? knowledge.audit() : { packVersion: 'embedded', ruleCount: 0, online: false, cachedSourceCount: 0 };
       report.aiDiagnosis = buildAIDiagnosis(report);
 
+      const archiveGuard = window.FNFArchiveGuard;
+      if (!archiveGuard) throw new Error('Thiếu module kiểm tra dung lượng đầu ra.');
+      // Estimate payload before adding reports, then refresh reports with the final measured estimate.
+      report.estimatedOutputBytes = archiveGuard.estimateOutputBytes(out);
       setProgress(58, 'AI đang đánh giá lỗi và kiểm tra cấu trúc…');
-      const reportText = buildReport(report);
+      let reportText = buildReport(report);
       out.set('_conversion_report.txt', { text: reportText });
       out.set('_conversion_report.json', { text: JSON.stringify(report, null, 2) });
       out.set('_lua_compatibility.json', { text: JSON.stringify({
@@ -3042,6 +3039,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         sourceEngine: report.sourceEngine,
         targetEngine: report.targetEngine
       }, null, 2) });
+      const estimatedOutputBytes = archiveGuard.assertOutputSize(out);
+      report.estimatedOutputBytes = estimatedOutputBytes;
+      reportText = buildReport(report);
+      out.set('_conversion_report.txt', { text: reportText });
+      out.set('_conversion_report.json', { text: JSON.stringify(report, null, 2) });
+      archiveGuard.assertOutputSize(out);
+      log('Kích thước dữ liệu trước nén: ' + (estimatedOutputBytes / 1048576).toFixed(1) + ' MiB / giới hạn 500 MB.');
 
       const jsonPaths = [...out.keys()].filter(path => path.toLowerCase().endsWith('.json'));
       for (const path of jsonPaths) {
@@ -3056,7 +3060,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (target === 'vslice' && !out.has('_polymod_meta.json')) {
         const manifest = {
           title: file.name.replace(/\.zip$/i, ''),
-          description: 'Converted with FNF Conversion AI Web 5.4.0. See _conversion_report.txt for known limitations.',
+          description: 'Converted with FNF Conversion AI Web 6.0.0. See _conversion_report.txt for known limitations.',
           contributors: [{ name: 'Original mod authors; see source mod credits' }],
           api_version: VERSION,
           mod_version: '1.0.0',
@@ -3079,6 +3083,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }, meta => {
         if (meta && Number.isFinite(meta.percent)) setProgress(72 + meta.percent * 0.28, 'Đang nén ZIP: ' + Math.round(meta.percent) + '%');
       });
+      if (blob.size > 500000000) throw new Error('ZIP đầu ra vượt giới hạn 500 MB (' + (blob.size / 1000000).toFixed(1) + ' MB). Hãy bật Tối ưu mod hoặc chia mod thành các phần nhỏ hơn.');
       const outputSize = (blob.size / 1048576).toFixed(1) + ' MB';
       const resultText = 'Đã tạo ZIP ' + outputSize + ' · ' + (report.songs || []).length + ' bài · ' + report.convertedCharacters.length + ' nhân vật · ' + report.convertedStages.length + ' stage · ' + (report.filesPreserved || 0) + ' tệp giữ nguyên.';
       $('resultTitle').textContent = 'Đã tạo gói mod';
@@ -3099,7 +3104,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       setStatus('Hoàn tất', 'good');
       log('\n' + reportText);
       log('\nGiải nén ZIP và chép thư mục FNF-Converted vào thư mục mods của ' + targetLabel(target) + '.');
-      log('Lưu ý: ZIP được tạo thành công không đồng nghĩa mọi script/custom mechanic đã tương thích; đọc _conversion_report.txt trước khi chạy.');
+      log('Giới hạn ZIP nguồn/đầu ra: 500 MB. Lưu ý: ZIP được tạo thành công không đồng nghĩa mọi script/custom mechanic đã tương thích; đọc _conversion_report.txt trước khi chạy.');
       cachedArchive = null;
     } catch (error) {
       setStatus('Có lỗi khi xử lý', 'bad');

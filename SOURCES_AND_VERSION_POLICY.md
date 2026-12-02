@@ -23,4 +23,15 @@
 ## External AI model data policy
 Google's API pricing documentation describes which models have Free tier and states Free-tier submitted content may be used to improve Google products. Verify current terms and quotas before sending metadata.
 
-Retrieved/checked for this build: 2026-12-02. Gemini Free-tier model availability should be rechecked against the live Google pricing page: https://ai.google.dev/gemini-api/docs/pricing. The selected default is `gemini-3.7-flash` according to Google's published Free-tier pricing entry at build time.
+Retrieved/checked for this build: 2026-12-02. Gemini Free-tier model availability should be rechecked against the live Google pricing page: https://ai.google.dev/gemini-api/docs/pricing. The selected default is `gemini-3.8-flash` according to Google's published Free-tier pricing entry at build time.
+
+
+## V6.0.0 runtime/API notes
+
+The Gemini client uses the Google Interactions API first and the GenerateContent compatibility endpoint as fallback. Model availability, quotas and API surface can change; the app reports the model and endpoint actually returned by the API. The browser client has mocked fallback tests but no real-key smoke test is included.
+
+
+### Gemini V6.0.0 request references
+
+- Gemini Interactions API REST reference: https://ai.google.dev/api/interactions-api — `POST /v1beta/interactions`, request fields include `model`, `input`, `system_instruction`, `generation_config`, and `store`; response exposes `steps` / `output_text`.
+- Gemini current model catalog: https://ai.google.dev/gemini-api/docs/models — model availability should be checked against the user's project at runtime.

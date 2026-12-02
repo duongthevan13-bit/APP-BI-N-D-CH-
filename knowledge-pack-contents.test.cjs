@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const root=path.resolve(__dirname,'..');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'packs/manifest.json'),'utf8'));
-assert.strictEqual(manifest.version,'5.4.0');
+assert.strictEqual(manifest.version,'6.0.0');
 assert.strictEqual(manifest.target_budget_bytes,500000000);
 assert.strictEqual(manifest.max_pack_bytes,25000000);
 assert(manifest.pack_count>=15,'expanded knowledge pack set missing');

@@ -46,5 +46,5 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.strictEqual(blocked.difficulty, 'blocked');
   assert.strictEqual(ctx.analyzeLuaText('scripts/d.lua', '-- only a comment').difficulty, 'empty');
 }
-assert(html.includes('V5.4.0') && html.includes('eventAdvice'));
+assert(html.includes('V6.0.0') && html.includes('eventAdvice'));
 console.log('PASS: event advice matrix and Lua kind/difficulty classification');

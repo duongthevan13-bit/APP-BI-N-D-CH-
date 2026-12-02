@@ -8,7 +8,7 @@ assert.strictEqual(kb.target, 'FNF V-Slice 0.8.8');
 assert(kb.rules.length >= 20, 'FNF knowledge pack should include at least 20 domain rules');
 assert(kb.online_sources.length >= 8, 'must include official online documentation sources');
 for (const id of ['feet-anchor','scripts','fnfc-is-zip','song-level-registration','song-variations','character-song-binding']) assert(kb.rules.some(x => x.id === id), 'missing rule: '+id);
-assert(html.includes('V5.4.0'));
+assert(html.includes('V6.0.0'));
 assert(html.includes('FNFPackageManager'));
 assert(html.includes('MAX_PACK_BYTES=25*1000*1000'));
 assert(html.includes('FNFConversionKnowledge'));
