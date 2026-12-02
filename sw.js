@@ -1,10 +1,10 @@
 /* FNF Conversion AI V6.0.0 offline shell. */
-const SHELL_CACHE='fnf-conversion-ai-shell-v6.0.0';
+const SHELL_CACHE='fnf-conversion-ai-shell-v6-0-1-flat.0.0';
 const PACK_CACHE='fnf-conversion-ai-packs-v6';
 const SHELL_FILES=[
   './','./index.html','./FNF-Converter.html','./manifest.webmanifest',
-  './FNF_KNOWLEDGE_BASE.json','./icon-192.png','./icon-512.png','./packs/manifest.json',
-  './scripts/archive-guard.js?v=6.0.0','./scripts/gemini-client.js?v=6.0.0'
+  './FNF_KNOWLEDGE_BASE.json','./icon-192.png','./icon-512.png','./manifest.json',
+  './archive-guard.js?v=6.0.1','./gemini-client.js?v=6.0.1'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(SHELL_CACHE).then(cache=>cache.addAll(SHELL_FILES)).then(()=>self.skipWaiting()));
@@ -29,7 +29,7 @@ self.addEventListener('fetch',event=>{
     return;
   }
   event.respondWith((async()=>{
-    const packRequest=url.pathname.includes('/packs/');
+    const packRequest=(/\.json$/i.test(url.pathname) && url.pathname.split('/').pop() !== 'manifest.json');
     const cache=await caches.open(packRequest?PACK_CACHE:SHELL_CACHE);
     const cacheKey=new Request(request.url,{method:'GET'});
     let cached=await cache.match(cacheKey);

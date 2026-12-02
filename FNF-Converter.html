@@ -396,7 +396,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const MAX_PACK_BYTES=25*1000*1000;
   const BUDGET_BYTES=500*1000*1000;
   const CACHE_NAME='fnf-conversion-ai-packs-v5';
-  const MANIFEST_URL='./packs/manifest.json';
+  const MANIFEST_URL='./manifest.json';
   const listEl=document.getElementById('packList');
   const usageEl=document.getElementById('packUsage');
   const countEl=document.getElementById('packCount');
@@ -509,8 +509,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   init();
 })();
 </script>
-<script src="./scripts/archive-guard.js?v=6.0.0"></script>
-<script src="./scripts/gemini-client.js?v=6.0.0"></script>
+<script src="./archive-guard.js?v=6.0.1"></script>
+<script src="./gemini-client.js?v=6.0.1"></script>
 <script>
 
 /*
@@ -924,7 +924,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
     try {
       const archiveGuard = window.FNFArchiveGuard;
-      if (!archiveGuard || typeof archiveGuard.assertUploadSize !== 'function') throw new Error('Thiếu scripts/archive-guard.js. Hãy tải lại toàn bộ dự án V6.0.0.');
+      if (!archiveGuard || typeof archiveGuard.assertUploadSize !== 'function') throw new Error('Không tải được archive-guard.js. Hãy giải nén toàn bộ gói V6.0.1 và tải tất cả tệp lên cùng thư mục với index.html.');
       archiveGuard.assertUploadSize(file.size); // reject before allocating the full ArrayBuffer
       setProgress(18, 'ZIP trong giới hạn 500 MB; đang đọc cấu trúc…');
       const zip = await JSZip.loadAsync(await file.arrayBuffer(), { checkCRC32: false, createFolders: false });
@@ -1091,7 +1091,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   async function callGemini(messages, maxTokens) {
     const config = getGeminiConfig();
     if (!window.FNFGeminiClient || typeof window.FNFGeminiClient.call !== 'function') {
-      throw new Error('Thiếu scripts/gemini-client.js. Hãy tải lại toàn bộ thư mục V6.0.0, không chỉ thay index.html.');
+      throw new Error('Không tải được gemini-client.js. Hãy giải nén toàn bộ gói V6.0.1 và tải tất cả tệp lên cùng thư mục với index.html.');
     }
     return window.FNFGeminiClient.call(config, messages, maxTokens);
   }
